@@ -1,5 +1,4 @@
 import PageHead from '../components/PageHead';
-import ContactForm from '../components/ContactForm';
 import { asset } from '../lib/asset';
 import { site } from '../content/site';
 import { useContent } from '../content';
@@ -12,13 +11,24 @@ export default function ContactsPage() {
     <>
       <PageHead
         title={t('Contactos', 'Contact')}
-        lede={t('Envie-nos uma mensagem ou visite-nos no Loureiro, a cerca de 12 km de Coimbra.', 'Send us a message or visit us in Loureiro, about 12 km from Coimbra.')}
+        lede={t('Escreva-nos ou visite-nos no Loureiro, a cerca de 12 km de Coimbra.', 'Write to us or visit us in Loureiro, about 12 km from Coimbra.')}
       />
       <section className="section">
         <div className="wrap split">
           <div>
-            <h2 style={{ marginTop: 0, fontSize: 'var(--t-lg)' }}>{t('Envie-nos uma mensagem', 'Send us a message')}</h2>
-            <ContactForm />
+            <h2 style={{ marginTop: 0, fontSize: 'var(--t-lg)' }}>{t('Fale connosco', 'Get in touch')}</h2>
+            <dl className="facts">
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </dd>
+              <dt>Facebook</dt>
+              <dd>
+                <a href={site.facebook} target="_blank" rel="noopener">
+                  {site.facebook.replace(/^https?:\/\/(www\.)?/, '')}
+                </a>
+              </dd>
+            </dl>
           </div>
           <div className="prose">
             <h2 style={{ marginTop: 0 }}>{t('Onde estamos', 'Where we are')}</h2>
@@ -35,16 +45,13 @@ export default function ContactsPage() {
               </a>
             </p>
             <figure className="figure">
-              <img src={asset('/img/location.webp')} alt={t('Vista aérea do Loureiro com a localização da sede e do parque desportivo', 'Aerial view of Loureiro showing the headquarters and the sports park')} loading="lazy" />
+              <img
+                src={asset('/img/location.webp')}
+                alt={t('Vista aérea do Loureiro com a localização da sede e do parque desportivo', 'Aerial view of Loureiro showing the headquarters and the sports park')}
+                loading="lazy"
+              />
               <figcaption>{t('O Loureiro visto de cima.', 'Loureiro from above.')}</figcaption>
             </figure>
-            <p>
-              {t('Também estamos no', 'We’re also on')}{' '}
-              <a href={site.facebook} target="_blank" rel="noopener">
-                Facebook
-              </a>
-              .
-            </p>
           </div>
         </div>
       </section>

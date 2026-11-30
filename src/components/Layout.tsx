@@ -77,6 +77,9 @@ export default function Layout() {
                 {site.address.map((l) => (
                   <div key={l}>{l}</div>
                 ))}
+                <div>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                </div>
               </address>
             </div>
           </div>
@@ -92,7 +95,7 @@ export default function Layout() {
                 <Link to="/noticias">{t('Notícias e eventos', 'News and events')}</Link>
               </li>
               <li>
-                <Link to="/contactos">{t('Enviar uma mensagem', 'Send us a message')}</Link>
+                <Link to="/contactos">{t('Contactos', 'Contact')}</Link>
               </li>
             </ul>
           </div>

@@ -3,8 +3,7 @@ export const site = {
   short: 'A.D.R. Loureiro',
   founded: '13 de Outubro de 1980',
   address: ['Rua Canto da Rua — Loureiro', '3040-787 Cernache'],
-  // No email or phone here on purpose: visitors write through the contact form,
-  // so the association's address never appears in the site or its code.
+  email: 'adr.loureiro@sapo.pt',
   facebook: 'https://www.facebook.com/loureiro.adr',
   // Location of the association, from the pin shared on Google Maps
   map: {

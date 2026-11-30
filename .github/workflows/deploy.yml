@@ -74,8 +74,6 @@ jobs:
         env:
           # empty with a custom domain, "/<repo>" on github.io
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-          # Formspree endpoint for the contact form (a repository variable, see README)
-          VITE_CONTACT_FORM_ENDPOINT: ${{ vars.CONTACT_FORM_ENDPOINT }}
 
       - if: steps.publish.outputs.publish == 'true'
         uses: actions/upload-pages-artifact@v3
