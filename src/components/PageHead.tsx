@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import StoneCourse from './StoneCourse';
 import { useTitle } from '../lib/useTitle';
 
 type Crumb = { label: string; to: string };
@@ -32,9 +31,6 @@ export default function PageHead({ title, lede, crumbs = [], children }: Props) 
           {children}
         </div>
       </header>
-      <div style={{ background: 'var(--pine)' }}>
-        <StoneCourse seed={title.length * 31 + 3} courses={2} />
-      </div>
     </>
   );
 }

@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import StoneCourse from '../components/StoneCourse';
 import { EventItem, PostCard } from '../components/BlogParts';
 import { asset } from '../lib/asset';
 import { FACEBOOK_URL, posts, upcomingEvents } from '../lib/blog';
@@ -35,9 +34,9 @@ export default function HomePage() {
             <img src={asset('/galleries/walk-2010/002.webp')} alt="Participantes da 1ª Caminhada da Invêbora reunidos numa rua do Loureiro" />
             <img src={asset('/galleries/river-descent/003.webp')} alt="Participantes da descida do rio Mondego, de remo na mão, junto às canoas" />
             <img src={asset('/img/cernache-food-fair-1.webp')} alt="Equipa da ADR Loureiro na Feira de Gastronomia de Cernache" />
+            <img src={asset('/galleries/childrens-day/003.webp')} alt="Criança no Dia da Criança na ADR Loureiro" />
           </div>
         </div>
-        <StoneCourse seed={11} courses={3} />
       </section>
 
       <section className="section">
