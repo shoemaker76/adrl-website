@@ -318,32 +318,6 @@ async function coverEmails() {
 
 // ------------------------------------------------------------ documents --
 const DOCS = {
-  archive: {
-    'botoes/arquivos/Plano Actividades 2006.pdf': 'plano-actividades-2006.pdf',
-    'botoes/arquivos/Plano Actividades 2007.pdf': 'plano-actividades-2007.pdf',
-    'botoes/arquivos/Plano Actividades 2008_1.pdf': 'plano-actividades-2008.pdf',
-    'botoes/arquivos/Plano Actividades 2009.pdf': 'plano-actividades-2009.pdf',
-    'botoes/arquivos/Plano Actividades 2010.pdf': 'plano-actividades-2010.pdf',
-    'botoes/arquivos/P.Activ.2011.pdf': 'plano-actividades-2011.pdf',
-    'botoes/arquivos/Relatorio de atividades 2005.pdf': 'relatorio-actividades-2005.pdf',
-    'botoes/arquivos/Relatorio de atividades 2006.pdf': 'relatorio-actividades-2006.pdf',
-    'botoes/arquivos/Relatorio de atividades 2007_1.pdf': 'relatorio-actividades-2007.pdf',
-    'botoes/arquivos/Relatorio de atividades 2008.pdf': 'relatorio-actividades-2008.pdf',
-    'botoes/arquivos/Relatorio Actividades 2009.pdf': 'relatorio-actividades-2009.pdf',
-    'botoes/arquivos/R Actividades 2010.pdf': 'relatorio-actividades-2010.pdf',
-    '../comunicado.pdf': 'comunicado.pdf',
-  },
-  newspaper: Object.fromEntries(
-    fs.readdirSync(path.join(R, 'jornal')).filter((f) => f.endsWith('.pdf')).map((f) => [
-      `../jornal/${f}`,
-      f
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9.]+/g, '-')
-        .replace(/-+/g, '-'),
-    ]),
-  ),
   market: {
     'escala_feira.pdf': 'escala-feira.pdf',
     'escala_bar.pdf': 'escala-bar.pdf',

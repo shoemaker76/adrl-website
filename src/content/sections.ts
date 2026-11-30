@@ -32,10 +32,16 @@ export const sections: Page[] = [
         ],
       },
       { type: 'team', lead: 'Cláudia Oliveira', members: 'Cláudia Oliveira, José Vicente e Milene Oliveira' },
-      { type: 'gallery', id: 'christmas', title: 'Festa de Natal' },
-      { type: 'gallery', id: 'obidos-trip', title: 'Excursão a Óbidos' },
-      { type: 'gallery', id: 'blood-pressure', title: 'Tensão Arterial' },
-      { type: 'gallery', id: 'loureiro-activo', title: 'Loureiro Activo — Com Saúde' },
+      {
+        type: 'links',
+        title: 'Memórias',
+        items: [
+          { label: 'Festa de Natal', href: '/memorias/festa-de-natal' },
+          { label: 'Excursão a Óbidos', href: '/memorias/excursao-a-obidos' },
+          { label: 'Avaliação da Tensão Arterial', href: '/memorias/avaliacao-da-tensao-arterial' },
+          { label: 'Loureiro Activo — Com Saúde', href: '/memorias/loureiro-activo' },
+        ],
+      },
     ],
   },
   {
@@ -75,11 +81,17 @@ export const sections: Page[] = [
         ],
       },
       { type: 'team', lead: 'Natércia Ferreira', members: 'Milene de Oliveira, Cláudia Oliveira, Susana Simões, Natércia Ferreira' },
-      { type: 'gallery', id: 'childrens-day', title: 'Dia da Criança' },
-      { type: 'gallery', id: 'adrl-anniversary', title: 'Aniversário da ADRL' },
-      { type: 'gallery', id: 'theatre', title: 'Teatro' },
-      { type: 'gallery', id: 'medieval-fair', title: 'Feira Medieval' },
-      { type: 'gallery', id: 'exhibitions', title: 'Exposições' },
+      {
+        type: 'links',
+        title: 'Memórias',
+        items: [
+          { label: 'Dia da Criança', href: '/memorias/dia-da-crianca' },
+          { label: 'Aniversários da ADRL', href: '/memorias/aniversarios' },
+          { label: 'Teatro', href: '/memorias/teatro' },
+          { label: 'Feira Medieval de Coimbra', href: '/memorias/feira-medieval-de-coimbra' },
+          { label: 'Exposições', href: '/memorias/exposicoes' },
+        ],
+      },
     ],
   },
   {
@@ -114,11 +126,17 @@ export const sections: Page[] = [
         type: 'links',
         items: [
           { label: 'BTT — Rota das Cortelhas', href: '/rota-das-cortelhas' },
-          { label: 'Torneio de Futebol 5', href: '/atividades/futebol-5' },
+          { label: 'Torneio de Futebol 5', href: '/memorias/futebol-5' },
         ],
       },
       { type: 'team', lead: 'José Adelino', members: 'José Adelino, Nuno Rodrigues e Pedro Vicente' },
-      { type: 'gallery', id: 'five-a-side', title: 'Torneio de Futebol 5' },
+      {
+        type: 'links',
+        title: 'Memórias',
+        items: [
+          { label: 'Torneio de Futebol 5', href: '/memorias/futebol-5' },
+        ],
+      },
     ],
   },
   {
@@ -138,9 +156,15 @@ export const sections: Page[] = [
       { type: 'h', text: 'Acções a desenvolver' },
       { type: 'list', items: ['Realizar descida do rio Mondego em canoa;', 'Jogo de Paintball;', 'Passeios pedestres de exploração da natureza.'] },
       { type: 'team', lead: 'João Luís Amado', members: 'João Luís Amado e Nuno Rodrigues' },
-      { type: 'gallery', id: 'river-descent', title: 'Descida do Rio' },
-      { type: 'gallery', id: 'paintball', title: 'Paintball' },
-      { type: 'gallery', id: 'hike', title: 'Passeio Pedestre' },
+      {
+        type: 'links',
+        title: 'Memórias',
+        items: [
+          { label: 'Descida do Rio Mondego', href: '/memorias/descida-do-rio-mondego' },
+          { label: 'Paintball', href: '/memorias/paintball' },
+          { label: 'Passeio Pedestre', href: '/memorias/passeio-pedestre' },
+        ],
+      },
     ],
   },
   {

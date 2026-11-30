@@ -5,7 +5,7 @@ All text, photos and documents come from the original site, which stays in its o
 
 ## Languages
 
-Everything a visitor sees is in Portuguese: the text, the page addresses (`/seccoes`, `/atividades`, …), the page file names in `src/pages/`, blog post addresses and the names of downloadable documents. Everything else is in English: code, data names, image and folder names, scripts, the workflow and commit messages.
+Everything a visitor sees is in Portuguese: the text, the page addresses (`/seccoes`, `/memorias`, …), the page file names in `src/pages/`, blog post addresses and the names of downloadable documents. Everything else is in English: code, data names, image and folder names, scripts, the workflow and commit messages.
 
 ## Running it
 
@@ -19,7 +19,8 @@ npm run build      # production build in dist/
 
 | What | Where |
 | --- | --- |
-| Page text (sections, activities, BTT editions, toys, archive) | `src/content/*.ts`: plain data, edit the text directly |
+| Page text (sections, past events, BTT editions, toys) | `src/content/*.ts`: plain data, edit the text directly |
+| Memórias (every past event and its photos) | `src/content/memories.ts`, built from `activities.ts`, `btt.ts` and its own list of events |
 | Pages | `src/pages/*.tsx` (file names match the Portuguese page names) |
 | Contacts, address, links, history timeline | `src/content/site.ts` |
 | Photos, galleries and PDFs | `public/img`, `public/galleries`, `public/docs` |
@@ -28,9 +29,9 @@ npm run build      # production build in dist/
 | Upcoming events (from Facebook) | `src/data/events.json`, photos in `public/events/` (rebuilt on each import) |
 | Look and feel | `src/styles.css` (colours and type at the top) |
 
-### Adding a past activity
+### Adding a past event
 
-Add an entry to `src/content/activities.ts`. A page has a `slug` (its address), `title`, `summary`, an optional `cover` image and a `body` made of blocks: paragraphs (`p`), headings (`h`), lists, images, galleries, documents and facts.
+Add an entry to `src/content/activities.ts`; it appears in *Memórias* (`/memorias/<slug>`). Every image and gallery in its body goes into the event's slideshow, and the rest is shown as text. A page has a `slug` (its address), `title`, `summary`, an optional `cover` image and a `body` made of blocks: paragraphs (`p`), headings (`h`), lists, images, galleries, documents and facts.
 
 ### Regenerating images from the old site
 

@@ -81,7 +81,7 @@ export default function HomePage() {
             <ul className="years" aria-label="Edições">
               {[...editions].reverse().map((e) => (
                 <li key={e.year}>
-                  <Link to={`/rota-das-cortelhas/${e.year}`}>{e.year}</Link>
+                  <Link to={`/memorias/rota-das-cortelhas-${e.year}`}>{e.year}</Link>
                 </li>
               ))}
             </ul>
@@ -120,7 +120,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="section-head">
             <h2>A nossa história</h2>
-            <Link to="/atividades">Arquivo de atividades</Link>
+            <Link to="/memorias">Todas as memórias</Link>
           </div>
           <ol className="timeline">
             {timeline.map((t) => (

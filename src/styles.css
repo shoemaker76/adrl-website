@@ -1027,6 +1027,182 @@ p {
     grid-template-columns: 1fr;
   }
 }
+/* -------------------------------------------------------------- memórias */
+.year-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin-top: 1.5rem;
+}
+.year-jump a {
+  color: #fff;
+  font: 700 1.05rem var(--serif);
+  text-decoration-color: rgb(255 255 255 / 0.4);
+}
+.year-jump a:hover {
+  color: var(--gold);
+}
+.memory-year + .memory-year {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+.memory-year h2 {
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 800;
+  color: var(--pine);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.memory-year h2::after {
+  content: '';
+  flex: 1;
+  height: 3px;
+  background: var(--stone);
+}
+.memory-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
+  gap: 2rem 1.5rem;
+}
+.memory-card a {
+  display: block;
+  color: var(--ink);
+  text-decoration: none;
+}
+.memory-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--pine);
+}
+.memory-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.memory-cover .memory-logo {
+  width: 26%;
+  height: auto;
+}
+.memory-card a:hover .memory-cover img:not(.memory-logo) {
+  transform: scale(1.04);
+}
+.memory-count {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  background: rgb(26 30 27 / 0.82);
+  color: #fff;
+  font-size: var(--t-sm);
+  font-weight: 500;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+.memory-text h3 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.3rem;
+}
+.memory-card a:hover h3 {
+  color: var(--leaf);
+  text-decoration: underline;
+}
+.memory-text p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.0625rem;
+}
+.memory-body {
+  margin-top: 2.5rem;
+}
+
+/* ------------------------------------------------------------- slideshow */
+.slideshow {
+  --yarl__color_backdrop: var(--ink);
+  --yarl__thumbnails_container_background_color: var(--ink);
+  --yarl__thumbnails_thumbnail_active_border_color: var(--gold);
+  --yarl__counter_filter: none;
+}
+.slideshow-stage {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: min(68vh, 44rem);
+  border-radius: var(--radius) var(--radius) 0 0;
+  overflow: hidden;
+}
+.slideshow .yarl__slide_image {
+  cursor: zoom-in;
+}
+.thumb-strip {
+  list-style: none;
+  margin: 0;
+  padding: 0.6rem;
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  background: var(--ink);
+  border-radius: 0 0 var(--radius) var(--radius);
+  scrollbar-color: #5a625b var(--ink);
+  scrollbar-width: thin;
+}
+.thumb-strip li {
+  flex: none;
+  scroll-snap-align: center;
+}
+.thumb-strip button {
+  display: block;
+  width: 6rem;
+  aspect-ratio: 3 / 2;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  background: #2a302b;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+.thumb-strip button:hover,
+.thumb-strip button:focus-visible {
+  opacity: 0.9;
+}
+.thumb-strip button[aria-current='true'] {
+  border-color: var(--gold);
+  opacity: 1;
+}
+.thumb-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slideshow-hint {
+  margin: 0.6rem 0 0;
+  font-size: var(--t-sm);
+  color: var(--ink-soft);
+}
+.slideshow:has(.thumb-strip) .slideshow-stage {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.slideshow:not(:has(.thumb-strip)) .slideshow-stage {
+  border-radius: var(--radius);
+}
+@media (max-width: 40rem) {
+  .slideshow-stage {
+    aspect-ratio: 4 / 3;
+  }
+  .thumb-strip button {
+    width: 4.5rem;
+  }
+}
+
 /* ---------------------------------------------------------- contact form */
 .contact-form {
   display: grid;

@@ -4,11 +4,10 @@ import HomePage from './pages/Inicio';
 import NewsPage, { NewsPostPage } from './pages/Noticias';
 import AssociationPage from './pages/Associacao';
 import SectionsPage, { SectionPage } from './pages/Seccoes';
-import CortelhasPage, { EditionPage, EndurancePage } from './pages/RotaDasCortelhas';
-import ActivitiesPage, { ActivityPage } from './pages/Atividades';
+import CortelhasPage from './pages/RotaDasCortelhas';
+import MemoriesPage, { MemoryPage } from './pages/Memorias';
 import ToysPage from './pages/Brinquedos';
 import GalleryPage from './pages/Galeria';
-import ArchivePage from './pages/Arquivo';
 import ContactsPage from './pages/Contactos';
 import NotFoundPage from './pages/PaginaNaoEncontrada';
 
@@ -21,19 +20,21 @@ export default function App() {
         <Route path="noticias/:slug" element={<NewsPostPage />} />
         {/* earlier addresses of the news and events pages */}
         <Route path="blog" element={<Navigate to="/noticias" replace />} />
-        <Route path="blog/:slug" element={<OldPostAddress />} />
+        <Route path="blog/:slug" element={<OldAddress to={(p) => `/noticias/${p.slug}`} />} />
         <Route path="eventos" element={<Navigate to={{ pathname: '/noticias', hash: '#eventos' }} replace />} />
         <Route path="associacao" element={<AssociationPage />} />
         <Route path="seccoes" element={<SectionsPage />} />
         <Route path="seccoes/:slug" element={<SectionPage />} />
         <Route path="rota-das-cortelhas" element={<CortelhasPage />} />
-        <Route path="rota-das-cortelhas/3h-resistencia" element={<EndurancePage />} />
-        <Route path="rota-das-cortelhas/:year" element={<EditionPage />} />
-        <Route path="atividades" element={<ActivitiesPage />} />
-        <Route path="atividades/:slug" element={<ActivityPage />} />
+        <Route path="memorias" element={<MemoriesPage />} />
+        <Route path="memorias/:slug" element={<MemoryPage />} />
+        {/* earlier addresses of past events */}
+        <Route path="rota-das-cortelhas/3h-resistencia" element={<Navigate to="/memorias/3h-resistencia" replace />} />
+        <Route path="rota-das-cortelhas/:year" element={<OldAddress to={(p) => `/memorias/rota-das-cortelhas-${p.year}`} />} />
+        <Route path="atividades" element={<Navigate to="/memorias" replace />} />
+        <Route path="atividades/:slug" element={<OldAddress to={(p) => `/memorias/${p.slug}`} />} />
         <Route path="brinquedos" element={<ToysPage />} />
         <Route path="galeria" element={<GalleryPage />} />
-        <Route path="arquivo" element={<ArchivePage />} />
         <Route path="contactos" element={<ContactsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
@@ -41,8 +42,7 @@ export default function App() {
   );
 }
 
-/** Sends /blog/<post> to its current address, /noticias/<post>. */
-function OldPostAddress() {
-  const { slug } = useParams();
-  return <Navigate to={`/noticias/${slug}`} replace />;
+/** Redirects an earlier address, built from its parameters, to the current one. */
+function OldAddress({ to }: { to: (params: Readonly<Record<string, string | undefined>>) => string }) {
+  return <Navigate to={to(useParams())} replace />;
 }

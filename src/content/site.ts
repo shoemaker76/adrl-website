@@ -35,10 +35,10 @@ export const location =
 /** Milestones drawn from the original site's pages. */
 export const timeline: { year: string; text: string; to?: string }[] = [
   { year: '1980', text: 'Fundação da Associação, a 13 de Outubro, a partir da Comissão de Moradores do Loureiro.', to: '/associacao' },
-  { year: '2007', text: 'Início do processo RVCC na escola do Loureiro, em protocolo com a Escola Profissional e Tecnológica do Sicó.', to: '/atividades/rvcc' },
-  { year: '2009', text: 'Assinatura do Contrato-Programa “Saúde e Segurança nas Instalações Desportivas”.', to: '/atividades/contrato-programa' },
-  { year: '2010', text: 'Iª Rota das Cortelhas em BTT e 1ª Caminhada da Invêbora. 30º aniversário da ADRL.', to: '/rota-das-cortelhas/2010' },
-  { year: '2013', text: '1º Campeonato de Petanca do Loureiro.', to: '/atividades/petanca' },
-  { year: '2015', text: '35 anos da Associação.', to: '/atividades/aniversarios' },
-  { year: '2018', text: '9ª edição da Rota das Cortelhas, com 120 betetistas.', to: '/rota-das-cortelhas/2018' },
+  { year: '2007', text: 'Início do processo RVCC na escola do Loureiro, em protocolo com a Escola Profissional e Tecnológica do Sicó.', to: '/memorias/rvcc' },
+  { year: '2009', text: 'Assinatura do Contrato-Programa “Saúde e Segurança nas Instalações Desportivas”.', to: '/memorias/contrato-programa' },
+  { year: '2010', text: 'Iª Rota das Cortelhas em BTT e 1ª Caminhada da Invêbora. 30º aniversário da ADRL.', to: '/memorias/rota-das-cortelhas-2010' },
+  { year: '2013', text: '1º Campeonato de Petanca do Loureiro.', to: '/memorias/petanca' },
+  { year: '2015', text: '35 anos da Associação.', to: '/memorias/aniversarios' },
+  { year: '2018', text: '9ª edição da Rota das Cortelhas, com 120 betetistas.', to: '/memorias/rota-das-cortelhas-2018' },
 ];
