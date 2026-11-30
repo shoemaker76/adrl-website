@@ -24,8 +24,9 @@ export default function App() {
         <Route path="associacao" element={<AssociationPage />} />
         <Route path="seccoes" element={<SectionsPage />} />
         <Route path="seccoes/:slug" element={<SectionPage />} />
-        <Route path="rota-das-cortelhas" element={<CortelhasPage />} />
+        <Route path="rota-das-cortelhas" element={<Navigate to="/memorias/rota-das-cortelhas" replace />} />
         <Route path="memorias" element={<MemoriesPage />} />
+        <Route path="memorias/rota-das-cortelhas" element={<CortelhasPage />} />
         <Route path="memorias/:slug" element={<MemoryPage />} />
         {/* earlier addresses of past events */}
         <Route path="rota-das-cortelhas/3h-resistencia" element={<Navigate to="/memorias/3h-resistencia" replace />} />

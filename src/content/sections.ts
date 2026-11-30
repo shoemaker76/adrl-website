@@ -131,7 +131,7 @@ export const sections: Page[] = [
       {
         type: 'links',
         items: [
-          { label: 'BTT — Rota das Cortelhas', href: '/rota-das-cortelhas' },
+          { label: 'BTT — Rota das Cortelhas', href: '/memorias/rota-das-cortelhas' },
         ],
       },
       { type: 'team', lead: 'José Adelino', members: 'José Adelino, Nuno Rodrigues e Pedro Vicente' },

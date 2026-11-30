@@ -7,7 +7,6 @@ const nav = [
   { to: '/noticias', label: 'Notícias e Eventos' },
   { to: '/associacao', label: 'A Associação' },
   { to: '/seccoes', label: 'Secções' },
-  { to: '/rota-das-cortelhas', label: 'Rota das Cortelhas' },
   { to: '/memorias', label: 'Memórias' },
   { to: '/brinquedos', label: 'Brinquedos Populares' },
   { to: '/contactos', label: 'Contactos' },

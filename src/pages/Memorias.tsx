@@ -5,6 +5,7 @@ import Slideshow from '../components/Slideshow';
 import NotFoundPage from './PaginaNaoEncontrada';
 import { asset } from '../lib/asset';
 import { findMemory, memories, memoryAliases, rotaEditions, type Memory } from '../content/memories';
+import { intro } from '../content/btt';
 
 const UNDATED = 'Sem data';
 
@@ -41,6 +42,7 @@ export default function MemoriesPage() {
   return (
     <>
       <PageHead
+        below="var(--ink)"
         title="Memórias"
         lede={`Festas, provas, passeios e projectos da Associação ao longo dos anos: ${memories.length} momentos e ${photos} fotografias.`}
       >
@@ -52,6 +54,27 @@ export default function MemoriesPage() {
           ))}
         </nav>
       </PageHead>
+      <section className="rota-band" aria-labelledby="rota-title">
+        <div className="wrap">
+          <div>
+            <h2 id="rota-title">Rota das Cortelhas</h2>
+            <p>{intro}</p>
+            <ul className="years" aria-label="Edições">
+              {[...rotaEditions].reverse().map((e) => (
+                <li key={e.slug}>
+                  <Link to={`/memorias/${e.slug}`}>{e.year}</Link>
+                </li>
+              ))}
+            </ul>
+            <p style={{ marginTop: '1.5rem' }}>
+              <Link className="btn btn-primary" to="/memorias/rota-das-cortelhas">
+                Ver a prova e todas as edições
+              </Link>
+            </p>
+          </div>
+          <img src={asset('/img/btt/2014.webp')} alt="Betetistas à partida da Rota das Cortelhas 2014" loading="lazy" />
+        </div>
+      </section>
       <section className="section">
         <div className="wrap">
           {groups.map(([year, list]) => (
@@ -81,7 +104,13 @@ export function MemoryPage() {
 
   return (
     <>
-      <PageHead title={m.title} crumbs={[{ label: 'Memórias', to: '/memorias' }]}>
+      <PageHead
+        title={m.title}
+        crumbs={[
+          { label: 'Memórias', to: '/memorias' },
+          ...(m.series ? [{ label: 'Rota das Cortelhas', to: '/memorias/rota-das-cortelhas' }] : []),
+        ]}
+      >
         {(m.date || m.year || m.stats) && (
           <ul className="stats">
             {(m.date || m.year) && <li>{m.date ?? m.year}</li>}

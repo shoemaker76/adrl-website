@@ -4,7 +4,16 @@ import { useTitle } from '../lib/useTitle';
 
 type Crumb = { label: string; to: string };
 
-export default function PageHead({ title, lede, crumbs = [], children }: { title: string; lede?: string; crumbs?: Crumb[]; children?: React.ReactNode }) {
+type Props = {
+  title: string;
+  lede?: string;
+  crumbs?: Crumb[];
+  children?: React.ReactNode;
+  /** colour of whatever follows the header, so the stone wall blends into it */
+  below?: string;
+};
+
+export default function PageHead({ title, lede, crumbs = [], children, below }: Props) {
   useTitle(title);
   return (
     <>
@@ -26,7 +35,7 @@ export default function PageHead({ title, lede, crumbs = [], children }: { title
         </div>
       </header>
       <div style={{ background: 'var(--pine)' }}>
-        <StoneCourse seed={title.length * 31 + 3} courses={2} />
+        <StoneCourse seed={title.length * 31 + 3} courses={2} bottom={below} />
       </div>
     </>
   );

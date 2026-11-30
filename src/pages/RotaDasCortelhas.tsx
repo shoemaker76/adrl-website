@@ -5,13 +5,13 @@ import { asset } from '../lib/asset';
 import { intro } from '../content/btt';
 import { findMemory, rotaEditions } from '../content/memories';
 
-/** Overview of the race; each edition is a memory in /memorias. */
+/** Overview of the race, inside Memórias; each edition is a memory of its own. */
 export default function CortelhasPage() {
   const endurance = findMemory('3h-resistencia');
   const list = endurance ? [...rotaEditions, endurance] : rotaEditions;
   return (
     <>
-      <PageHead title="Rota das Cortelhas" lede="A prova de BTT da ADR Loureiro, pelos trilhos em redor da aldeia.">
+      <PageHead title="Rota das Cortelhas" lede="A prova de BTT da ADR Loureiro, pelos trilhos em redor da aldeia." crumbs={[{ label: 'Memórias', to: '/memorias' }]}>
         <ul className="years" aria-label="Edições">
           {[...rotaEditions].reverse().map((e) => (
             <li key={e.slug}>
