@@ -18,7 +18,7 @@ if (!fs.existsSync(path.join(R, 'caminhada1_online'))) {
 }
 const N = path.join(R, 'caminhada1_online'); // newer copy of the site
 const OUT_IMG = path.join(ROOT, 'public', 'img');
-const OUT_GAL = path.join(ROOT, 'public', 'galerias');
+const OUT_GAL = path.join(ROOT, 'public', 'galleries');
 const OUT_DOC = path.join(ROOT, 'public', 'docs');
 const DATA = path.join(ROOT, 'src', 'data');
 
@@ -206,79 +206,87 @@ async function images() {
   // brand
   mkdir(OUT_IMG);
   fs.copyFileSync(src('favicon.ico'), path.join(ROOT, 'public', 'favicon.ico'));
-  await stitched('imag_emb_adrl', 'adrl_', 'emblema.webp', 800);
-  await img('ADRL email.jpg', 'aniversario-35-anos.webp');
-  await img('aniversario.jpg', 'aniversario-30-anos.webp');
-  await img('imag/publicacao-DR.jpg', 'publicacao-diario-republica.webp');
+  await stitched('imag_emb_adrl', 'adrl_', 'emblem.webp', 800);
+  await img('ADRL email.jpg', 'anniversary-35-years.webp');
+  await img('aniversario.jpg', 'anniversary-30-years.webp');
+  await img('imag/publicacao-DR.jpg', 'official-gazette-1980.webp');
 
-  // infra-estruturas / direcção
-  await stitched('imag_sede', 'adr1_', 'sede.webp');
-  await stitched('imag_parque_despor', 'parque_desp_', 'parque-desportivo.webp');
-  await stitched('imag_organi', 'organi_', 'organograma.webp');
-  await img('localizacao.jpg', 'localizacao.webp');
-  await img('mapa.jpg', 'mapa.webp');
+  // facilities and board
+  await stitched('imag_sede', 'adr1_', 'headquarters.webp');
+  await stitched('imag_parque_despor', 'parque_desp_', 'sports-park.webp');
+  await stitched('imag_organi', 'organi_', 'org-chart.webp');
+  await img('localizacao.jpg', 'location.webp');
+  await img('mapa.jpg', 'map.webp');
 
-  // actividades
-  await stitched('imag_activ', 'feira_', 'loureiro-activo-cartaz.webp');
-  await stitched('campe_sueca', 'sueca_loureiro_2009_', 'campeonato-sueca-2009.webp');
-  await stitched('petanca', 'petanque_', 'petanca-2011.webp');
-  await img('petanque2011_small.png', 'petanca-2011-cartaz.webp');
-  await img('escalafeira.png', 'escala-feira.webp');
-  await img('Digitalizar0001.jpg', 'recolha-oleo.webp');
-  await img('feira de cernache.jpg', 'feira-cernache-1.webp');
-  await img('feira cernache1.jpg', 'feira-cernache-2.webp');
-  await img('gastronomia.jpg', 'feira-cernache-2010.webp');
-  await img('V_Feira_de_Gastronomia_Cernache_web.jpg', 'feira-gastronomia-v.webp');
-  await img('natal/natal.gif', 'natal-2011.webp');
-  await img('images/natal09.jpg', 'natal-2009.webp');
-  await img('images/martir.jpg', 'festa-sao-sebastiao.webp');
-  await img('Flyer.jpg', 'flyer-maratona-btt-2013.webp');
-  await img('MCC-2014web.jpg', 'maratona-cidade-coimbra-2014.webp');
+  // activities
+  await stitched('imag_activ', 'feira_', 'loureiro-activo-poster.webp');
+  await stitched('campe_sueca', 'sueca_loureiro_2009_', 'sueca-tournament-2009.webp');
+  await stitched('petanca', 'petanque_', 'petanque-2011.webp');
+  await img('petanque2011_small.png', 'petanque-2011-poster.webp');
+  await img('escalafeira.png', 'market-teams.webp');
+  await img('Digitalizar0001.jpg', 'cooking-oil-collection.webp');
+  await img('feira de cernache.jpg', 'cernache-food-fair-1.webp');
+  await img('feira cernache1.jpg', 'cernache-food-fair-2.webp');
+  await img('gastronomia.jpg', 'cernache-food-fair-2010.webp');
+  await img('V_Feira_de_Gastronomia_Cernache_web.jpg', 'cernache-food-fair-5th.webp');
+  await img('natal/natal.gif', 'christmas-2011.webp');
+  await img('images/natal09.jpg', 'christmas-2009.webp');
+  await img('images/martir.jpg', 'sao-sebastiao-festival.webp');
+  await img('Flyer.jpg', 'coimbra-mtb-marathon-2013.webp');
+  await img('MCC-2014web.jpg', 'coimbra-mtb-marathon-2014.webp');
   for (const n of ['002', '004', '006', '008', '010', '012'].map((x) => `activproximas_clip_image${x}`)) {
     const d = src('imag_ativi_prox');
     const f = fs.readdirSync(d).find((x) => x.startsWith(n) && !x.endsWith('.mno'));
     if (f) await toWebp(path.join(d, f), path.join(OUT_IMG, 'rvcc', `${n.slice(-3)}.webp`), 600);
   }
   for (const [i, n] of ['002', '004', '006'].entries())
-    await img(`lou_activo_clip_image${n}_0000.gif`, `loureiro-activo-grafico-${i + 1}.webp`, 900);
+    await img(`lou_activo_clip_image${n}_0000.gif`, `loureiro-activo-chart-${i + 1}.webp`, 900);
 
-  // brinquedos populares
-  for (const f of ['andador.png', 'mota.png', 'espingarda.png', 'arraioco.jpg', 'carro.png', 'carrula.png', 'trotinete.png'])
-    await img(`brinquedos pgn/${f}`, `brinquedos/${f.replace(/\.\w+$/, '')}.webp`, 900);
+  // traditional toys collection
+  const toys = {
+    'andador.png': 'walker',
+    'mota.png': 'wooden-motorbike',
+    'espingarda.png': 'cane-gun',
+    'arraioco.jpg': 'nut-whirligig',
+    'carro.png': 'cart',
+    'carrula.png': 'carrula',
+    'trotinete.png': 'kick-scooter',
+  };
+  for (const [from, to] of Object.entries(toys)) await img(`brinquedos pgn/${from}`, `toys/${to}.webp`, 900);
 
   // BTT Rota das Cortelhas
   const btt = {
-    'btt/titulo.jpg': 'titulo.webp',
+    'btt/titulo.jpg': 'title.webp',
     'btt1.JPG': '2010.webp',
-    'images/CARTAZBTT2011.jpg': '2011-cartaz.webp',
+    'images/CARTAZBTT2011.jpg': '2011-poster.webp',
     'bttpartida.jpg': '2011.webp',
     'btt/btt_fotonet.jpg': '2012.webp',
-    'btt/cartaz_net.jpg': '2012-cartaz.webp',
+    'btt/cartaz_net.jpg': '2012-poster.webp',
     'btt/Cortelhas.JPG': '2013.webp',
-    'btt/cartaz2013_net.jpg': '2013-cartaz.webp',
+    'btt/cartaz2013_net.jpg': '2013-poster.webp',
     'btt/Foto2014.jpg': '2014.webp',
-    'btt/cartaz2014_web.jpg': '2014-cartaz.webp',
+    'btt/cartaz2014_web.jpg': '2014-poster.webp',
     'btt/rota15.JPG': '2015.webp',
-    'btt/cartaz2015_web.jpg': '2015-cartaz.webp',
+    'btt/cartaz2015_web.jpg': '2015-poster.webp',
     'btt/foto2016.jpg': '2016.webp',
-    'btt/cartaz_net2016.jpg': '2016-cartaz.webp',
-    'btt/cartaz rota 17.jpeg': '2017-cartaz.webp',
-    'btt/cartaz_rota_cortelhas-18.png': '2018-cartaz.webp',
-    'btt/net3HResis.jpg': '3h-resistencia-cartaz.webp',
-    'btt/brunopereira.jpg': '3h-resistencia.webp',
-    'btt/btt 60km.jpg': 'altimetria-60km.webp',
-    'btt/btt30km.jpg': 'altimetria-30km.webp',
-    'altimetria/altimetria 50km.jpg': 'altimetria-2011-50km.webp',
-    'altimetria/altimetria25km.jpg': 'altimetria-2011-25km.webp',
-    'altimetria 2014.jpg': 'altimetria-2014.webp',
-    'caminhada_foto.JPG': 'caminhada-2010.webp',
+    'btt/cartaz_net2016.jpg': '2016-poster.webp',
+    'btt/cartaz rota 17.jpeg': '2017-poster.webp',
+    'btt/cartaz_rota_cortelhas-18.png': '2018-poster.webp',
+    'btt/net3HResis.jpg': '3h-endurance-poster.webp',
+    'btt/brunopereira.jpg': '3h-endurance.webp',
+    'btt/btt 60km.jpg': 'elevation-60km.webp',
+    'btt/btt30km.jpg': 'elevation-30km.webp',
+    'altimetria/altimetria 50km.jpg': 'elevation-2011-50km.webp',
+    'altimetria/altimetria25km.jpg': 'elevation-2011-25km.webp',
+    'altimetria 2014.jpg': 'elevation-2014.webp',
+    'caminhada_foto.JPG': 'walk-2010.webp',
   };
   for (const [from, to] of Object.entries(btt)) await img(from, `btt/${to}`);
 }
 
 // ------------------------------------------------------------ documents --
 const DOCS = {
-  arquivo: {
+  archive: {
     'botoes/arquivos/Plano Actividades 2006.pdf': 'plano-actividades-2006.pdf',
     'botoes/arquivos/Plano Actividades 2007.pdf': 'plano-actividades-2007.pdf',
     'botoes/arquivos/Plano Actividades 2008_1.pdf': 'plano-actividades-2008.pdf',
@@ -293,7 +301,7 @@ const DOCS = {
     'botoes/arquivos/R Actividades 2010.pdf': 'relatorio-actividades-2010.pdf',
     '../comunicado.pdf': 'comunicado.pdf',
   },
-  jornal: Object.fromEntries(
+  newspaper: Object.fromEntries(
     fs.readdirSync(path.join(R, 'jornal')).filter((f) => f.endsWith('.pdf')).map((f) => [
       `../jornal/${f}`,
       f
@@ -304,7 +312,7 @@ const DOCS = {
         .replace(/-+/g, '-'),
     ]),
   ),
-  feira: {
+  market: {
     'escala_feira.pdf': 'escala-feira.pdf',
     'escala_bar.pdf': 'escala-bar.pdf',
   },
@@ -343,46 +351,46 @@ await images();
 console.log('images done');
 docs();
 
-await addGallery('btt-2010-partida', 'Rota das Cortelhas 2010 — Partida', listImages(path.join(R, 'Fotosbtt_partida/data/images')));
-await addGallery('btt-2010-percurso', 'Rota das Cortelhas 2010 — Percurso', listImages(path.join(R, 'online_fotos/data/images')));
-await addGallery('btt-2010-percurso-2', 'Rota das Cortelhas 2010 — Percurso (2)', listImages(path.join(N, 'online_fotosbtt_1/data/images')));
-await addGallery('btt-caminhos', 'Os caminhos da Rota das Cortelhas', listImages(src('caminhos')));
-await addGallery('caminhada-2010', '1ª Caminhada da Invêbora 2010', listImages(path.join(R, 'caminhada_online/data/images')));
-await addGallery('caminhada-2010-2', '1ª Caminhada da Invêbora 2010 — Novas fotos', listImages(path.join(N, 'caminhada1_online/data/images')));
+await addGallery('btt-2010-start', 'Rota das Cortelhas 2010 — Partida', listImages(path.join(R, 'Fotosbtt_partida/data/images')));
+await addGallery('btt-2010-course', 'Rota das Cortelhas 2010 — Percurso', listImages(path.join(R, 'online_fotos/data/images')));
+await addGallery('btt-2010-course-2', 'Rota das Cortelhas 2010 — Percurso (2)', listImages(path.join(N, 'online_fotosbtt_1/data/images')));
+await addGallery('btt-trails', 'Os caminhos da Rota das Cortelhas', listImages(src('caminhos')));
+await addGallery('walk-2010', '1ª Caminhada da Invêbora 2010', listImages(path.join(R, 'caminhada_online/data/images')));
+await addGallery('walk-2010-2', '1ª Caminhada da Invêbora 2010 — Novas fotos', listImages(path.join(N, 'caminhada1_online/data/images')));
 
 const swf = {
   'paintball': 'paint_ball',
-  'descida-rio': 'descida_rio',
-  'passeio-pedestre': 'passeio_pedestre',
-  'natal': 'natal',
-  'excursao-obidos': 'excursoes',
-  'tensao-arterial': 'tensao_arterial',
+  'river-descent': 'descida_rio',
+  'hike': 'passeio_pedestre',
+  'christmas': 'natal',
+  'obidos-trip': 'excursoes',
+  'blood-pressure': 'tensao_arterial',
   'loureiro-activo': 'Loureiro_com_saude',
-  'dia-crianca': 'dia_crianca',
-  'aniversario-adrl': 'aniversario_adrl',
-  'teatro': 'teatro',
-  'feira-medieval': 'medieval',
-  'futebol-5': 'futebol5',
-  'protocolo-idp': 'protocolo',
+  'childrens-day': 'dia_crianca',
+  'adrl-anniversary': 'aniversario_adrl',
+  'theatre': 'teatro',
+  'medieval-fair': 'medieval',
+  'five-a-side': 'futebol5',
+  'idp-contract': 'protocolo',
   'rvcc': 'rvcc',
-  'exposicoes': 'exposicoes',
+  'exhibitions': 'exposicoes',
 };
 const titles = {
   'paintball': 'Paintball',
-  'descida-rio': 'Descida do Rio Mondego',
-  'passeio-pedestre': 'Passeio Pedestre',
-  'natal': 'Festa de Natal',
-  'excursao-obidos': 'Excursão a Óbidos',
-  'tensao-arterial': 'Avaliação da Tensão Arterial',
+  'river-descent': 'Descida do Rio Mondego',
+  'hike': 'Passeio Pedestre',
+  'christmas': 'Festa de Natal',
+  'obidos-trip': 'Excursão a Óbidos',
+  'blood-pressure': 'Avaliação da Tensão Arterial',
   'loureiro-activo': 'Loureiro Activo — Com Saúde',
-  'dia-crianca': 'Dia da Criança',
-  'aniversario-adrl': 'Aniversário da ADRL',
-  'teatro': 'Teatro',
-  'feira-medieval': 'Feira Medieval de Coimbra',
-  'futebol-5': 'Torneio de Futebol 5',
-  'protocolo-idp': 'Assinatura do Contrato-Programa',
+  'childrens-day': 'Dia da Criança',
+  'adrl-anniversary': 'Aniversário da ADRL',
+  'theatre': 'Teatro',
+  'medieval-fair': 'Feira Medieval de Coimbra',
+  'five-a-side': 'Torneio de Futebol 5',
+  'idp-contract': 'Assinatura do Contrato-Programa',
   'rvcc': 'RVCC — Dia da apresentação final',
-  'exposicoes': 'Exposições',
+  'exhibitions': 'Exposições',
 };
 for (const [id, name] of Object.entries(swf)) await addGallery(id, titles[id], swfGallery(name));
 

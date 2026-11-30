@@ -1,9 +1,9 @@
 import type { Page } from './types';
 
-export type Orgao = { name: string; members: [string, string][] };
+export type BoardBody = { name: string; members: [string, string][] };
 
-/** Órgãos sociais — most recent list from the original site. */
-export const orgaos: Orgao[] = [
+/** Board members: the most recent list from the original site. */
+export const board: BoardBody[] = [
   {
     name: 'Direcção',
     members: [
@@ -36,7 +36,7 @@ export const orgaos: Orgao[] = [
 ];
 
 /** The earlier list, kept for the record. */
-export const orgaosAnteriores: Orgao[] = [
+export const previousBoard: BoardBody[] = [
   {
     name: 'Direcção',
     members: [
@@ -66,12 +66,12 @@ export const orgaosAnteriores: Orgao[] = [
   },
 ];
 
-export const infraestruturas: Page[] = [
+export const facilities: Page[] = [
   {
     slug: 'sede',
     title: 'Sede',
     summary: 'Uma casa em ruínas reconstruída com a ajuda de todos.',
-    cover: '/img/sede.webp',
+    cover: '/img/headquarters.webp',
     body: [
       { type: 'p', text: 'Pode dizer-se que a A.D.R.L. teve inicio sobre a forma da Comissão de Moradores do Loureiro.' },
       {
@@ -82,21 +82,21 @@ export const infraestruturas: Page[] = [
         type: 'p',
         text: 'Alguns anos mais tarde, depois da transição efectuada de comissão de Moradores para a agora denominada Associação Desportiva e Recreativa do Loureiro, esta adquiriu um edificio anexo, também em ruinas e reconstruiu-o, alargando assim o património.',
       },
-      { type: 'img', src: '/img/sede.webp', alt: 'Edifício da sede da ADR Loureiro' },
+      { type: 'img', src: '/img/headquarters.webp', alt: 'Edifício da sede da ADR Loureiro' },
     ],
   },
   {
     slug: 'parque-desportivo',
     title: 'Parque Desportivo',
     summary: 'Campo de futebol de 11, polidesportivo, balneários e casa de apoio.',
-    cover: '/img/parque-desportivo.webp',
+    cover: '/img/sports-park.webp',
     body: [
       {
         type: 'p',
         text: 'A Associação Desportiva e Recreativa do Loureiro é proprietária de um espaço destinado à prática desportiva, com um campo de futebol de 11 e um polidesportivo descoberto destinado à prática de diversas modalidades desportivas como sejam: futebol de 5; ténis; andebol de 7; etc.',
       },
       { type: 'p', text: 'A área contempla também uma infra-estrutura indispensável de balneários e uma casa de apoio.' },
-      { type: 'img', src: '/img/parque-desportivo.webp', alt: 'Polidesportivo da ADR Loureiro' },
+      { type: 'img', src: '/img/sports-park.webp', alt: 'Polidesportivo da ADR Loureiro' },
     ],
   },
 ];

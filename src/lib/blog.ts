@@ -1,5 +1,5 @@
 import type { Photo } from '../components/Gallery';
-import eventosData from '../data/eventos.json';
+import eventsData from '../data/events.json';
 
 export type Post = {
   slug: string;
@@ -28,7 +28,7 @@ export const excerpt = (p: Post, max = 180) => {
   return t.length > max ? t.slice(0, t.lastIndexOf(' ', max)) + '…' : t;
 };
 
-export type Evento = {
+export type CalendarEvent = {
   id: string;
   name: string;
   description: string;
@@ -39,16 +39,16 @@ export type Evento = {
   url: string;
 };
 
-const eventos = (eventosData as { events: Evento[] }).events;
+const events = (eventsData as { events: CalendarEvent[] }).events;
 
 export const upcomingEvents = () => {
   const now = Date.now();
-  return eventos.filter((e) => new Date(e.end ?? e.start).getTime() >= now).sort((a, b) => +new Date(a.start) - +new Date(b.start));
+  return events.filter((e) => new Date(e.end ?? e.start).getTime() >= now).sort((a, b) => +new Date(a.start) - +new Date(b.start));
 };
 
 export const pastEvents = () => {
   const now = Date.now();
-  return eventos.filter((e) => new Date(e.end ?? e.start).getTime() < now).sort((a, b) => +new Date(b.start) - +new Date(a.start));
+  return events.filter((e) => new Date(e.end ?? e.start).getTime() < now).sort((a, b) => +new Date(b.start) - +new Date(a.start));
 };
 
 export const FACEBOOK_URL = 'https://www.facebook.com/adrloureiro';

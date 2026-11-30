@@ -6,16 +6,16 @@
 
 /* ---------------------------------------------------------------- tokens */
 :root {
-  --pinho: #1d4a2c; /* pine green — header, hero */
-  --pinho-escuro: #143521;
-  --folha: #3b8a4c; /* badge green — links, accents */
-  --vermelho: #c0322b; /* badge red — dates only */
-  --ouro: #e6b53a; /* shield yellow — sparingly */
-  --pedra: #d8d4ca; /* dry-stone grey */
-  --pedra-clara: #efede7;
-  --papel: #fbfaf7;
-  --tinta: #1a1e1b;
-  --tinta-suave: #4b524c;
+  --pine: #1d4a2c; /* header, hero */
+  --pine-dark: #143521;
+  --leaf: #3b8a4c; /* badge green: links, accents */
+  --red: #c0322b; /* badge red: dates only */
+  --gold: #e6b53a; /* shield yellow: use sparingly */
+  --stone: #d8d4ca; /* dry-stone grey */
+  --stone-light: #efede7;
+  --paper: #fbfaf7;
+  --ink: #1a1e1b;
+  --ink-soft: #4b524c;
 
   --serif: 'Alegreya Variable', 'Alegreya', Georgia, serif;
   --sans: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
@@ -47,8 +47,8 @@ html {
 
 body {
   margin: 0;
-  background: var(--papel);
-  color: var(--tinta);
+  background: var(--paper);
+  color: var(--ink);
   font: 400 var(--t-base) / 1.55 var(--sans);
   font-kerning: normal;
   text-rendering: optimizeLegibility;
@@ -61,16 +61,16 @@ img {
 }
 
 a {
-  color: var(--folha);
+  color: var(--leaf);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
 a:hover {
-  color: var(--pinho);
+  color: var(--pine);
 }
 
 :focus-visible {
-  outline: 3px solid var(--ouro);
+  outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
 
@@ -109,8 +109,8 @@ p {
   position: absolute;
   left: -999px;
   top: 0.5rem;
-  background: var(--ouro);
-  color: var(--tinta);
+  background: var(--gold);
+  color: var(--ink);
   padding: 0.5rem 1rem;
   z-index: 100;
 }
@@ -129,7 +129,7 @@ p {
 
 /* ---------------------------------------------------------------- header */
 .site-header {
-  background: var(--pinho);
+  background: var(--pine);
   color: #fff;
   position: sticky;
   top: 0;
@@ -195,7 +195,7 @@ p {
   border-bottom-color: rgb(255 255 255 / 0.5);
 }
 .site-nav a[aria-current='page'] {
-  border-bottom-color: var(--ouro);
+  border-bottom-color: var(--gold);
 }
 
 @media (max-width: 62rem) {
@@ -208,7 +208,7 @@ p {
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--pinho-escuro);
+    background: var(--pine-dark);
     padding: 0.5rem var(--gap) 1.25rem;
   }
   .site-nav.open {
@@ -234,7 +234,7 @@ p {
 
 /* ------------------------------------------------------------------ hero */
 .hero {
-  background: var(--pinho);
+  background: var(--pine);
   color: #fff;
 }
 .hero-inner {
@@ -277,7 +277,7 @@ p {
 }
 .hero-founded {
   font: 500 1rem var(--sans);
-  color: var(--ouro);
+  color: var(--gold);
   margin-bottom: 1rem;
 }
 
@@ -298,12 +298,12 @@ p {
   border: 2px solid transparent;
 }
 .btn-primary {
-  background: var(--ouro);
-  color: var(--tinta);
+  background: var(--gold);
+  color: var(--ink);
 }
 .btn-primary:hover {
   background: #f0c654;
-  color: var(--tinta);
+  color: var(--ink);
 }
 .btn-ghost {
   border-color: rgb(255 255 255 / 0.6);
@@ -314,11 +314,11 @@ p {
   color: #fff;
 }
 .btn-line {
-  border-color: var(--folha);
-  color: var(--pinho);
+  border-color: var(--leaf);
+  color: var(--pine);
 }
 .btn-line:hover {
-  background: var(--folha);
+  background: var(--leaf);
   color: #fff;
 }
 
@@ -339,15 +339,15 @@ p {
 }
 .section-head p {
   margin: 0;
-  color: var(--tinta-suave);
+  color: var(--ink-soft);
 }
 .section-alt {
-  background: var(--pedra-clara);
+  background: var(--stone-light);
 }
 
 /* ------------------------------------------------------------ page heads */
 .page-head {
-  background: var(--pinho);
+  background: var(--pine);
   color: #fff;
   padding-block: clamp(2rem, 5vw, 3.5rem) 1.25rem;
 }
@@ -389,7 +389,7 @@ p {
   margin-bottom: 0.35em;
 }
 .prose li::marker {
-  color: var(--folha);
+  color: var(--leaf);
 }
 
 .figure {
@@ -401,7 +401,7 @@ p {
 }
 .figure figcaption {
   font-size: var(--t-sm);
-  color: var(--tinta-suave);
+  color: var(--ink-soft);
   margin-top: 0.5rem;
 }
 .figure.narrow img {
@@ -433,7 +433,7 @@ p {
 }
 
 .team {
-  border-left: 3px solid var(--folha);
+  border-left: 3px solid var(--leaf);
   padding: 0.25rem 0 0.25rem 1rem;
   margin: 2rem 0;
 }
@@ -454,15 +454,15 @@ p {
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 0.8rem;
-  border: 1px solid var(--pedra);
+  border: 1px solid var(--stone);
   background: #fff;
   border-radius: var(--radius);
   text-decoration: none;
-  color: var(--pinho);
+  color: var(--pine);
   font-weight: 500;
 }
 .doc-list a:hover {
-  border-color: var(--folha);
+  border-color: var(--leaf);
 }
 .doc-list svg {
   flex: none;
@@ -479,7 +479,7 @@ p {
 }
 .gallery h3 span {
   font: 400 var(--t-sm) var(--sans);
-  color: var(--tinta-suave);
+  color: var(--ink-soft);
 }
 .gallery-grid {
   display: grid;
@@ -489,7 +489,7 @@ p {
 .gallery-grid button {
   padding: 0;
   border: 0;
-  background: var(--pedra);
+  background: var(--stone);
   cursor: zoom-in;
   aspect-ratio: 4 / 3;
   overflow: hidden;
@@ -503,8 +503,8 @@ p {
 .gallery-more {
   margin-top: 0.75rem;
   background: none;
-  border: 1px solid var(--folha);
-  color: var(--pinho);
+  border: 1px solid var(--leaf);
+  color: var(--pine);
   font: 700 1rem var(--sans);
   padding: 0.5rem 1rem;
   border-radius: var(--radius);
@@ -526,14 +526,14 @@ p {
   align-items: start;
   padding: 1.25rem;
   background: #fff;
-  border: 1px solid var(--pedra);
+  border: 1px solid var(--stone);
   border-radius: var(--radius);
 }
 .event-date {
   text-align: center;
   font-family: var(--serif);
   line-height: 1;
-  color: var(--vermelho);
+  color: var(--red);
 }
 .event-date strong {
   display: block;
@@ -555,7 +555,7 @@ p {
   text-decoration: underline;
 }
 .event-meta {
-  color: var(--tinta-suave);
+  color: var(--ink-soft);
   font-size: var(--t-sm);
   margin-bottom: 0.4rem;
 }
@@ -596,17 +596,17 @@ p {
   width: 100%;
   border-radius: var(--radius);
   margin-bottom: 0.8rem;
-  background: var(--pedra);
+  background: var(--stone);
 }
-.post-noimg {
+.post-no-image {
   aspect-ratio: 4 / 3;
   border-radius: var(--radius);
   margin-bottom: 0.8rem;
-  background: var(--pinho);
+  background: var(--pine);
   display: grid;
   place-items: center;
 }
-.post .post-noimg img {
+.post .post-no-image img {
   width: 22%;
   aspect-ratio: auto;
   background: none;
@@ -615,7 +615,7 @@ p {
 }
 .post time {
   font-size: var(--t-sm);
-  color: var(--vermelho);
+  color: var(--red);
   font-weight: 700;
 }
 .post h3 {
@@ -630,7 +630,7 @@ p {
   text-decoration: underline;
 }
 .post p {
-  color: var(--tinta-suave);
+  color: var(--ink-soft);
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -650,10 +650,10 @@ p {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius);
-  background: var(--pedra);
+  background: var(--stone);
 }
 .post-featured time {
-  color: var(--vermelho);
+  color: var(--red);
   font-weight: 700;
 }
 .post-featured h2 {
@@ -667,7 +667,7 @@ p {
   text-decoration: underline;
 }
 .post-featured p {
-  color: var(--tinta-suave);
+  color: var(--ink-soft);
 }
 @media (max-width: 52rem) {
   .post-featured {
@@ -675,7 +675,7 @@ p {
   }
 }
 .post-date {
-  color: var(--ouro);
+  color: var(--gold);
   font-weight: 500;
   margin-top: 0.5rem !important;
 }
@@ -684,18 +684,18 @@ p {
   gap: 0.25rem;
   padding: 1rem 1.25rem;
   margin: 1.5rem 0;
-  border: 1px solid var(--pedra);
-  border-left: 3px solid var(--folha);
+  border: 1px solid var(--stone);
+  border-left: 3px solid var(--leaf);
   border-radius: var(--radius);
   background: #fff;
   text-decoration: none;
-  color: var(--tinta);
+  color: var(--ink);
 }
 .link-card span {
-  color: var(--tinta-suave);
+  color: var(--ink-soft);
 }
 .link-card small {
-  color: var(--folha);
+  color: var(--leaf);
 }
 .link-card:hover strong {
   text-decoration: underline;
@@ -706,13 +706,13 @@ p {
   gap: 1.5rem;
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--pedra);
+  border-top: 1px solid var(--stone);
 }
 .post-nav a {
   display: grid;
   gap: 0.2rem;
   font: 700 1.2rem/1.25 var(--serif);
-  color: var(--pinho);
+  color: var(--pine);
   text-decoration: none;
 }
 .post-nav a:hover {
@@ -720,7 +720,7 @@ p {
 }
 .post-nav small {
   font: 400 var(--t-sm) var(--sans);
-  color: var(--tinta-suave);
+  color: var(--ink-soft);
 }
 .post-nav .next {
   text-align: right;
@@ -728,7 +728,7 @@ p {
 
 .empty {
   padding: 1.5rem;
-  border: 1px dashed var(--pedra);
+  border: 1px dashed var(--stone);
   border-radius: var(--radius);
   background: #fff;
   max-width: 44rem;
@@ -742,10 +742,10 @@ p {
   list-style: none;
   padding: 0;
   margin: 0;
-  border-top: 1px solid var(--pedra);
+  border-top: 1px solid var(--stone);
 }
 .index-list li {
-  border-bottom: 1px solid var(--pedra);
+  border-bottom: 1px solid var(--stone);
 }
 .index-list a {
   display: grid;
@@ -754,17 +754,17 @@ p {
   align-items: center;
   padding: 1rem 0;
   text-decoration: none;
-  color: var(--tinta);
+  color: var(--ink);
 }
 .index-list a:hover h3 {
-  color: var(--folha);
+  color: var(--leaf);
   text-decoration: underline;
 }
 .index-list .thumb {
   aspect-ratio: 4 / 3;
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--pedra-clara);
+  background: var(--stone-light);
   display: grid;
   place-items: center;
 }
@@ -784,10 +784,10 @@ p {
 }
 .index-list p {
   margin: 0;
-  color: var(--tinta-suave);
+  color: var(--ink-soft);
 }
 .index-list .year {
-  color: var(--vermelho);
+  color: var(--red);
   font-weight: 700;
   font-size: var(--t-sm);
 }
@@ -804,7 +804,7 @@ p {
 
 /* ------------------------------------------------------ rota das cortelhas */
 .rota-band {
-  background: var(--tinta);
+  background: var(--ink);
   color: #fff;
   position: relative;
 }
@@ -850,19 +850,19 @@ p {
 }
 .years a:hover,
 .years a[aria-current='page'] {
-  background: var(--ouro);
-  border-color: var(--ouro);
-  color: var(--tinta);
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
 }
 .years.on-light a {
-  color: var(--pinho);
-  border-color: var(--pedra);
+  color: var(--pine);
+  border-color: var(--stone);
   background: #fff;
 }
 .years.on-light a:hover,
 .years.on-light a[aria-current='page'] {
-  background: var(--pinho);
-  border-color: var(--pinho);
+  background: var(--pine);
+  border-color: var(--pine);
   color: #fff;
 }
 
@@ -886,7 +886,7 @@ p {
   font-weight: 500;
 }
 .stats li {
-  color: var(--ouro);
+  color: var(--gold);
 }
 @media (max-width: 52rem) {
   .edition {
@@ -905,7 +905,7 @@ p {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
   gap: 0;
-  border-top: 3px solid var(--pinho);
+  border-top: 3px solid var(--pine);
 }
 .timeline li {
   padding: 1rem 1.25rem 0 0;
@@ -919,15 +919,15 @@ p {
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: var(--papel);
-  border: 3px solid var(--pinho);
+  background: var(--paper);
+  border: 3px solid var(--pine);
 }
 .section-alt .timeline li::before {
-  background: var(--pedra-clara);
+  background: var(--stone-light);
 }
 .timeline .y {
   font: 800 1.6rem/1 var(--serif);
-  color: var(--pinho);
+  color: var(--pine);
   display: block;
   margin: 0.4rem 0 0.4rem;
 }
@@ -936,11 +936,11 @@ p {
   margin: 0;
 }
 .timeline a {
-  color: var(--tinta);
+  color: var(--ink);
   text-decoration: none;
 }
 .timeline a:hover {
-  color: var(--folha);
+  color: var(--leaf);
   text-decoration: underline;
 }
 
@@ -958,7 +958,7 @@ p {
 .toy figure {
   margin: 0;
   background: #fff;
-  border: 1px solid var(--pedra);
+  border: 1px solid var(--stone);
   border-radius: var(--radius);
   padding: 1rem;
 }
@@ -969,7 +969,7 @@ p {
 }
 .toy .aka {
   font-style: italic;
-  color: var(--tinta-suave);
+  color: var(--ink-soft);
 }
 @media (max-width: 44rem) {
   .toy {
@@ -984,7 +984,7 @@ p {
 .toy-strip figure {
   margin: 0;
   background: #fff;
-  border: 1px solid var(--pedra);
+  border: 1px solid var(--stone);
   border-radius: var(--radius);
   padding: 1rem;
   text-align: center;
@@ -997,19 +997,19 @@ p {
 }
 
 /* --------------------------------------------------------------- people */
-.orgaos {
+.board {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
   gap: 2rem;
 }
-.orgaos dl {
+.board dl {
   margin: 0;
 }
-.orgaos dt {
+.board dt {
   font-size: var(--t-sm);
-  color: var(--tinta-suave);
+  color: var(--ink-soft);
 }
-.orgaos dd {
+.board dd {
   margin: 0 0 0.6rem;
   font-weight: 500;
 }
@@ -1031,12 +1031,12 @@ p {
   aspect-ratio: 4 / 3;
   border: 0;
   border-radius: var(--radius);
-  background: var(--pedra);
+  background: var(--stone);
 }
 
 /* --------------------------------------------------------------- footer */
 .site-footer {
-  background: var(--pinho-escuro);
+  background: var(--pine-dark);
   color: rgb(255 255 255 / 0.85);
   font-size: 1.0625rem;
 }

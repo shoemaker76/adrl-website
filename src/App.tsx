@@ -1,40 +1,40 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
-import Home from './pages/Home';
-import Blog, { BlogPost } from './pages/Blog';
-import Eventos from './pages/Eventos';
-import Associacao from './pages/Associacao';
-import Seccoes, { SeccaoPage } from './pages/Seccoes';
-import Rota, { EdicaoPage, ResistenciaPage } from './pages/Rota';
-import Atividades, { AtividadePage } from './pages/Atividades';
-import Brinquedos from './pages/Brinquedos';
-import Galeria from './pages/Galeria';
-import Arquivo from './pages/Arquivo';
-import Contactos from './pages/Contactos';
-import NotFound from './pages/NotFound';
+import HomePage from './pages/Inicio';
+import BlogPage, { BlogPostPage } from './pages/Blog';
+import EventsPage from './pages/Eventos';
+import AssociationPage from './pages/Associacao';
+import SectionsPage, { SectionPage } from './pages/Seccoes';
+import CortelhasPage, { EditionPage, EndurancePage } from './pages/RotaDasCortelhas';
+import ActivitiesPage, { ActivityPage } from './pages/Atividades';
+import ToysPage from './pages/Brinquedos';
+import GalleryPage from './pages/Galeria';
+import ArchivePage from './pages/Arquivo';
+import ContactsPage from './pages/Contactos';
+import NotFoundPage from './pages/PaginaNaoEncontrada';
 
 export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Home />} />
-        <Route path="blog" element={<Blog />} />
-        <Route path="blog/:slug" element={<BlogPost />} />
-        <Route path="eventos" element={<Eventos />} />
+        <Route index element={<HomePage />} />
+        <Route path="blog" element={<BlogPage />} />
+        <Route path="blog/:slug" element={<BlogPostPage />} />
+        <Route path="eventos" element={<EventsPage />} />
         <Route path="noticias" element={<Navigate to="/blog" replace />} />
-        <Route path="associacao" element={<Associacao />} />
-        <Route path="seccoes" element={<Seccoes />} />
-        <Route path="seccoes/:slug" element={<SeccaoPage />} />
-        <Route path="rota-das-cortelhas" element={<Rota />} />
-        <Route path="rota-das-cortelhas/3h-resistencia" element={<ResistenciaPage />} />
-        <Route path="rota-das-cortelhas/:year" element={<EdicaoPage />} />
-        <Route path="atividades" element={<Atividades />} />
-        <Route path="atividades/:slug" element={<AtividadePage />} />
-        <Route path="brinquedos" element={<Brinquedos />} />
-        <Route path="galeria" element={<Galeria />} />
-        <Route path="arquivo" element={<Arquivo />} />
-        <Route path="contactos" element={<Contactos />} />
-        <Route path="*" element={<NotFound />} />
+        <Route path="associacao" element={<AssociationPage />} />
+        <Route path="seccoes" element={<SectionsPage />} />
+        <Route path="seccoes/:slug" element={<SectionPage />} />
+        <Route path="rota-das-cortelhas" element={<CortelhasPage />} />
+        <Route path="rota-das-cortelhas/3h-resistencia" element={<EndurancePage />} />
+        <Route path="rota-das-cortelhas/:year" element={<EditionPage />} />
+        <Route path="atividades" element={<ActivitiesPage />} />
+        <Route path="atividades/:slug" element={<ActivityPage />} />
+        <Route path="brinquedos" element={<ToysPage />} />
+        <Route path="galeria" element={<GalleryPage />} />
+        <Route path="arquivo" element={<ArchivePage />} />
+        <Route path="contactos" element={<ContactsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );

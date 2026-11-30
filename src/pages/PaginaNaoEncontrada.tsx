@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import PageHead from '../components/PageHead';
 
-export default function NotFound() {
+export default function NotFoundPage() {
   return (
     <>
       <PageHead title="Página não encontrada" lede="Esta página não existe ou mudou de endereço." />

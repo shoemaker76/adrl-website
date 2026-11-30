@@ -1,4 +1,4 @@
-name: Publicar site
+name: Publish site
 
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
 
       - run: npm ci
 
-      - name: Importar publicações e eventos do Facebook
+      - name: Import posts and events from Facebook
         run: npm run facebook
         env:
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
@@ -42,17 +42,17 @@ jobs:
 
       # Imported content is kept in the repository, so the blog keeps its full history.
       # (Pushes made with the workflow token don't start this workflow again.)
-      - name: Guardar publicações e eventos novos
+      - name: Save new posts and events
         id: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add src/content/blog public/blog src/data/eventos.json public/eventos
+          git add src/content/blog public/blog src/data/events.json public/events
           if git diff --cached --quiet; then
-            echo "Nada de novo no Facebook."
+            echo "Nothing new on Facebook."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Facebook: publicações e eventos importados"
+            git commit -m "Import posts and events from Facebook"
             git pull --rebase
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
@@ -60,7 +60,7 @@ jobs:
 
       # Scheduled runs only republish when Facebook brought something new;
       # pushes and manual runs always republish.
-      - name: Decidir se é preciso publicar
+      - name: Decide whether to publish
         id: publish
         run: echo "publish=${{ github.event_name != 'schedule' || steps.save.outputs.changed == 'true' }}" >> "$GITHUB_OUTPUT"
 
@@ -68,7 +68,7 @@ jobs:
         if: steps.publish.outputs.publish == 'true'
         uses: actions/configure-pages@v5
 
-      - name: Construir o site
+      - name: Build site
         if: steps.publish.outputs.publish == 'true'
         run: npm run build
         env:

@@ -1,11 +1,11 @@
 import type { Page } from './types';
 
-export const seccoes: Page[] = [
+export const sections: Page[] = [
   {
     slug: 'apoio-a-comunidade',
     title: 'Apoio à Comunidade',
     summary: 'Ginástica de manutenção, avaliação da tensão arterial e o projecto “Loureiro Activo — Com Saúde”.',
-    cover: '/galerias/tensao-arterial/002.webp',
+    cover: '/galleries/blood-pressure/002.webp',
     body: [
       { type: 'h', text: 'Objectivos da secção' },
       {
@@ -32,9 +32,9 @@ export const seccoes: Page[] = [
         ],
       },
       { type: 'team', lead: 'Cláudia Oliveira', members: 'Cláudia Oliveira, José Vicente e Milene Oliveira' },
-      { type: 'gallery', id: 'natal', title: 'Festa de Natal' },
-      { type: 'gallery', id: 'excursao-obidos', title: 'Excursão a Óbidos' },
-      { type: 'gallery', id: 'tensao-arterial', title: 'Tensão Arterial' },
+      { type: 'gallery', id: 'christmas', title: 'Festa de Natal' },
+      { type: 'gallery', id: 'obidos-trip', title: 'Excursão a Óbidos' },
+      { type: 'gallery', id: 'blood-pressure', title: 'Tensão Arterial' },
       { type: 'gallery', id: 'loureiro-activo', title: 'Loureiro Activo — Com Saúde' },
     ],
   },
@@ -42,7 +42,7 @@ export const seccoes: Page[] = [
     slug: 'cultural-recreativa',
     title: 'Cultural e Recreativa',
     summary: 'Defender e divulgar o património cultural, e organizar as festas que juntam a terra.',
-    cover: '/galerias/dia-crianca/003.webp',
+    cover: '/galleries/childrens-day/003.webp',
     body: [
       { type: 'h', text: 'Objectivos da secção' },
       {
@@ -75,18 +75,18 @@ export const seccoes: Page[] = [
         ],
       },
       { type: 'team', lead: 'Natércia Ferreira', members: 'Milene de Oliveira, Cláudia Oliveira, Susana Simões, Natércia Ferreira' },
-      { type: 'gallery', id: 'dia-crianca', title: 'Dia da Criança' },
-      { type: 'gallery', id: 'aniversario-adrl', title: 'Aniversário da ADRL' },
-      { type: 'gallery', id: 'teatro', title: 'Teatro' },
-      { type: 'gallery', id: 'feira-medieval', title: 'Feira Medieval' },
-      { type: 'gallery', id: 'exposicoes', title: 'Exposições' },
+      { type: 'gallery', id: 'childrens-day', title: 'Dia da Criança' },
+      { type: 'gallery', id: 'adrl-anniversary', title: 'Aniversário da ADRL' },
+      { type: 'gallery', id: 'theatre', title: 'Teatro' },
+      { type: 'gallery', id: 'medieval-fair', title: 'Feira Medieval' },
+      { type: 'gallery', id: 'exhibitions', title: 'Exposições' },
     ],
   },
   {
     slug: 'desportiva',
     title: 'Desportiva',
     summary: 'Competir para participar, para partilhar e para conviver: futebol, BTT e manhãs desportivas.',
-    cover: '/galerias/futebol-5/003.webp',
+    cover: '/galleries/five-a-side/003.webp',
     body: [
       { type: 'h', text: 'Objectivos da secção' },
       {
@@ -118,14 +118,14 @@ export const seccoes: Page[] = [
         ],
       },
       { type: 'team', lead: 'José Adelino', members: 'José Adelino, Nuno Rodrigues e Pedro Vicente' },
-      { type: 'gallery', id: 'futebol-5', title: 'Torneio de Futebol 5' },
+      { type: 'gallery', id: 'five-a-side', title: 'Torneio de Futebol 5' },
     ],
   },
   {
     slug: 'aventura',
     title: 'Aventura',
     summary: 'Descida do Mondego em canoa, paintball e passeios pedestres pela natureza.',
-    cover: '/galerias/descida-rio/009.webp',
+    cover: '/galleries/river-descent/009.webp',
     body: [
       { type: 'h', text: 'Objectivos da secção' },
       {
@@ -138,16 +138,16 @@ export const seccoes: Page[] = [
       { type: 'h', text: 'Acções a desenvolver' },
       { type: 'list', items: ['Realizar descida do rio Mondego em canoa;', 'Jogo de Paintball;', 'Passeios pedestres de exploração da natureza.'] },
       { type: 'team', lead: 'João Luís Amado', members: 'João Luís Amado e Nuno Rodrigues' },
-      { type: 'gallery', id: 'descida-rio', title: 'Descida do Rio' },
+      { type: 'gallery', id: 'river-descent', title: 'Descida do Rio' },
       { type: 'gallery', id: 'paintball', title: 'Paintball' },
-      { type: 'gallery', id: 'passeio-pedestre', title: 'Passeio Pedestre' },
+      { type: 'gallery', id: 'hike', title: 'Passeio Pedestre' },
     ],
   },
   {
     slug: 'feira',
     title: 'Feira',
     summary: 'A Feira Mensal do Loureiro, no último domingo de cada mês, das 7h às 14h.',
-    cover: '/img/escala-feira.webp',
+    cover: '/img/market-teams.webp',
     body: [
       { type: 'h', text: 'Objectivos' },
       {
@@ -159,12 +159,12 @@ export const seccoes: Page[] = [
         type: 'p',
         text: 'Por ser uma actividade que promove e divulga, quer a povoação do Loureiro quer a Associação, a A.D.R.L. pretende manter a abertura mensal (no último domingo de cada mês) das 07 às 14 horas, com 4 equipas de trabalho.',
       },
-      { type: 'img', src: '/img/escala-feira.webp', alt: 'Equipas de trabalho da feira' },
+      { type: 'img', src: '/img/market-teams.webp', alt: 'Equipas de trabalho da feira' },
       {
         type: 'docs',
         items: [
-          { label: 'Escala de Feira', href: '/docs/feira/escala-feira.pdf' },
-          { label: 'Escala de Bar', href: '/docs/feira/escala-bar.pdf' },
+          { label: 'Escala de Feira', href: '/docs/market/escala-feira.pdf' },
+          { label: 'Escala de Bar', href: '/docs/market/escala-bar.pdf' },
         ],
       },
       { type: 'team', lead: 'Marco Ferreira' },

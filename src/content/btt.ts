@@ -1,6 +1,6 @@
 import type { Block, Doc } from './types';
 
-export type Edicao = {
+export type Edition = {
   year: string;
   /** edition number as written on the original site */
   name: string;
@@ -20,13 +20,13 @@ const lobos = (id: number) => `https://www.lobosdaserra.pt/site/?module=publicCo
 export const intro =
   'A Rota das Cortelhas é a prova de BTT da Associação Desportiva e Recreativa do Loureiro, realizada desde 2010 pelos trilhos em redor da aldeia, aproveitando os muitos caminhos rurais para que todos possam desfrutar de uma excelente manhã de BTT e, claro, da jeropiga e da simpatia do povo do Loureiro.';
 
-export const edicoes: Edicao[] = [
+export const editions: Edition[] = [
   {
     year: '2018',
     name: '9ª Edição da Rota das Cortelhas',
     date: '22 de Abril de 2018',
     stats: ['120 betetistas', '≈ 40 km'],
-    poster: '/img/btt/2018-cartaz.webp',
+    poster: '/img/btt/2018-poster.webp',
     body: [
       { type: 'p', text: 'A Associação Desportiva e Recreativa do Loureiro realizou no dia 22 de Abril de 2018 a 9ª edição da Rota das Cortelhas.' },
       {
@@ -62,7 +62,7 @@ export const edicoes: Edicao[] = [
     name: '8ª Edição da Rota das Cortelhas',
     date: '2017',
     stats: ['150 betetistas'],
-    poster: '/img/btt/2017-cartaz.webp',
+    poster: '/img/btt/2017-poster.webp',
     body: [
       { type: 'p', text: 'Foram 150 os betetistas que marcaram presença no Loureiro para mais uma edição da Rota das Cortelhas.' },
       { type: 'p', text: 'Com o sol a brilhar, os trilhos em redor do Loureiro proporcionaram uma manhã de diversão a todos os bttistas presentes.' },
@@ -76,7 +76,7 @@ export const edicoes: Edicao[] = [
     date: '8 de Maio de 2016',
     stats: ['≈ 100 betetistas', '≈ 40 km'],
     photo: '/img/btt/2016.webp',
-    poster: '/img/btt/2016-cartaz.webp',
+    poster: '/img/btt/2016-poster.webp',
     body: [
       {
         type: 'p',
@@ -115,7 +115,7 @@ export const edicoes: Edicao[] = [
     date: '3 de Maio de 2015',
     stats: ['150 betetistas', '36 km'],
     photo: '/img/btt/2015.webp',
-    poster: '/img/btt/2015-cartaz.webp',
+    poster: '/img/btt/2015-poster.webp',
     body: [
       { type: 'p', text: 'Foram 150 os Betetistas que se apresentaram para mais uma Rota das Cortelhas, desta vez realizada um pouco mais tarde, dia 3 de Maio.' },
       {
@@ -132,7 +132,7 @@ export const edicoes: Edicao[] = [
     date: '6 de Abril de 2014',
     stats: ['≈ 130 betetistas', '42 km'],
     photo: '/img/btt/2014.webp',
-    poster: '/img/btt/2014-cartaz.webp',
+    poster: '/img/btt/2014-poster.webp',
     body: [
       {
         type: 'p',
@@ -143,7 +143,7 @@ export const edicoes: Edicao[] = [
         text: 'O terreno bastante escorregadio, uma altimetria alta e percurso com alguma pedra, foram as dificuldades que todos tiveram que enfrentar para completar os 42km que totalizaram o percurso, numa soalheira manhã de BTT e de puro convívio.',
       },
       { type: 'p', text: 'Obrigado pela vossa participação e parabéns aos vencedores.' },
-      { type: 'img', src: '/img/btt/altimetria-2014.webp', alt: 'Perfil de altimetria do percurso de 2014', caption: 'Altimetria 2014' },
+      { type: 'img', src: '/img/btt/elevation-2014.webp', alt: 'Perfil de altimetria do percurso de 2014', caption: 'Altimetria 2014' },
     ],
     results: [{ label: 'Classificação e fotos (Lobos da Serra)', href: lobos(12) }],
   },
@@ -153,7 +153,7 @@ export const edicoes: Edicao[] = [
     date: '2013',
     stats: ['150 bttistas', '40 km'],
     photo: '/img/btt/2013.webp',
-    poster: '/img/btt/2013-cartaz.webp',
+    poster: '/img/btt/2013-poster.webp',
     body: [
       {
         type: 'p',
@@ -175,7 +175,7 @@ export const edicoes: Edicao[] = [
     date: '22 de Abril de 2012',
     stats: ['Maratona 60 km', 'Meia Maratona 30 km'],
     photo: '/img/btt/2012.webp',
-    poster: '/img/btt/2012-cartaz.webp',
+    poster: '/img/btt/2012-poster.webp',
     body: [
       { type: 'p', text: 'Foi no dia 22 de Abril que se realizou mais uma edição da Rota das Cortelhas em BTT.' },
       {
@@ -185,8 +185,8 @@ export const edicoes: Edicao[] = [
       { type: 'p', text: 'Também, pela primeira vez foram atribuídos prémios por escalões aos participantes masculinos.' },
       { type: 'p', text: 'A todos quantos contribuíram para a organização deste evento o nosso muito obrigado, em especial aos Bombeiros Voluntários de Condeixa-a-Nova.' },
       { type: 'p', text: 'Obrigado a todos os participantes e muitos parabéns aos vencedores.' },
-      { type: 'img', src: '/img/btt/altimetria-60km.webp', alt: 'Altimetria da Maratona de 60 km', caption: 'Altimetria — Maratona 60 km' },
-      { type: 'img', src: '/img/btt/altimetria-30km.webp', alt: 'Altimetria da Meia Maratona de 30 km', caption: 'Altimetria — Meia Maratona 30 km' },
+      { type: 'img', src: '/img/btt/elevation-60km.webp', alt: 'Altimetria da Maratona de 60 km', caption: 'Altimetria — Maratona 60 km' },
+      { type: 'img', src: '/img/btt/elevation-30km.webp', alt: 'Altimetria da Meia Maratona de 30 km', caption: 'Altimetria — Meia Maratona 30 km' },
     ],
     results: [
       { label: 'Classificação geral — Maratona 60 km', href: '/docs/btt/classificacao-2012-maratona-60km.pdf' },
@@ -202,7 +202,7 @@ export const edicoes: Edicao[] = [
     date: '10 de Abril de 2011',
     stats: ['25 km e 50 km'],
     photo: '/img/btt/2011.webp',
-    poster: '/img/btt/2011-cartaz.webp',
+    poster: '/img/btt/2011-poster.webp',
     body: [
       {
         type: 'p',
@@ -226,8 +226,8 @@ export const edicoes: Edicao[] = [
           ['25 km', 'Diferença de altitudes: 132 m (de 132 m a 264 m) · Subida acumulada 506 m · Descida acumulada 508 m'],
         ],
       },
-      { type: 'img', src: '/img/btt/altimetria-2011-50km.webp', alt: 'Altimetria do percurso de 50 km', caption: 'Altimetria 50 km' },
-      { type: 'img', src: '/img/btt/altimetria-2011-25km.webp', alt: 'Altimetria do percurso de 25 km', caption: 'Altimetria 25 km' },
+      { type: 'img', src: '/img/btt/elevation-2011-50km.webp', alt: 'Altimetria do percurso de 50 km', caption: 'Altimetria 50 km' },
+      { type: 'img', src: '/img/btt/elevation-2011-25km.webp', alt: 'Altimetria do percurso de 25 km', caption: 'Altimetria 25 km' },
     ],
     results: [
       { label: 'Classificação 2011', href: '/docs/btt/classificacao-2011.pdf' },
@@ -269,15 +269,15 @@ export const edicoes: Edicao[] = [
       { label: 'Classificação 2010', href: '/docs/btt/classificacao-2010.pdf' },
       { label: 'Lista de inscritos', href: '/docs/btt/inscritos-2010.pdf' },
     ],
-    galleries: ['btt-2010-partida', 'btt-2010-percurso', 'btt-2010-percurso-2'],
+    galleries: ['btt-2010-start', 'btt-2010-course', 'btt-2010-course-2'],
   },
 ];
 
-export const resistencia = {
+export const endurance = {
   name: '3H Resistência ADR Loureiro',
   date: '17 de Novembro',
-  photo: '/img/btt/3h-resistencia.webp',
-  poster: '/img/btt/3h-resistencia-cartaz.webp',
+  photo: '/img/btt/3h-endurance.webp',
+  poster: '/img/btt/3h-endurance-poster.webp',
   body: [
     { type: 'p', text: 'Teve lugar no dia 17 de Novembro a 1ª prova de resistência em BTT, denominada de “3H Resistência ADR Loureiro”.' },
     {
@@ -288,7 +288,7 @@ export const resistencia = {
       type: 'p',
       text: 'A prova serviu também para encerramento de época e gala de entrega de prémios da VITALIS / DIÁRIO DE COIMBRA OPEN XCM CUP.',
     },
-    { type: 'img', src: '/img/btt/3h-resistencia.webp', alt: 'Bruno Pereira no final da prova', caption: 'Satisfação final — Bruno Pereira, Castro BTT Mousinho Vale de Rãs' },
+    { type: 'img', src: '/img/btt/3h-endurance.webp', alt: 'Bruno Pereira no final da prova', caption: 'Satisfação final — Bruno Pereira, Castro BTT Mousinho Vale de Rãs' },
   ] as Block[],
   results: [{ label: 'Classificação 3H Resistência', href: '/docs/btt/classificacao-3h-resistencia.pdf' }],
   photos: [{ label: 'Fotos no Facebook', href: 'http://www.facebook.com/media/set/?set=a.437876462941468.106584.100001573547519&type=1' }],

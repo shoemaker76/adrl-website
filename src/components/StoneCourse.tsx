@@ -14,7 +14,7 @@ const SHADES = ['#d8d4ca', '#cdc8bb', '#e1ded6', '#c4bfb1', '#d3cfc3'];
 
 type Props = { seed?: number; courses?: number; className?: string; bottom?: string };
 
-export default function StoneCourse({ seed = 7, courses = 3, className = '', bottom = 'var(--papel)' }: Props) {
+export default function StoneCourse({ seed = 7, courses = 3, className = '', bottom = 'var(--paper)' }: Props) {
   const stones = useMemo(() => {
     const r = rng(seed);
     const W = 1200;

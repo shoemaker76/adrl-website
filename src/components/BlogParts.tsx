@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { asset, dayMonth, formatDate } from '../lib/asset';
-import { excerpt, FACEBOOK_URL, type Evento, type Post } from '../lib/blog';
+import { excerpt, FACEBOOK_URL, type CalendarEvent, type Post } from '../lib/blog';
 
 export function PostCard({ p }: { p: Post }) {
   const img = p.images[0];
@@ -11,8 +11,8 @@ export function PostCard({ p }: { p: Post }) {
         {img ? (
           <img src={asset(img.thumb)} alt="" loading="lazy" />
         ) : (
-          <div className="post-noimg">
-            <img src={asset('/img/logo.webp')} alt="" loading="lazy" />
+          <div className="post-no-image">
+            <img src={asset('/logo.webp')} alt="" loading="lazy" />
           </div>
         )}
       </Link>
@@ -25,7 +25,7 @@ export function PostCard({ p }: { p: Post }) {
   );
 }
 
-export function EventItem({ e }: { e: Evento }) {
+export function EventItem({ e }: { e: CalendarEvent }) {
   const d = dayMonth(e.start);
   return (
     <li className="event">

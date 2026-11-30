@@ -27,13 +27,13 @@ export default function Layout() {
 
   return (
     <>
-      <a className="skip" href="#conteudo">
+      <a className="skip" href="#content">
         Saltar para o conteúdo
       </a>
       <header className="site-header">
         <div className="wrap">
           <Link to="/" className="brand" aria-label="A.D.R. Loureiro — página inicial">
-            <img src={asset('/img/logo.webp')} alt="" width="203" height="246" />
+            <img src={asset('/logo.webp')} alt="" width="203" height="246" />
             <span>
               <strong>A.D.R. Loureiro</strong>
               <small>desde 1980</small>
@@ -54,14 +54,14 @@ export default function Layout() {
         </div>
       </header>
 
-      <main id="conteudo">
+      <main id="content">
         <Outlet />
       </main>
 
       <footer className="site-footer">
         <div className="wrap">
           <div className="footer-brand">
-            <img src={asset('/img/logo.webp')} alt="" width="203" height="246" loading="lazy" />
+            <img src={asset('/logo.webp')} alt="" width="203" height="246" loading="lazy" />
             <div>
               <h2>{site.name}</h2>
               <address>

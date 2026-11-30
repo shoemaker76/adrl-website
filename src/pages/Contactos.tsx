@@ -2,7 +2,7 @@ import PageHead from '../components/PageHead';
 import { asset } from '../lib/asset';
 import { location, site } from '../content/site';
 
-export default function Contactos() {
+export default function ContactsPage() {
   return (
     <>
       <PageHead title="Contactos" lede="Visite-nos no Loureiro, a cerca de 12 km de Coimbra." />
@@ -40,7 +40,7 @@ export default function Contactos() {
             </p>
           </div>
           <figure className="figure" style={{ margin: 0 }}>
-            <img src={asset('/img/localizacao.webp')} alt="Vista aérea do Loureiro com a localização da sede e do parque desportivo" loading="lazy" />
+            <img src={asset('/img/location.webp')} alt="Vista aérea do Loureiro com a localização da sede e do parque desportivo" loading="lazy" />
             <figcaption>O Loureiro visto de cima.</figcaption>
           </figure>
         </div>

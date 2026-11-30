@@ -2,7 +2,7 @@ import PageHead from '../components/PageHead';
 import { EventItem, NoEvents } from '../components/BlogParts';
 import { pastEvents, upcomingEvents } from '../lib/blog';
 
-export default function Eventos() {
+export default function EventsPage() {
   const upcoming = upcomingEvents();
   const past = pastEvents().slice(0, 8);
   return (

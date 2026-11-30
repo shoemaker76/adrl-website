@@ -25,7 +25,7 @@ export default function PageHead({ title, lede, crumbs = [], children }: { title
           {children}
         </div>
       </header>
-      <div style={{ background: 'var(--pinho)' }}>
+      <div style={{ background: 'var(--pine)' }}>
         <StoneCourse seed={title.length * 31 + 3} courses={2} />
       </div>
     </>

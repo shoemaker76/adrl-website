@@ -3,6 +3,10 @@
 The website of the Associação Desportiva e Recreativa do Loureiro, rebuilt with **React + Vite**.
 All text, photos and documents come from the original site, which stays in its own repository: [shoemaker76/site-adrl](https://github.com/shoemaker76/site-adrl).
 
+## Languages
+
+Everything a visitor sees is in Portuguese: the text, the page addresses (`/seccoes`, `/atividades`, …), the page file names in `src/pages/`, blog post addresses and the names of downloadable documents. Everything else is in English: code, data names, image and folder names, scripts, the workflow and commit messages.
+
 ## Running it
 
 ```bash
@@ -15,30 +19,31 @@ npm run build      # production build in dist/
 
 | What | Where |
 | --- | --- |
-| Page text (sections, activities, BTT editions, toys, archive) | `src/content/*.ts` — plain data, edit the text directly |
+| Page text (sections, activities, BTT editions, toys, archive) | `src/content/*.ts`: plain data, edit the text directly |
+| Pages | `src/pages/*.tsx` (file names match the Portuguese page names) |
 | Contacts, address, links, history timeline | `src/content/site.ts` |
-| Photos, galleries and PDFs | `public/img`, `public/galerias`, `public/docs` |
+| Photos, galleries and PDFs | `public/img`, `public/galleries`, `public/docs` |
 | Gallery list | `src/data/galleries.json` (generated) |
 | Blog posts (imported from Facebook) | `src/content/blog/*.json`, photos in `public/blog/` |
-| Upcoming events (from Facebook) | `src/data/eventos.json`, photos in `public/eventos/` (rebuilt on each import) |
+| Upcoming events (from Facebook) | `src/data/events.json`, photos in `public/events/` (rebuilt on each import) |
 | Look and feel | `src/styles.css` (colours and type at the top) |
 
 ### Adding a past activity
 
-Add an entry to `src/content/atividades.ts`. A page has a `slug` (its address), `title`, `summary`, an optional `cover` image and a `body` made of blocks: paragraphs (`p`), headings (`h`), lists, images, galleries, documents and facts.
+Add an entry to `src/content/activities.ts`. A page has a `slug` (its address), `title`, `summary`, an optional `cover` image and a `body` made of blocks: paragraphs (`p`), headings (`h`), lists, images, galleries, documents and facts.
 
 ### Regenerating images from the old site
 
-`npm run assets` rebuilds `public/img`, `public/galerias`, `public/docs` and `src/data/galleries.json` from a clone of the original site. By default it looks in `../site`; set `OLD_SITE` to use another folder (`OLD_SITE=path/to/site-adrl npm run assets`). This includes joining the old sliced images back together and extracting the photos that were locked inside the Flash (`.swf`) slideshows. You only need it if you change `scripts/build-assets.mjs`.
+`npm run assets` rebuilds `public/img`, `public/galleries`, `public/docs` and `src/data/galleries.json` from a clone of the original site. By default it looks in `../site`; set `OLD_SITE` to use another folder (`OLD_SITE=path/to/site-adrl npm run assets`). This includes joining the old sliced images back together and extracting the photos that were locked inside the Flash (`.swf`) slideshows. You only need it if you change `scripts/build-assets.mjs`.
 
 ## Blog and events from Facebook
 
 `npm run facebook` imports the Facebook page into the site:
 
 - **Posts become blog posts.** Each new post is saved as a file in `src/content/blog/` and its photos (every photo of an album) in `public/blog/<post>/`. The first line of the post becomes the title. Posts are **kept**: once imported they stay in the repository, so the blog keeps its whole history.
-- **Events** go to `src/data/eventos.json`. This file is rebuilt on every import, so events deleted on Facebook disappear from the site too.
+- **Events** go to `src/data/events.json`. This file is rebuilt on every import, so events deleted on Facebook disappear from the site too.
 
-The GitHub Action in `.github/workflows/deploy.yml` checks Facebook **every 30 minutes** (GitHub sometimes starts these runs a few minutes late). When there's something new, it **commits it to the repository**, then rebuilds and publishes the site. When nothing changed, it stops there and doesn't republish. Pushes to `master` always republish. Nobody needs to deploy anything when a new post or event goes up on Facebook. To update straight away, open **Actions → Publicar site → Run workflow**.
+The GitHub Action in `.github/workflows/deploy.yml` checks Facebook **every 30 minutes** (GitHub sometimes starts these runs a few minutes late). When there's something new, it **commits it to the repository**, then rebuilds and publishes the site. When nothing changed, it stops there and doesn't republish. Pushes to `master` always republish. Nobody needs to deploy anything when a new post or event goes up on Facebook. To update straight away, open **Actions → Publish site → Run workflow**.
 
 GitHub turns off scheduled workflows in repositories with no activity for 60 days, and emails the owner before it does. Imported posts count as activity. If the page goes quiet for that long, re-enable the workflow from the **Actions** tab.
 

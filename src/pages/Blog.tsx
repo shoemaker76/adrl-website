@@ -3,13 +3,13 @@ import { Link, useParams } from 'react-router-dom';
 import PageHead from '../components/PageHead';
 import { PhotoGrid } from '../components/Gallery';
 import { NoPosts, PostCard, PostText } from '../components/BlogParts';
-import NotFound from './NotFound';
+import NotFoundPage from './PaginaNaoEncontrada';
 import { asset, formatDate } from '../lib/asset';
 import { excerpt, FACEBOOK_URL, findPost, posts } from '../lib/blog';
 
 const PAGE = 12;
 
-export default function Blog() {
+export default function BlogPage() {
   const [count, setCount] = useState(PAGE + 1);
   const [first, ...rest] = posts;
   return (
@@ -21,7 +21,7 @@ export default function Blog() {
           {first && (
             <article className="post-featured">
               <Link to={`/blog/${first.slug}`} tabIndex={-1} aria-hidden="true">
-                <img src={asset(first.images[0]?.src ?? '/img/aniversario-35-anos.webp')} alt="" />
+                <img src={asset(first.images[0]?.src ?? '/img/anniversary-35-years.webp')} alt="" />
               </Link>
               <div>
                 <time dateTime={first.date}>{formatDate(first.date)}</time>
@@ -53,10 +53,10 @@ export default function Blog() {
   );
 }
 
-export function BlogPost() {
+export function BlogPostPage() {
   const { slug } = useParams();
   const i = findPost(slug);
-  if (i < 0) return <NotFound />;
+  if (i < 0) return <NotFoundPage />;
   const p = posts[i];
   const newer = posts[i - 1];
   const older = posts[i + 1];

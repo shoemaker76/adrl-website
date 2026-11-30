@@ -2,30 +2,30 @@ import PageHead from '../components/PageHead';
 import Gallery, { allGalleries } from '../components/Gallery';
 
 const order = [
-  'btt-2010-partida',
-  'btt-2010-percurso',
-  'btt-2010-percurso-2',
-  'btt-caminhos',
-  'caminhada-2010',
-  'caminhada-2010-2',
-  'natal',
-  'dia-crianca',
-  'aniversario-adrl',
-  'teatro',
-  'feira-medieval',
-  'exposicoes',
-  'futebol-5',
-  'descida-rio',
+  'btt-2010-start',
+  'btt-2010-course',
+  'btt-2010-course-2',
+  'btt-trails',
+  'walk-2010',
+  'walk-2010-2',
+  'christmas',
+  'childrens-day',
+  'adrl-anniversary',
+  'theatre',
+  'medieval-fair',
+  'exhibitions',
+  'five-a-side',
+  'river-descent',
   'paintball',
-  'passeio-pedestre',
-  'excursao-obidos',
+  'hike',
+  'obidos-trip',
   'loureiro-activo',
-  'tensao-arterial',
+  'blood-pressure',
   'rvcc',
-  'protocolo-idp',
+  'idp-contract',
 ];
 
-export default function Galeria() {
+export default function GalleryPage() {
   const total = order.reduce((n, id) => n + (allGalleries[id]?.photos.length ?? 0), 0);
   return (
     <>

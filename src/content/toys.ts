@@ -1,14 +1,14 @@
-export const brinquedosIntro = [
+export const toysIntro = [
   'Neste espaço pretendemos mostrar alguns brinquedos dos nossos pais e avós, pertencentes à colecção de brinquedos populares da Associação Desportiva e Recreativa do Loureiro.',
   'Esta colecção é composta por 30 quadros ilustrativos dos brinquedos utilizados pelos nossos pais e avós, assim como de várias reconstruções de brinquedos utilizados na época.',
 ];
 
-export type Brinquedo = { name: string; image: string; aka?: string; text: string[] };
+export type Toy = { name: string; image: string; aka?: string; text: string[] };
 
-export const brinquedos: Brinquedo[] = [
+export const toys: Toy[] = [
   {
     name: 'Andador',
-    image: '/img/brinquedos/andador.webp',
+    image: '/img/toys/walker.webp',
     aka: 'Também conhecido por andarilho e andadeira.',
     text: [
       'Tinha como principal função servir para ensinar a andar. Era construído por uma estrutura de 6 ripas de madeira assente em três rodas; a criança deslocava-se, apoiando-se, sobre a estrutura.',
@@ -18,7 +18,7 @@ export const brinquedos: Brinquedo[] = [
   },
   {
     name: 'Mota',
-    image: '/img/brinquedos/mota.webp',
+    image: '/img/toys/wooden-motorbike.webp',
     text: [
       'Também este brinquedo é construído com recurso exclusivo à madeira, com uma tábua assente em três rodas, sendo que a da frente funciona como direcção.',
       'A mota nas mais diversas formas, é outro brinquedo antigo. Tal como outros brinquedos, também se encontra em outros países europeus e não só. Em Itália existe uma estátua do séc. XVII que representa meninos entretidos com este objecto. Uma ideia bem gira, muito antes de se falar no “Direito de Brincar”!',
@@ -27,7 +27,7 @@ export const brinquedos: Brinquedo[] = [
   },
   {
     name: 'Espingarda de cana',
-    image: '/img/brinquedos/espingarda.webp',
+    image: '/img/toys/cane-gun.webp',
     text: [
       'Cerca de um metro de cana cuidadosamente rachada ao meio, de forma a que uma das metades se possa levantar e prender a um “gatilho”, que quando puxado, faz com que as metades batam uma na outra e provoquem um pequeno e inofensivo estalido.',
       'Era usada no jogo da “leija”, uma espécie de caça ou rebusco das uvas que logravam escapar à atenção dos vindimadores. Em soalheiros Domingos de Outono, a pequenada saltava às vinhas, para daí a pouco regressar, alegre e vaidosa com as suas presas, as uvas, atadas à cintura... como que quem chama a atenção dos adultos para que da próxima vez sejam mais cuidadosos com a vindima!',
@@ -36,7 +36,7 @@ export const brinquedos: Brinquedo[] = [
   },
   {
     name: 'Arraioco',
-    image: '/img/brinquedos/arraioco.webp',
+    image: '/img/toys/nut-whirligig.webp',
     aka: 'Também conhecido por rela, arrela ou moinho de noz.',
     text: [
       'Uma noz a que se tira cuidadosamente o miolo, atravessada de alto a baixo por um eixo de pau trabalhado na extremidade superior; na extremidade inferior segura-se uma pequena roda de madeira.',
@@ -48,8 +48,8 @@ export const brinquedos: Brinquedo[] = [
 ];
 
 /** Pieces from the collection that were photographed but not described on the old site. */
-export const outrosBrinquedos = [
-  { name: 'Carro', image: '/img/brinquedos/carro.webp' },
-  { name: 'Carrula', image: '/img/brinquedos/carrula.webp' },
-  { name: 'Trotinete', image: '/img/brinquedos/trotinete.webp' },
+export const otherToys = [
+  { name: 'Carro', image: '/img/toys/cart.webp' },
+  { name: 'Carrula', image: '/img/toys/carrula.webp' },
+  { name: 'Trotinete', image: '/img/toys/kick-scooter.webp' },
 ];

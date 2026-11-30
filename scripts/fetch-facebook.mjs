@@ -4,7 +4,7 @@
 //             public/blog/<slug>/. Posts are KEPT: once imported they stay in the
 //             repo (the GitHub Action commits them), so the blog keeps its whole
 //             history even after Facebook stops returning older posts.
-//   events -> src/data/eventos.json, photos in public/eventos/. Rebuilt on every run
+//   events -> src/data/events.json, photos in public/events/. Rebuilt on every run
 //             and committed too, so the Action can tell when something changed.
 //
 // Environment (see README):
@@ -23,8 +23,8 @@ import sharp from 'sharp';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const BLOG_DIR = path.join(ROOT, 'src', 'content', 'blog');
 const BLOG_IMG = path.join(ROOT, 'public', 'blog');
-const EVENTS_FILE = path.join(ROOT, 'src', 'data', 'eventos.json');
-const EVENTS_IMG = path.join(ROOT, 'public', 'eventos');
+const EVENTS_FILE = path.join(ROOT, 'src', 'data', 'events.json');
+const EVENTS_IMG = path.join(ROOT, 'public', 'events');
 
 const API = `https://graph.facebook.com/${process.env.FB_API_VERSION || 'v23.0'}`;
 const PAGE = process.env.FB_PAGE_ID || 'adrloureiro';
@@ -33,10 +33,10 @@ const FIXTURE = process.env.FB_FIXTURE;
 const MAX_POSTS = Number(process.env.FB_MAX_POSTS || 500);
 const PAGE_URL = 'https://www.facebook.com/adrloureiro';
 
-const warn = (msg) => console.log(process.env.GITHUB_ACTIONS ? `::warning::${msg}` : `Aviso: ${msg}`);
+const warn = (msg) => console.log(process.env.GITHUB_ACTIONS ? `::warning::${msg}` : `Warning: ${msg}`);
 
 if (!TOKEN && !FIXTURE) {
-  warn('FB_PAGE_TOKEN não definido — o blog e os eventos não foram actualizados.');
+  warn('FB_PAGE_TOKEN is not set: the blog and events were not updated.');
   process.exit(0);
 }
 
@@ -84,7 +84,7 @@ async function saveImage(src, dir, name) {
     const pub = '/' + path.relative(path.join(ROOT, 'public'), dir).replaceAll('\\', '/');
     return { src: `${pub}/${name}.webp`, thumb: `${pub}/${name}-t.webp`, width: full.width, height: full.height };
   } catch (e) {
-    warn(`imagem não guardada (${name}): ${e.message}`);
+    warn(`image not saved (${name}): ${e.message}`);
     return undefined;
   }
 }
@@ -168,7 +168,7 @@ async function importPosts() {
       MAX_POSTS,
     );
   } catch (e) {
-    warn(`não foi possível obter as publicações: ${e.message}`);
+    warn(`could not fetch posts: ${e.message}`);
     return null;
   }
 
@@ -231,7 +231,7 @@ async function importEvents() {
     raw = await list(`${PAGE}/events`, { fields: 'id,name,description,start_time,end_time,place{name},cover{source}', limit: '25' }, 50);
   } catch (e) {
     // The events endpoint needs extra permissions on some pages; the blog still works without it.
-    warn(`não foi possível obter os eventos: ${e.message}`);
+    warn(`could not fetch events: ${e.message}`);
     return null;
   }
   // Rebuilt from scratch on every run; .gitkeep keeps the folder in the repo.
@@ -260,5 +260,5 @@ async function importEvents() {
 
 const posts = await importPosts();
 const events = await importEvents();
-if (posts) console.log(`Blog: ${posts.added} novas, ${posts.updated} actualizadas, ${posts.total} no total.`);
-if (events !== null) console.log(`Eventos: ${events}.`);
+if (posts) console.log(`Blog: ${posts.added} new, ${posts.updated} updated, ${posts.total} in total.`);
+if (events !== null) console.log(`Events: ${events}.`);
