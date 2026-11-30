@@ -128,17 +128,21 @@ export const sections: Page[] = [
         type: 'p',
         text: 'Criar a iniciativa “Manhãs desportivas”, todos os domingos de manhã e que consiste em proporcionar a todos condições para a prática do desporto saudável.',
       },
-      {
-        type: 'links',
-        items: [
-          { label: 'BTT — Rota das Cortelhas', href: '/memorias/rota-das-cortelhas' },
-        ],
-      },
       { type: 'team', lead: 'José Adelino', members: 'José Adelino, Nuno Rodrigues e Pedro Vicente' },
       {
         type: 'links',
         title: 'Memórias',
         items: [
+          { label: 'Rota das Cortelhas 2018', href: '/memorias/rota-das-cortelhas-2018' },
+          { label: 'Rota das Cortelhas 2017', href: '/memorias/rota-das-cortelhas-2017' },
+          { label: 'Rota das Cortelhas 2016', href: '/memorias/rota-das-cortelhas-2016' },
+          { label: 'Rota das Cortelhas 2015', href: '/memorias/rota-das-cortelhas-2015' },
+          { label: 'Rota das Cortelhas 2014', href: '/memorias/rota-das-cortelhas-2014' },
+          { label: 'Rota das Cortelhas 2013', href: '/memorias/rota-das-cortelhas-2013' },
+          { label: 'Rota das Cortelhas 2012', href: '/memorias/rota-das-cortelhas-2012' },
+          { label: 'Rota das Cortelhas 2011', href: '/memorias/rota-das-cortelhas-2011' },
+          { label: 'Rota das Cortelhas 2010', href: '/memorias/rota-das-cortelhas-2010' },
+          { label: '3H Resistência ADR Loureiro', href: '/memorias/3h-resistencia' },
           { label: 'Torneio de Futebol 5 — 2009', href: '/memorias/futebol-5' },
           { label: 'Torneio de Futebol 5 — 2007', href: '/memorias/torneio-de-futebol-5-2007' },
         ],

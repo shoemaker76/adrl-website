@@ -25,8 +25,6 @@ export type Memory = {
   photos: SlidePhoto[];
   docs?: Doc[];
   links?: Doc[];
-  /** editions of the same event, linked to each other */
-  series?: 'rota-das-cortelhas';
 };
 
 const galleryPhotos = (id: string, alt: string): SlidePhoto[] =>
@@ -69,7 +67,6 @@ function fromEdition(e: Edition): Memory {
     photos: [...lead, ...photos, ...(e.galleries ?? []).flatMap((g) => galleryPhotos(g, galleries[g]?.title ?? e.name))],
     docs: e.results,
     links: e.photos,
-    series: 'rota-das-cortelhas',
   };
 }
 
@@ -173,6 +170,13 @@ const sectionEvents: Memory[] = [
     links: [{ label: 'Secção Cultural e Recreativa', href: '/seccoes/cultural-recreativa' }],
   },
   {
+    slug: 'os-caminhos-da-rota-das-cortelhas',
+    title: 'Os caminhos da Rota das Cortelhas',
+    summary: 'Os trilhos em redor do Loureiro por onde passa a Rota das Cortelhas.',
+    body: [{ type: 'p', text: 'Fotografias dos caminhos rurais em redor da aldeia do Loureiro por onde passa a Rota das Cortelhas.' }],
+    photos: galleryPhotos('btt-trails', 'Caminho da Rota das Cortelhas'),
+  },
+  {
     slug: 'exposicoes',
     title: 'Exposições',
     summary: 'Exposições temáticas para divulgar o património cultural.',
@@ -226,6 +230,7 @@ const DATES: Record<string, string> = {
   'excursao-a-obidos': '22 de Outubro de 2006',
   'avaliacao-da-tensao-arterial': '20 de Março de 2005',
   teatro: '14 de Novembro de 2004',
+  'os-caminhos-da-rota-das-cortelhas': '15 de Fevereiro de 2014',
 };
 
 const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -254,14 +259,6 @@ export const memories: Memory[] = [
   .map(withDate)
   .sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
 
-/** Earlier addresses of events that were split into one event per year. */
-export const memoryAliases: Record<string, string> = {
-  'festa-de-natal': 'festa-de-natal-2008',
-  aniversarios: '35-anos-da-adrl',
-  'feira-de-gastronomia': 'feira-de-gastronomia-2012',
-  'maratona-btt-cidade-de-coimbra': 'maratona-btt-cidade-de-coimbra-2014',
-};
 
 export const findMemory = (slug?: string) => memories.find((m) => m.slug === slug);
 
-export const rotaEditions = memories.filter((m) => m.series === 'rota-das-cortelhas');

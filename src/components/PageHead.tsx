@@ -9,11 +9,9 @@ type Props = {
   lede?: string;
   crumbs?: Crumb[];
   children?: React.ReactNode;
-  /** colour of whatever follows the header, so the stone wall blends into it */
-  below?: string;
 };
 
-export default function PageHead({ title, lede, crumbs = [], children, below }: Props) {
+export default function PageHead({ title, lede, crumbs = [], children }: Props) {
   useTitle(title);
   return (
     <>
@@ -35,7 +33,7 @@ export default function PageHead({ title, lede, crumbs = [], children, below }: 
         </div>
       </header>
       <div style={{ background: 'var(--pine)' }}>
-        <StoneCourse seed={title.length * 31 + 3} courses={2} bottom={below} />
+        <StoneCourse seed={title.length * 31 + 3} courses={2} />
       </div>
     </>
   );

@@ -100,4 +100,4 @@ Messages arrive with the visitor's address as *reply-to*, so answering is just r
 
 ## Hosting elsewhere
 
-`npm run build` produces a static site in `dist/` that works on any host. `dist/404.html` is a copy of the app, so deep links like `/rota-das-cortelhas/2014` work on hosts that serve `404.html` for unknown paths. If the site lives in a sub-folder, build it with `BASE_PATH=/sub-folder/ npm run build`.
+`npm run build` produces a static site in `dist/` that works on any host. `dist/404.html` is a copy of the app, so deep links like `/memorias/rota-das-cortelhas-2014` work on hosts that serve `404.html` for unknown paths. If the site lives in a sub-folder, build it with `BASE_PATH=/sub-folder/ npm run build`.

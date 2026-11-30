@@ -85,11 +85,6 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <p style={{ marginTop: '1.5rem' }}>
-              <Link className="btn btn-primary" to="/memorias/rota-das-cortelhas">
-                Conhecer a prova
-              </Link>
-            </p>
           </div>
           <img src={asset('/img/btt/2014.webp')} alt="Betetistas à partida da Rota das Cortelhas 2014" loading="lazy" />
         </div>
