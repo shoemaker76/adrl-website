@@ -6,11 +6,11 @@ export const site = {
   // No email or phone here on purpose: visitors write through the contact form,
   // so the association's address never appears in the site or its code.
   facebook: 'https://www.facebook.com/adrloureiro',
-  // Coordinates from the map on the original site
+  // Location of the association, from the pin shared on Google Maps
   map: {
-    lat: 40.135119,
-    lng: -8.426685,
-    url: 'https://www.google.com/maps?ll=40.135119,-8.426685&z=14',
+    lat: 40.132321,
+    lng: -8.430573,
+    url: 'https://www.google.com/maps/search/?api=1&query=40.132321,-8.430573',
   },
 };
 
