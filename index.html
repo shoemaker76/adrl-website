@@ -4,7 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="/favicon.ico" />
-    <meta name="theme-color" content="#1D4A2C" />
+    <meta name="theme-color" content="#fbfaf7" />
+    <script>
+      // Apply the saved theme (or the device setting) before the page draws, to avoid a flash.
+      try {
+        var t = localStorage.getItem('adrl-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = t;
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0f1411');
+      } catch (e) {}
+    </script>
     <meta name="description" content="Associação Desportiva e Recreativa do Loureiro — fundada em 1980 no Loureiro, Cernache, Coimbra. Notícias, eventos, Rota das Cortelhas em BTT, secções e arquivo." />
     <title>A.D.R. Loureiro — Associação Desportiva e Recreativa do Loureiro</title>
   </head>

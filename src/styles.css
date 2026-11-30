@@ -14,6 +14,13 @@
   --paper: #fbfaf7;
   --ink: #1a1e1b;
   --ink-soft: #565d58;
+  --surface: #fff; /* cards, inputs */
+  --photo-bg: #fff; /* behind posters, charts and toy photos, in both themes */
+  --on-pine: #fff; /* text on green buttons */
+  --pine-hover: #143521;
+  --stone-strong: #b9b4a8;
+  --stage: #1a1e1b; /* photo slideshow, dark in both themes */
+  color-scheme: light;
 
   --font: 'Hanken Grotesk Variable', 'Hanken Grotesk', system-ui, sans-serif;
 
@@ -34,6 +41,27 @@
   --r-lg: 24px;
   --line: 1px solid var(--stone);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Dark theme: the same greens, red and yellow, lightened to read on a dark background. */
+:root[data-theme='dark'] {
+  --pine: #8fcb9c;
+  --pine-dark: #0b120d;
+  --pine-tint: #1c2f22;
+  --pine-hover: #a9dab3;
+  --leaf: #74c384;
+  --red: #f0796f;
+  --gold: #e6b53a;
+  --stone: #2b3530;
+  --stone-light: #151c17;
+  --stone-strong: #46524b;
+  --paper: #0f1411;
+  --ink: #e6ebe6;
+  --ink-soft: #a4aea6;
+  --surface: #172019;
+  --on-pine: #0f1612;
+  --stage: #0b0f0c;
+  color-scheme: dark;
 }
 
 *,
@@ -118,7 +146,7 @@ p {
   left: -999px;
   top: 0.5rem;
   background: var(--gold);
-  color: var(--ink);
+  color: #1a1e1b;
   padding: 0.5rem 1rem;
   border-radius: var(--r-sm);
   z-index: 100;
@@ -181,7 +209,7 @@ p {
   display: none;
   background: var(--pine);
   border: 0;
-  color: #fff;
+  color: var(--on-pine);
   font: 600 var(--t-sm) var(--font);
   padding: 0.5rem 1rem;
   border-radius: 999px;
@@ -240,6 +268,29 @@ p {
     font-size: var(--t-base);
     padding: 0.7rem 1rem;
   }
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+.theme-toggle:hover {
+  border-color: var(--pine);
+  color: var(--pine);
+}
+.theme-toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 
 /* ------------------------------------------------------------------ hero */
@@ -335,17 +386,17 @@ p {
 }
 .btn-primary {
   background: var(--pine);
-  color: #fff;
+  color: var(--on-pine);
 }
 .btn-primary:hover {
-  background: var(--pine-dark);
-  color: #fff;
+  background: var(--pine-hover);
+  color: var(--on-pine);
 }
 .btn-ghost,
 .btn-line {
   border-color: var(--stone);
   color: var(--ink);
-  background: #fff;
+  background: var(--surface);
 }
 .btn-ghost:hover,
 .btn-line:hover {
@@ -434,7 +485,7 @@ p {
 }
 .figure img {
   border-radius: var(--r-md);
-  background: #fff;
+  background: var(--photo-bg);
 }
 .figure figcaption {
   font-size: var(--t-sm);
@@ -482,7 +533,7 @@ p {
   gap: 0.5rem;
   padding: 0.55rem 1rem;
   border: var(--line);
-  background: #fff;
+  background: var(--surface);
   border-radius: 999px;
   text-decoration: none;
   color: var(--ink);
@@ -550,7 +601,7 @@ p {
 }
 .gallery-more {
   margin-top: 1rem;
-  background: #fff;
+  background: var(--surface);
   border: var(--line);
   color: var(--ink);
   font: 600 var(--t-sm) var(--font);
@@ -577,7 +628,7 @@ p {
   gap: 1.25rem;
   align-items: center;
   padding: 1rem 1.25rem;
-  background: #fff;
+  background: var(--surface);
   border: var(--line);
   border-radius: var(--r-md);
 }
@@ -745,7 +796,7 @@ p {
   margin: 1.5rem 0;
   border: var(--line);
   border-radius: var(--r-md);
-  background: #fff;
+  background: var(--surface);
   text-decoration: none;
   color: var(--ink);
 }
@@ -803,7 +854,7 @@ p {
   gap: 1.1rem;
   align-items: center;
   padding: 0.75rem;
-  background: #fff;
+  background: var(--surface);
   border: var(--line);
   border-radius: var(--r-md);
   text-decoration: none;
@@ -883,7 +934,7 @@ p {
 }
 .timeline li {
   padding: 1.25rem;
-  background: #fff;
+  background: var(--surface);
   border: var(--line);
   border-radius: var(--r-md);
 }
@@ -922,7 +973,7 @@ p {
 }
 .toy figure {
   margin: 0;
-  background: #fff;
+  background: var(--photo-bg);
   border: var(--line);
   border-radius: var(--r-lg);
   padding: 1.25rem;
@@ -948,7 +999,7 @@ p {
 }
 .toy-strip figure {
   margin: 0;
-  background: #fff;
+  background: var(--photo-bg);
   border: var(--line);
   border-radius: var(--r-md);
   padding: 1rem;
@@ -969,7 +1020,7 @@ p {
   gap: 1rem;
 }
 .board > div {
-  background: #fff;
+  background: var(--surface);
   border: var(--line);
   border-radius: var(--r-md);
   padding: 1.5rem;
@@ -1020,7 +1071,7 @@ p {
   padding: 0.3rem 0.75rem;
   border: var(--line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
 }
 .year-jump a:hover {
   border-color: var(--pine);
@@ -1082,7 +1133,7 @@ p {
   position: absolute;
   left: 0.65rem;
   bottom: 0.65rem;
-  background: rgb(255 255 255 / 0.92);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   color: var(--ink);
   font-size: var(--t-xs);
   font-weight: 650;
@@ -1108,8 +1159,8 @@ p {
 
 /* ------------------------------------------------------------- slideshow */
 .slideshow {
-  --yarl__color_backdrop: var(--ink);
-  --yarl__thumbnails_container_background_color: var(--ink);
+  --yarl__color_backdrop: var(--stage);
+  --yarl__thumbnails_container_background_color: var(--stage);
   --yarl__thumbnails_thumbnail_active_border_color: var(--gold);
   --yarl__counter_filter: none;
 }
@@ -1134,9 +1185,9 @@ p {
   gap: 0.5rem;
   overflow-x: auto;
   scroll-snap-type: x proximity;
-  background: var(--ink);
+  background: var(--stage);
   border-radius: 0 0 var(--r-lg) var(--r-lg);
-  scrollbar-color: #5a625b var(--ink);
+  scrollbar-color: #5a625b var(--stage);
   scrollbar-width: thin;
 }
 .thumb-strip li {
@@ -1209,7 +1260,7 @@ p {
 .field textarea {
   font: inherit;
   color: var(--ink);
-  background: #fff;
+  background: var(--surface);
   border: var(--line);
   border-radius: var(--r-sm);
   padding: 0.7rem 0.9rem;
@@ -1222,7 +1273,7 @@ p {
 }
 .field input:hover,
 .field textarea:hover {
-  border-color: #b9b4a8;
+  border-color: var(--stone-strong);
 }
 .field input:focus-visible,
 .field textarea:focus-visible {
@@ -1260,6 +1311,9 @@ p {
   background: var(--pine-dark);
   color: rgb(255 255 255 / 0.8);
   font-size: var(--t-sm);
+}
+:root[data-theme='dark'] .site-footer {
+  border-top: var(--line);
 }
 .site-footer .wrap {
   display: grid;

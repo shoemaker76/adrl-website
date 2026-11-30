@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { asset } from '../lib/asset';
+import ThemeToggle from './ThemeToggle';
 import { links, site } from '../content/site';
 
 const nav = [
@@ -49,6 +50,7 @@ export default function Layout() {
               ))}
             </ul>
           </nav>
+          <ThemeToggle />
         </div>
       </header>
 
