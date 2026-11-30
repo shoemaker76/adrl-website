@@ -155,7 +155,7 @@ const sectionEvents: Memory[] = [
     ],
     photos: galleryPhotos('theatre', 'Grupo de teatro do Loureiro'),
     links: [
-      { label: 'Festa de Natal', href: '/memorias/festa-de-natal' },
+      { label: 'Festa de Natal 2008', href: '/memorias/festa-de-natal-2008' },
       { label: 'Secção Cultural e Recreativa', href: '/seccoes/cultural-recreativa' },
     ],
   },
@@ -190,7 +190,59 @@ const sectionEvents: Memory[] = [
   },
 ];
 
-const byYear = (a: Memory, b: Memory) => Number(b.year ?? 0) - Number(a.year ?? 0);
+/**
+ * Exact dates, from the event's text, its poster or the camera date stamped on
+ * its photos. Events not listed here only have a year (or none).
+ */
+const DATES: Record<string, string> = {
+  '30-aniversario-da-adrl': '13 e 14 de Novembro de 2010',
+  'aniversario-da-adrl-2006': '18 e 19 de Novembro de 2006',
+  petanca: '3 de Agosto de 2013',
+  'campeonato-de-petanca-2011': '31 de Julho de 2011',
+  'campeonato-de-petanque-2010': '7 de Agosto de 2010',
+  'feira-de-gastronomia-2012': '1 e 2 de Setembro de 2012',
+  'feira-de-gastronomia-2010': '11 e 12 de Setembro de 2010',
+  'feira-de-gastronomia-2009': '12 e 13 de Setembro de 2009',
+  'festa-de-natal-2011': '25 de Dezembro de 2011',
+  'festa-de-natal-2009': '25 de Dezembro de 2009',
+  'festa-de-natal-2008': '25 de Dezembro de 2008',
+  'festa-de-natal-2007': '25 de Dezembro de 2007',
+  'caminhada-da-invebora': '13 de Junho de 2010',
+  rvcc: '13 de Março de 2008',
+  'contrato-programa': '6 de Julho de 2009',
+  'campeonato-de-sueca': '14 de Novembro de 2009',
+  paintball: '19 de Julho de 2009',
+  'futebol-5': '30 e 31 de Maio de 2009',
+  'torneio-de-futebol-5-2007': '3 de Junho de 2007',
+  'loureiro-activo': '27 de Julho de 2008',
+  'loureiro-activo-2009': '26 de Julho de 2009',
+  'coro-misto': '27 de Outubro de 2007',
+  'dia-da-crianca': '15 de Junho de 2008',
+  'festa-sao-sebastiao': '4 a 6 de Fevereiro de 2011',
+  'maratona-btt-cidade-de-coimbra-2014': '11 de Maio de 2014',
+  'maratona-btt-cidade-de-coimbra-2013': '24 de Março de 2013',
+  'descida-do-rio-mondego': '15 de Julho de 2007',
+  'passeio-pedestre': '2 de Julho de 2005',
+  'excursao-a-obidos': '22 de Outubro de 2006',
+  'avaliacao-da-tensao-arterial': '20 de Março de 2005',
+  teatro: '14 de Novembro de 2004',
+};
+
+const MONTHS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+
+/** "13 e 14 de Novembro de 2010" -> "2010-11-13", for ordering within a year. */
+function sortKey(m: Memory) {
+  const d = /(\d{1,2})\D[^]*?de (\p{L}+) de (\d{4})/u.exec(m.date ?? '');
+  if (!d) return `${m.year ?? '0000'}-00-00`;
+  const month = MONTHS.indexOf(d[2].toLowerCase()) + 1;
+  return `${d[3]}-${String(month).padStart(2, '0')}-${d[1].padStart(2, '0')}`;
+}
+
+function withDate(m: Memory): Memory {
+  const date = m.date ?? DATES[m.slug];
+  const year = m.year ?? date?.match(/\d{4}/)?.[0];
+  return { ...m, date, year };
+}
 
 /** All memories, newest first; undated ones last. */
 export const memories: Memory[] = [
@@ -198,7 +250,17 @@ export const memories: Memory[] = [
   ...editions.map(fromEdition),
   enduranceMemory,
   ...sectionEvents,
-].sort(byYear);
+]
+  .map(withDate)
+  .sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
+
+/** Earlier addresses of events that were split into one event per year. */
+export const memoryAliases: Record<string, string> = {
+  'festa-de-natal': 'festa-de-natal-2008',
+  aniversarios: '35-anos-da-adrl',
+  'feira-de-gastronomia': 'feira-de-gastronomia-2012',
+  'maratona-btt-cidade-de-coimbra': 'maratona-btt-cidade-de-coimbra-2014',
+};
 
 export const findMemory = (slug?: string) => memories.find((m) => m.slug === slug);
 

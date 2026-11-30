@@ -10,7 +10,6 @@ const nav = [
   { to: '/rota-das-cortelhas', label: 'Rota das Cortelhas' },
   { to: '/memorias', label: 'Memórias' },
   { to: '/brinquedos', label: 'Brinquedos Populares' },
-  { to: '/galeria', label: 'Galeria' },
   { to: '/contactos', label: 'Contactos' },
 ];
 

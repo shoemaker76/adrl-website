@@ -7,7 +7,6 @@ import SectionsPage, { SectionPage } from './pages/Seccoes';
 import CortelhasPage from './pages/RotaDasCortelhas';
 import MemoriesPage, { MemoryPage } from './pages/Memorias';
 import ToysPage from './pages/Brinquedos';
-import GalleryPage from './pages/Galeria';
 import ContactsPage from './pages/Contactos';
 import NotFoundPage from './pages/PaginaNaoEncontrada';
 
@@ -34,7 +33,7 @@ export default function App() {
         <Route path="atividades" element={<Navigate to="/memorias" replace />} />
         <Route path="atividades/:slug" element={<OldAddress to={(p) => `/memorias/${p.slug}`} />} />
         <Route path="brinquedos" element={<ToysPage />} />
-        <Route path="galeria" element={<GalleryPage />} />
+        <Route path="galeria" element={<Navigate to="/memorias" replace />} />
         <Route path="contactos" element={<ContactsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

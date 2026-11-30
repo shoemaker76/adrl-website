@@ -1,10 +1,10 @@
-import { Link, NavLink, useParams } from 'react-router-dom';
+import { Link, Navigate, NavLink, useParams } from 'react-router-dom';
 import PageHead from '../components/PageHead';
 import Blocks, { DocList } from '../components/Blocks';
 import Slideshow from '../components/Slideshow';
 import NotFoundPage from './PaginaNaoEncontrada';
 import { asset } from '../lib/asset';
-import { findMemory, memories, rotaEditions, type Memory } from '../content/memories';
+import { findMemory, memories, memoryAliases, rotaEditions, type Memory } from '../content/memories';
 
 const UNDATED = 'Sem data';
 
@@ -73,6 +73,7 @@ export default function MemoriesPage() {
 export function MemoryPage() {
   const { slug } = useParams();
   const m = findMemory(slug);
+  if (!m && slug && memoryAliases[slug]) return <Navigate to={`/memorias/${memoryAliases[slug]}`} replace />;
   if (!m) return <NotFoundPage />;
   const i = memories.indexOf(m);
   const newer = memories[i - 1];

@@ -39,6 +39,6 @@ export const timeline: { year: string; text: string; to?: string }[] = [
   { year: '2009', text: 'Assinatura do Contrato-Programa “Saúde e Segurança nas Instalações Desportivas”.', to: '/memorias/contrato-programa' },
   { year: '2010', text: 'Iª Rota das Cortelhas em BTT e 1ª Caminhada da Invêbora. 30º aniversário da ADRL.', to: '/memorias/rota-das-cortelhas-2010' },
   { year: '2013', text: '1º Campeonato de Petanca do Loureiro.', to: '/memorias/petanca' },
-  { year: '2015', text: '35 anos da Associação.', to: '/memorias/aniversarios' },
+  { year: '2015', text: '35 anos da Associação.', to: '/memorias/35-anos-da-adrl' },
   { year: '2018', text: '9ª edição da Rota das Cortelhas, com 120 betetistas.', to: '/memorias/rota-das-cortelhas-2018' },
 ];

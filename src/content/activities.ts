@@ -3,24 +3,43 @@ import type { Page } from './types';
 // Past activities, newest first. Each one was a page (or several) on the original site.
 export const activities: Page[] = [
   {
-    slug: 'aniversarios',
-    title: 'Aniversários da ADRL',
+    slug: '35-anos-da-adrl',
+    title: '35 Anos da ADRL',
     date: '2015',
-    summary: 'O 30º aniversário em 2010, com caminhada, e os 35 anos da Associação (1980–2015).',
+    summary: 'A Associação celebrou 35 anos (1980–2015).',
     cover: '/img/anniversary-35-years.webp',
+    body: [{ type: 'img', src: '/img/anniversary-35-years.webp', alt: 'ADR Loureiro — 35 anos, 1980–2015', wide: true }],
+  },
+  {
+    slug: '30-aniversario-da-adrl',
+    title: '30º Aniversário da ADRL',
+    date: '2010',
+    summary: 'Jantar comemorativo e caminhada em redor do Loureiro, a 13 e 14 de Novembro de 2010.',
+    cover: '/img/anniversary-30-years.webp',
     body: [
-      { type: 'img', src: '/img/anniversary-35-years.webp', alt: 'ADR Loureiro — 35 anos, 1980–2015', wide: true },
       { type: 'p', text: 'O 30º aniversário da ADRLoureiro foi comemorado nos dias 13 e 14 de Novembro de 2010, com a 2ª Caminhada no dia 14 de Novembro.' },
+      {
+        type: 'facts',
+        items: [
+          ['Sábado, 13', '20h30 — Jantar comemorativo e retrospectiva das actividades da Associação'],
+          ['Domingo, 14', '10h00 — Caminhada em redor do Loureiro'],
+        ],
+      },
       { type: 'img', src: '/img/anniversary-30-years.webp', alt: 'Cartaz do 30º aniversário da ADR Loureiro, 13 e 14 de Novembro' },
-      { type: 'gallery', id: 'adrl-anniversary', title: 'Aniversário da ADRL' },
     ],
   },
   {
+    slug: 'aniversario-da-adrl-2006',
+    title: 'Aniversário da ADRL — 2006',
+    date: '2006',
+    summary: 'A festa de aniversário da Associação, a 18 e 19 de Novembro de 2006.',
+    body: [{ type: 'gallery', id: 'adrl-anniversary', title: 'Aniversário da ADRL' }],
+  },
+  {
     slug: 'petanca',
-    title: 'Campeonato de Petanca',
+    title: '1º Campeonato de Petanca do Loureiro',
     date: '2013',
     summary: 'O 1º Campeonato de Petanca do Loureiro juntou 12 equipas no campo de futebol da ADRL.',
-    cover: '/img/petanque-2011-poster.webp',
     body: [
       { type: 'p', text: 'Decorreu no passado dia 3 de Agosto o 1º Campeonato de Petanca do Loureiro.' },
       {
@@ -28,21 +47,38 @@ export const activities: Page[] = [
         text: 'Com uma organização conjunta da ADRLoureiro e comissão de festas em honra de Nossa Senhora das Neves 2013, este campeonato decorreu durante todo o dia, no campo de futebol da ADRL e contou com a presença de 12 equipas.',
       },
       { type: 'p', text: 'Obrigado a todos os participantes e parabéns aos vencedores.' },
-      { type: 'img', src: '/img/petanque-2011-poster.webp', alt: 'Cartaz do Campeonato de Petanca' },
-      { type: 'img', src: '/img/petanque-2011.webp', alt: 'Cartaz do Campeonato de Petanque' },
     ],
   },
   {
-    slug: 'feira-de-gastronomia',
-    title: 'Feira de Gastronomia de Cernache',
-    date: '2013',
-    summary: 'A ADRL marca presença todos os anos com uma tenda a servir a melhor gastronomia da região.',
-    cover: '/img/cernache-food-fair-1.webp',
+    slug: 'campeonato-de-petanca-2011',
+    title: 'Campeonato de Petanca “Doublettes” 2011',
+    date: '2011',
+    summary: 'Campeonato de petanca por equipas, Loureiro – Cernache – Coimbra, a 31 de Julho de 2011.',
+    body: [{ type: 'img', src: '/img/petanque-2011-poster.webp', alt: 'Cartaz do Campeonato de Petanca “Doublettes”, 31 de Julho de 2011' }],
+  },
+  {
+    slug: 'campeonato-de-petanque-2010',
+    title: 'Campeonato de “Petanque” Doublettes 2010',
+    date: '2010',
+    summary: 'Campeonato de petanque por equipas, Loureiro – Cernache – Coimbra, a 7 de Agosto de 2010.',
+    body: [{ type: 'img', src: '/img/petanque-2011.webp', alt: 'Cartaz do Campeonato de Petanque “Doublettes”, 7 de Agosto de 2010' }],
+  },
+  {
+    slug: 'feira-de-gastronomia-2012',
+    title: 'V Feira de Gastronomia de Cernache',
+    date: '2012',
+    summary: 'A ADRL na V Feira de Gastronomia, Artesanato e Produtos Típicos de Cernache, a 1 e 2 de Setembro de 2012.',
     body: [
-      { type: 'h', text: 'V Feira de Gastronomia' },
       { type: 'p', text: 'Mais uma vez a Associação Desportiva e Recreativa do Loureiro vai marcar presença na V Feira de Gastronomia de Cernache servindo a melhor gastronomia da região.' },
       { type: 'img', src: '/img/cernache-food-fair-5th.webp', alt: 'Cartaz da V Feira de Gastronomia de Cernache' },
-      { type: 'h', text: '3ª Feira de Gastronomia — 2010' },
+    ],
+  },
+  {
+    slug: 'feira-de-gastronomia-2010',
+    title: '3ª Feira de Gastronomia de Cernache',
+    date: '2010',
+    summary: 'Uma tenda a servir a melhor gastronomia da região e a exposição de brinquedos populares no Museu do Moinho.',
+    body: [
       { type: 'p', text: 'Decorreu no passado fim-de-semana 11 e 12 de Setembro a 3ª edição da Feira de Gastronomia de Cernache.' },
       {
         type: 'p',
@@ -55,7 +91,14 @@ export const activities: Page[] = [
       },
       { type: 'p', text: 'Uma boa iniciativa da Junta de Freguesia de Cernache, que já faz parte do calendário das actividades anuais.' },
       { type: 'img', src: '/img/cernache-food-fair-2010.webp', alt: 'Tenda da ADR Loureiro na Feira de Gastronomia de 2010' },
-      { type: 'h', text: 'IIª Feira de Gastronomia, Artesanato e Produtos Típicos — 2009' },
+    ],
+  },
+  {
+    slug: 'feira-de-gastronomia-2009',
+    title: 'IIª Feira de Gastronomia de Cernache',
+    date: '2009',
+    summary: 'A IIª Feira de Gastronomia, Artesanato e Produtos Típicos da freguesia de Cernache.',
+    body: [
       {
         type: 'p',
         text: 'Decorreu no passado fim-de-semana, 12 e 13 de Setembro, a IIª feira de gastronomia, artesanato e produtos típicos da freguesia de Cernache.',
@@ -81,23 +124,37 @@ export const activities: Page[] = [
     ],
   },
   {
-    slug: 'festa-de-natal',
-    title: 'Festa de Natal',
+    slug: 'festa-de-natal-2011',
+    title: 'Festa de Natal 2011',
     date: '2011',
-    summary: 'Teatro, palhaços, as crianças da escola e da catequese e, claro, o Pai Natal.',
-    cover: '/galleries/christmas/003.webp',
+    summary: 'O grupo de teatro do Loureiro trouxe as peças “Natal no país dos Sonhos” e “Manobras de TDT”.',
+    body: [{ type: 'img', src: '/img/christmas-2011.webp', alt: 'Cartaz da Festa de Natal 2011' }],
+  },
+  {
+    slug: 'festa-de-natal-2009',
+    title: 'Festa de Natal 2009',
+    date: '2009',
+    summary: 'O grupo de teatro do Loureiro trouxe as peças “O Capuchinho Vermelho e o segredo de família” e “Os Ídolos do Rural”.',
+    body: [{ type: 'img', src: '/img/christmas-2009.webp', alt: 'Cartaz da Festa de Natal 2009' }],
+  },
+  {
+    slug: 'festa-de-natal-2008',
+    title: 'Festa de Natal 2008',
+    date: '2008',
+    summary: 'A festa de Natal da Associação, no dia de Natal de 2008.',
+    body: [{ type: 'gallery', id: 'christmas', title: 'Festa de Natal 2008' }],
+  },
+  {
+    slug: 'festa-de-natal-2007',
+    title: 'Festa de Natal 2007',
+    date: '2007',
+    summary: 'Teatro com “A Pimpinela” e “O Pai Natal foi de Férias”, e prendas para as crianças.',
     body: [
-      { type: 'h', text: 'Festa de Natal 2011' },
-      { type: 'img', src: '/img/christmas-2011.webp', alt: 'Cartaz da Festa de Natal 2011' },
-      { type: 'h', text: 'Festa de Natal 2009' },
-      { type: 'img', src: '/img/christmas-2009.webp', alt: 'Cartaz da Festa de Natal 2009' },
-      { type: 'h', text: 'Festa de Natal 2007' },
       {
         type: 'p',
         text: 'Decorreu no dia 25 de Dezembro mais uma grande festa de Natal da ADR Loureiro, com a actuação do grupo de Teatro do Loureiro com a peça “A Pimpinela” e “O Pai Natal foi de Férias”.',
       },
       { type: 'p', text: 'No final houve a entrega de prendas a todas as crianças com menos de 10 anos.' },
-      { type: 'gallery', id: 'christmas', title: 'Festa de Natal' },
     ],
   },
   {
@@ -146,7 +203,7 @@ export const activities: Page[] = [
   {
     slug: 'rvcc',
     title: 'Reconhecimento, Validação e Certificação de Competências',
-    date: '2010',
+    date: '2008',
     summary: '27 adultos certificados com o 9º ano na escola do Loureiro, e 5 com o 12º ano em 2010.',
     cover: '/galleries/rvcc/002.webp',
     body: [
@@ -227,7 +284,6 @@ export const activities: Page[] = [
     title: 'Torneio Relâmpago de Futebol 5',
     date: '2009',
     summary: 'Dias 30 e 31 de Maio de 2009, no Parque Desportivo da A.D.R.L.',
-    cover: '/galleries/five-a-side/002.webp',
     body: [
       {
         type: 'facts',
@@ -240,12 +296,18 @@ export const activities: Page[] = [
           ['Organização', 'Comissão Festas Nª Sª das Neves 2009 e A.D.R. Loureiro'],
         ],
       },
-      { type: 'gallery', id: 'five-a-side', title: 'Torneio de Futebol 5' },
     ],
   },
   {
+    slug: 'torneio-de-futebol-5-2007',
+    title: 'Torneio de Futebol 5 — 2007',
+    date: '2007',
+    summary: 'O torneio de futebol de 5 no Parque Desportivo da ADRL, em Junho de 2007.',
+    body: [{ type: 'gallery', id: 'five-a-side', title: 'Torneio de Futebol 5' }],
+  },
+  {
     slug: 'loureiro-activo',
-    title: 'Loureiro Activo — Com Saúde',
+    title: 'Loureiro Activo — Com Saúde 2008',
     date: '2008',
     summary: '110 pessoas fizeram controlo gratuito da tensão arterial, glicemia e índice de massa corporal.',
     cover: '/galleries/loureiro-activo/003.webp',
@@ -275,9 +337,15 @@ export const activities: Page[] = [
         type: 'p',
         text: 'Relativamente à avaliação da Glicemia e T.A. depois de tratados os valores encontrados, as pessoas foram encaminhadas para o seu médico de família desde que a avaliação excedesse os valores tecnicamente recomendados. Estatisticamente, 19% das pessoas tinham valores de glicemia elevados.',
       },
-      { type: 'img', src: '/img/loureiro-activo-poster.webp', alt: 'Cartaz do Loureiro Activo — Com Saúde, 15º aniversário da Feira/Mercado' },
       { type: 'gallery', id: 'loureiro-activo', title: 'Loureiro Activo — Com Saúde' },
     ],
+  },
+  {
+    slug: 'loureiro-activo-2009',
+    title: 'Loureiro Activo — Com Saúde 2009',
+    date: '2009',
+    summary: 'Controlo gratuito da tensão arterial, glicemia e peso no 15º aniversário da Feira/Mercado do Loureiro.',
+    body: [{ type: 'img', src: '/img/loureiro-activo-poster.webp', alt: 'Cartaz do Loureiro Activo — Com Saúde, 15º aniversário da Feira/Mercado, 26 de Julho de 2009' }],
   },
   {
     slug: 'coro-misto',
@@ -304,6 +372,7 @@ export const activities: Page[] = [
   {
     slug: 'dia-da-crianca',
     title: 'Dia da Criança',
+    date: '2008',
     summary: 'Uma manhã cheia de alegria e animação para as crianças da nossa terra.',
     cover: '/galleries/childrens-day/002.webp',
     body: [
@@ -314,19 +383,23 @@ export const activities: Page[] = [
   {
     slug: 'festa-sao-sebastiao',
     title: 'Festa em honra do Mártir S. Sebastião',
+    date: '2011',
     summary: 'Programa das festas do Loureiro em honra de S. Sebastião.',
     cover: '/img/sao-sebastiao-festival.webp',
     body: [{ type: 'img', src: '/img/sao-sebastiao-festival.webp', alt: 'Programa da festa em honra do Mártir S. Sebastião, Loureiro' }],
   },
   {
-    slug: 'maratona-btt-cidade-de-coimbra',
-    title: 'Maratona BTT Cidade de Coimbra',
+    slug: 'maratona-btt-cidade-de-coimbra-2014',
+    title: 'II Maratona BTT Cidade de Coimbra',
     date: '2014',
-    summary: 'Provas de BTT da região divulgadas pela ADRL e pelos Lobos da Serra.',
-    cover: '/img/coimbra-mtb-marathon-2014.webp',
-    body: [
-      { type: 'img', src: '/img/coimbra-mtb-marathon-2014.webp', alt: 'Cartaz da II Maratona BTT Cidade de Coimbra, 11 de Maio de 2014' },
-      { type: 'img', src: '/img/coimbra-mtb-marathon-2013.webp', alt: 'Cartaz da Maratona BTT Cidade de Coimbra, 24 de Março de 2013' },
-    ],
+    summary: 'Prova de BTT da região divulgada pela ADRL e pelos Lobos da Serra.',
+    body: [{ type: 'img', src: '/img/coimbra-mtb-marathon-2014.webp', alt: 'Cartaz da II Maratona BTT Cidade de Coimbra, 11 de Maio de 2014' }],
+  },
+  {
+    slug: 'maratona-btt-cidade-de-coimbra-2013',
+    title: 'Maratona BTT Cidade de Coimbra',
+    date: '2013',
+    summary: '1ª prova da Taça Regional do Centro XCM, com o apoio da ADRL.',
+    body: [{ type: 'img', src: '/img/coimbra-mtb-marathon-2013.webp', alt: 'Cartaz da Maratona BTT Cidade de Coimbra, 24 de Março de 2013' }],
   },
 ];
