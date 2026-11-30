@@ -1,0 +1,30 @@
+{
+  "name": "adr-loureiro",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/spa-fallback.mjs",
+    "preview": "vite preview",
+    "assets": "node scripts/build-assets.mjs",
+    "facebook": "node scripts/fetch-facebook.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/alegreya": "^5.3.0",
+    "@fontsource/alegreya-sans": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "yet-another-react-lightbox": "^3.33.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  }
+}
