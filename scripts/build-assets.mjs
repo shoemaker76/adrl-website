@@ -209,7 +209,6 @@ async function images() {
   await stitched('imag_emb_adrl', 'adrl_', 'emblem.webp', 800);
   await img('ADRL email.jpg', 'anniversary-35-years.webp');
   await img('aniversario.jpg', 'anniversary-30-years.webp');
-  await img('imag/publicacao-DR.jpg', 'official-gazette-1980.webp');
 
   // facilities and board
   await stitched('imag_sede', 'adr1_', 'headquarters.webp');

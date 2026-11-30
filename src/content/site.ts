@@ -22,13 +22,6 @@ export const links = [
   { label: 'Lobos da Serra — Equipa de BTT e Trail da ADR Loureiro', href: 'http://www.lobosdaserra.pt' },
 ];
 
-/** About text from the original home page. */
-export const about = [
-  'A Associação Desportiva e Recreativa do Loureiro foi fundada em 13 de Outubro de 1980, com publicação em Diário da República III-SÉRIE-Nº263-13-11-1980 e conta actualmente com cerca de 300 sócios.',
-  'As suas acções dirigem-se não só aos seus sócios, mas também a toda a comunidade.',
-  'É uma Associação com sede e estatutos próprios e tem como principais objectivos promover a cultura dos seus sócios; preservar, defender e valorizar o património na região; estabelecer a sã convivência entre os seus vários sócios; captar, iniciar e formar a juventude, nomeadamente no âmbito das actividades que leva a cabo.',
-];
-
 export const location =
   'A ADRL fica localizada no lugar do Loureiro, no extremo serrano da freguesia de Cernache a cerca de 12 km da Cidade de Coimbra, entre a Freguesia de Vila Seca (Casal dos Balaus e Alcouce) a Freguesia de Almalaguês (Monte de Bera) e a freguesia de Assafarge (Abrunheira e Vale Cântaro).';
 

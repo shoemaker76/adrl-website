@@ -5,7 +5,7 @@ import { asset } from '../lib/asset';
 import { FACEBOOK_URL, posts, upcomingEvents } from '../lib/blog';
 import { useTitle } from '../lib/useTitle';
 import { sections } from '../content/sections';
-import { about, timeline } from '../content/site';
+import { timeline } from '../content/site';
 
 export default function HomePage() {
   useTitle();
@@ -26,9 +26,9 @@ export default function HomePage() {
               <Link className="btn btn-primary" to="/noticias">
                 Ver notícias e eventos
               </Link>
-              <a className="btn btn-ghost" href="#a-associacao">
-                Conhecer a Associação
-              </a>
+              <Link className="btn btn-ghost" to="/memorias">
+                Ver as memórias
+              </Link>
             </div>
           </div>
           <div className="hero-collage">
@@ -72,28 +72,6 @@ export default function HomePage() {
               </p>
             </div>
           )}
-        </div>
-      </section>
-
-      <section className="section" id="a-associacao">
-        <div className="wrap split">
-          <div className="prose">
-            <h2 style={{ marginTop: 0 }}>A Associação</h2>
-            {about.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-            <p>
-              Conheça os <Link to="/orgaos-sociais">Órgãos Sociais</Link> e o <Link to="/patrimonio">Património</Link> da Associação.
-            </p>
-          </div>
-          <figure className="figure" style={{ margin: 0 }}>
-            <img
-              src={asset('/img/official-gazette-1980.webp')}
-              alt="Publicação da constituição da Associação no Diário da República, III Série, nº 263, de 13-11-1980"
-              loading="lazy"
-            />
-            <figcaption>Publicação em Diário da República, III Série, nº 263, de 13 de Novembro de 1980.</figcaption>
-          </figure>
         </div>
       </section>
 
