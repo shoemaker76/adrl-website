@@ -15,21 +15,6 @@ export default function ContactsPage() {
       />
       <section className="section">
         <div className="wrap split">
-          <div>
-            <h2 style={{ marginTop: 0, fontSize: 'var(--t-lg)' }}>{t('Fale connosco', 'Get in touch')}</h2>
-            <dl className="facts">
-              <dt>Email</dt>
-              <dd>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-              </dd>
-              <dt>Facebook</dt>
-              <dd>
-                <a href={site.facebook} target="_blank" rel="noopener">
-                  {site.facebook.replace(/^https?:\/\/(www\.)?/, '')}
-                </a>
-              </dd>
-            </dl>
-          </div>
           <div className="prose">
             <h2 style={{ marginTop: 0 }}>{t('Onde estamos', 'Where we are')}</h2>
             <address style={{ fontStyle: 'normal', marginBottom: '1rem' }}>
@@ -52,6 +37,21 @@ export default function ContactsPage() {
               />
               <figcaption>{t('O Loureiro visto de cima.', 'Loureiro from above.')}</figcaption>
             </figure>
+          </div>
+          <div>
+            <h2 style={{ marginTop: 0, fontSize: 'var(--t-lg)' }}>{t('Fale connosco', 'Get in touch')}</h2>
+            <dl className="facts">
+              <dt>Email</dt>
+              <dd>
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              </dd>
+              <dt>Facebook</dt>
+              <dd>
+                <a href={site.facebook} target="_blank" rel="noopener">
+                  {site.facebook.replace(/^https?:\/\/(www\.)?/, '')}
+                </a>
+              </dd>
+            </dl>
           </div>
         </div>
       </section>
