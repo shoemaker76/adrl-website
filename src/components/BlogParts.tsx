@@ -1,9 +1,11 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { asset, dayMonth, formatDate } from '../lib/asset';
+import { useLang } from '../lib/i18n';
 import { excerpt, type CalendarEvent, type Post } from '../lib/blog';
 
 export function PostCard({ p }: { p: Post }) {
+  const { lang } = useLang();
   const img = p.images[0];
   return (
     <article className="post">
@@ -16,7 +18,7 @@ export function PostCard({ p }: { p: Post }) {
           </div>
         )}
       </Link>
-      <time dateTime={p.date}>{formatDate(p.date)}</time>
+      <time dateTime={p.date}>{formatDate(p.date, false, lang)}</time>
       <h3>
         <Link to={`/noticias/${p.slug}`}>{p.title}</Link>
       </h3>
@@ -26,7 +28,8 @@ export function PostCard({ p }: { p: Post }) {
 }
 
 export function EventItem({ e }: { e: CalendarEvent }) {
-  const d = dayMonth(e.start);
+  const { lang } = useLang();
+  const d = dayMonth(e.start, lang);
   return (
     <li className="event">
       <div className="event-date" aria-hidden="true">
@@ -40,7 +43,7 @@ export function EventItem({ e }: { e: CalendarEvent }) {
           </a>
         </h3>
         <p className="event-meta">
-          <time dateTime={e.start}>{formatDate(e.start, true)}</time>
+          <time dateTime={e.start}>{formatDate(e.start, true, lang)}</time>
           {e.place && <> — {e.place}</>}
         </p>
         {e.description && <p className="event-desc">{e.description}</p>}

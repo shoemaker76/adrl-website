@@ -1,6 +1,8 @@
 import PageHead from '../components/PageHead';
 import { asset } from '../lib/asset';
-import { board, previousBoard, type BoardBody } from '../content/association';
+import type { BoardBody } from '../content/association';
+import { useContent } from '../content';
+import { useT } from '../lib/i18n';
 
 function BoardList({ list }: { list: BoardBody[] }) {
   return (
@@ -23,9 +25,14 @@ function BoardList({ list }: { list: BoardBody[] }) {
 }
 
 export default function BoardPage() {
+  const t = useT();
+  const { board, previousBoard } = useContent();
   return (
     <>
-      <PageHead title="Órgãos Sociais" lede="A Direcção, a Assembleia Geral e o Conselho Fiscal da Associação." />
+      <PageHead
+        title={t('Órgãos Sociais', 'Board')}
+        lede={t('A Direcção, a Assembleia Geral e o Conselho Fiscal da Associação.', 'The Board of Directors, the General Assembly and the Audit Committee of the Association.')}
+      />
       <section className="section">
         <div className="wrap">
           <BoardList list={board} />
@@ -34,11 +41,11 @@ export default function BoardPage() {
       <section className="section section-alt">
         <div className="wrap">
           <figure className="figure" style={{ margin: 0 }}>
-            <img src={asset('/img/org-chart.webp')} alt="Organograma dos órgãos sociais 2014/2015" loading="lazy" style={{ maxWidth: '44rem' }} />
-            <figcaption>Organograma — órgãos sociais 2014/2015.</figcaption>
+            <img src={asset('/img/org-chart.webp')} alt={t('Organograma dos órgãos sociais 2014/2015', 'Organisation chart of the 2014/2015 board')} loading="lazy" style={{ maxWidth: '44rem' }} />
+            <figcaption>{t('Organograma — órgãos sociais 2014/2015.', 'Organisation chart — 2014/2015 board (in Portuguese).')}</figcaption>
           </figure>
           <details style={{ marginTop: '2.5rem' }}>
-            <summary style={{ cursor: 'pointer', fontWeight: 700 }}>Órgãos sociais anteriores</summary>
+            <summary style={{ cursor: 'pointer', fontWeight: 700 }}>{t('Órgãos sociais anteriores', 'Previous board')}</summary>
             <div style={{ marginTop: '1.5rem' }}>
               <BoardList list={previousBoard} />
             </div>

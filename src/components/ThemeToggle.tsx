@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useT } from '../lib/i18n';
 
 type Theme = 'light' | 'dark';
 const KEY = 'adrl-theme';
@@ -16,15 +17,16 @@ function apply(theme: Theme) {
  */
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>(current);
+  const t = useT();
 
   // follow the device setting while the visitor hasn't chosen
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = () => {
       if (localStorage.getItem(KEY)) return;
-      const t: Theme = media.matches ? 'dark' : 'light';
-      apply(t);
-      setTheme(t);
+      const next: Theme = media.matches ? 'dark' : 'light';
+      apply(next);
+      setTheme(next);
     };
     media.addEventListener('change', onChange);
     return () => media.removeEventListener('change', onChange);
@@ -47,8 +49,8 @@ export default function ThemeToggle() {
       type="button"
       className="theme-toggle"
       onClick={toggle}
-      aria-label={dark ? 'Mudar para o tema claro' : 'Mudar para o tema escuro'}
-      title={dark ? 'Tema claro' : 'Tema escuro'}
+      aria-label={dark ? t('Mudar para o tema claro', 'Switch to light theme') : t('Mudar para o tema escuro', 'Switch to dark theme')}
+      title={dark ? t('Tema claro', 'Light theme') : t('Tema escuro', 'Dark theme')}
     >
       {dark ? (
         // sun: shown in dark mode, switches to light

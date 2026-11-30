@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTitle } from '../lib/useTitle';
+import { useT } from '../lib/i18n';
 
 type Crumb = { label: string; to: string };
 
@@ -12,12 +13,13 @@ type Props = {
 
 export default function PageHead({ title, lede, crumbs = [], children }: Props) {
   useTitle(title);
+  const t = useT();
   return (
     <>
       <header className="page-head">
         <div className="wrap">
           {crumbs.length > 0 && (
-            <nav className="crumbs" aria-label="Localização na página">
+            <nav className="crumbs" aria-label={t('Localização na página', 'You are here')}>
               {crumbs.map((c, i) => (
                 <span key={c.to}>
                   {i > 0 && ' / '}

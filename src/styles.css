@@ -176,7 +176,7 @@ p {
 .site-header .wrap {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 0.6rem;
   min-height: 4.25rem;
 }
 .brand {
@@ -186,12 +186,26 @@ p {
   color: var(--ink);
   text-decoration: none;
   margin-right: auto;
+  padding-right: 1rem;
 }
 .brand img {
   width: 2.1rem;
 }
+@media (max-width: 26rem) {
+  /* not enough room for the name next to three buttons: the badge alone links home */
+  .brand {
+    padding-right: 0;
+  }
+  .brand span {
+    display: none;
+  }
+  .brand img {
+    width: 2.4rem;
+  }
+}
 .brand strong {
   display: block;
+  white-space: nowrap;
   font-size: 1.1rem;
   font-weight: 750;
   letter-spacing: -0.02em;
@@ -207,20 +221,27 @@ p {
 
 .nav-toggle {
   display: none;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
   background: var(--pine);
   border: 0;
   color: var(--on-pine);
-  font: 600 var(--t-sm) var(--font);
-  padding: 0.5rem 1rem;
   border-radius: 999px;
   cursor: pointer;
+}
+.nav-toggle svg {
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
 .site-nav ul {
   list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
+  flex-wrap: nowrap;
+  gap: 0.1rem;
   margin: 0;
   padding: 0;
 }
@@ -230,7 +251,8 @@ p {
   text-decoration: none;
   font-weight: 550;
   font-size: var(--t-sm);
-  padding: 0.45rem 0.85rem;
+  padding: 0.45rem 0.7rem;
+  white-space: nowrap;
   border-radius: 999px;
   transition: background 0.15s var(--ease), color 0.15s var(--ease);
 }
@@ -244,9 +266,9 @@ p {
   color: var(--pine);
 }
 
-@media (max-width: 64rem) {
+@media (max-width: 74rem) {
   .nav-toggle {
-    display: block;
+    display: grid;
   }
   .site-nav {
     display: none;
@@ -263,6 +285,7 @@ p {
   }
   .site-nav ul {
     flex-direction: column;
+    flex-wrap: wrap;
   }
   .site-nav a {
     font-size: var(--t-base);
@@ -287,6 +310,31 @@ p {
 .theme-toggle:hover {
   border-color: var(--pine);
   color: var(--pine);
+}
+.lang-toggle {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border: var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.lang-toggle button {
+  padding: 0.3rem 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink-soft);
+  font: 650 var(--t-xs) var(--font);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.lang-toggle button:hover {
+  color: var(--pine);
+}
+.lang-toggle button[aria-pressed='true'] {
+  background: var(--pine);
+  color: var(--on-pine);
 }
 .theme-toggle svg {
   width: 1.15rem;

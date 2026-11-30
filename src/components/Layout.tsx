@@ -2,21 +2,26 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { asset } from '../lib/asset';
 import ThemeToggle from './ThemeToggle';
-import { links, site } from '../content/site';
+import LangToggle from './LangToggle';
+import { site } from '../content/site';
+import { useContent } from '../content';
+import { useT } from '../lib/i18n';
 
 const nav = [
-  { to: '/noticias', label: 'Notícias e Eventos' },
-  { to: '/orgaos-sociais', label: 'Órgãos Sociais' },
-  { to: '/patrimonio', label: 'Património' },
-  { to: '/seccoes', label: 'Secções' },
-  { to: '/memorias', label: 'Memórias' },
-  { to: '/brinquedos', label: 'Brinquedos Populares' },
-  { to: '/contactos', label: 'Contactos' },
+  { to: '/noticias', pt: 'Notícias e Eventos', en: 'News and Events' },
+  { to: '/orgaos-sociais', pt: 'Órgãos Sociais', en: 'Board' },
+  { to: '/patrimonio', pt: 'Património', en: 'Heritage' },
+  { to: '/seccoes', pt: 'Secções', en: 'Sections' },
+  { to: '/memorias', pt: 'Memórias', en: 'Memories' },
+  { to: '/brinquedos', pt: 'Brinquedos Populares', en: 'Traditional Toys' },
+  { to: '/contactos', pt: 'Contactos', en: 'Contact' },
 ];
 
 export default function Layout() {
   const [open, setOpen] = useState(false);
   const { pathname, hash } = useLocation();
+  const t = useT();
+  const { links } = useContent();
 
   useEffect(() => {
     setOpen(false);
@@ -27,30 +32,34 @@ export default function Layout() {
   return (
     <>
       <a className="skip" href="#content">
-        Saltar para o conteúdo
+        {t('Saltar para o conteúdo', 'Skip to content')}
       </a>
       <header className="site-header">
         <div className="wrap">
-          <Link to="/" className="brand" aria-label="A.D.R. Loureiro — página inicial">
+          <Link to="/" className="brand" aria-label={t('A.D.R. Loureiro — página inicial', 'A.D.R. Loureiro — home page')}>
             <img src={asset('/logo.webp')} alt="" width="203" height="246" />
             <span>
               <strong>A.D.R. Loureiro</strong>
-              <small>desde 1980</small>
+              <small>{t('desde 1980', 'since 1980')}</small>
             </span>
           </Link>
           <button className="nav-toggle" type="button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
-            {open ? 'Fechar' : 'Menu'}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+            <span className="visually-hidden">{open ? t('Fechar menu', 'Close menu') : 'Menu'}</span>
           </button>
-          <nav id="menu" className={`site-nav ${open ? 'open' : ''}`} aria-label="Menu principal">
+          <nav id="menu" className={`site-nav ${open ? 'open' : ''}`} aria-label={t('Menu principal', 'Main menu')}>
             <ul>
               {nav.map((n) => (
                 <li key={n.to}>
-                  <NavLink to={n.to}>{n.label}</NavLink>
+                  <NavLink to={n.to}>{t(n.pt, n.en)}</NavLink>
                 </li>
               ))}
             </ul>
           </nav>
           <ThemeToggle />
+          <LangToggle />
         </div>
       </header>
 
@@ -72,7 +81,7 @@ export default function Layout() {
             </div>
           </div>
           <div>
-            <h2>Siga-nos</h2>
+            <h2>{t('Siga-nos', 'Follow us')}</h2>
             <ul>
               <li>
                 <a href={site.facebook} target="_blank" rel="noopener">
@@ -80,15 +89,15 @@ export default function Layout() {
                 </a>
               </li>
               <li>
-                <Link to="/noticias">Notícias e eventos</Link>
+                <Link to="/noticias">{t('Notícias e eventos', 'News and events')}</Link>
               </li>
               <li>
-                <Link to="/contactos">Enviar uma mensagem</Link>
+                <Link to="/contactos">{t('Enviar uma mensagem', 'Send us a message')}</Link>
               </li>
             </ul>
           </div>
           <div>
-            <h2>Ligações</h2>
+            <h2>{t('Ligações', 'Links')}</h2>
             <ul>
               {links.map((l) => (
                 <li key={l.href}>

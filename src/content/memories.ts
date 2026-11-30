@@ -1,10 +1,15 @@
 // Memórias: every past event of the association in one place, each with its
 // photos. Built from the activities, the Rota das Cortelhas editions and the
 // photo sets that used to sit on the section pages.
-import type { Block, Doc, Page } from './types';
+import type { Block, Doc, Page, Translation } from './types';
 import type { SlidePhoto } from '../components/Slideshow';
+import type { Lang } from '../lib/i18n';
 import { activities } from './activities';
 import { editions, endurance, type Edition } from './btt';
+import { activitiesEn } from './en/activities';
+import { editionsEn, enduranceEn } from './en/btt';
+import { sectionEventPhotoAltEn, sectionEventsEn } from './en/sections';
+import { dateToEn } from './en/other';
 import galleriesData from '../data/galleries.json';
 
 type GalleryPhoto = { src: string; thumb: string; width: number; height: number };
@@ -44,18 +49,27 @@ function split(body: Block[], title: string) {
   return { text: kept, photos };
 }
 
-function fromActivity(a: Page): Memory {
+/** Applies an English translation to a page; anything missing stays Portuguese. */
+export function localize<T extends Page>(page: T, tr?: Translation): T {
+  return tr ? { ...page, ...Object.fromEntries(Object.entries(tr).filter(([, v]) => v !== undefined)) } : page;
+}
+
+function fromActivity(source: Page, lang: Lang): Memory {
+  const a = lang === 'en' ? localize(source, activitiesEn[source.slug]) : source;
   const { text, photos } = split(a.body, a.title);
   // the cover goes first when it isn't already among the photos
   if (a.cover && !photos.some((p) => p.src === a.cover)) photos.unshift({ src: a.cover, alt: a.title });
   return { slug: a.slug, title: a.title, summary: a.summary, year: a.date, body: text, photos };
 }
 
-function fromEdition(e: Edition): Memory {
+function fromEdition(source: Edition, lang: Lang): Memory {
+  const en = lang === 'en' ? editionsEn[source.year] : undefined;
+  const e = en ? { ...source, ...en, date: dateToEn(source.date) } : source;
   const { text, photos } = split(e.body, e.name);
   const lead: SlidePhoto[] = [];
   if (e.photo) lead.push({ src: e.photo, alt: `Rota das Cortelhas ${e.year}` });
-  if (e.poster) lead.push({ src: e.poster, alt: `Cartaz da Rota das Cortelhas ${e.year}` });
+  if (e.poster) lead.push({ src: e.poster, alt: `${en ? 'Poster for the Rota das Cortelhas' : 'Cartaz da Rota das Cortelhas'} ${e.year}` });
+  const galleryAlt = (g: string) => (en ? `Rota das Cortelhas ${e.year}` : (galleries[g]?.title ?? e.name));
   return {
     slug: `rota-das-cortelhas-${e.year}`,
     title: e.name,
@@ -64,27 +78,44 @@ function fromEdition(e: Edition): Memory {
     date: e.date,
     stats: e.stats,
     body: text,
-    photos: [...lead, ...photos, ...(e.galleries ?? []).flatMap((g) => galleryPhotos(g, galleries[g]?.title ?? e.name))],
+    photos: [...lead, ...photos, ...(e.galleries ?? []).flatMap((g) => galleryPhotos(g, galleryAlt(g)))],
     docs: e.results,
     links: e.photos,
   };
 }
 
-const enduranceMemory: Memory = (() => {
-  const { text, photos } = split(endurance.body, endurance.name);
+function enduranceMemory(lang: Lang): Memory {
+  const en = lang === 'en';
+  const e = en ? { ...endurance, ...enduranceEn } : endurance;
+  const { text, photos } = split(e.body, e.name);
   return {
     slug: '3h-resistencia',
-    title: endurance.name,
-    summary: 'A 1ª prova de resistência em BTT da ADR Loureiro: 3 horas, 62 dorsais.',
+    title: e.name,
+    summary: en ? enduranceEn.summary : 'A 1ª prova de resistência em BTT da ADR Loureiro: 3 horas, 62 dorsais.',
     year: '2012',
-    date: '17 de Novembro de 2012',
-    stats: ['62 dorsais', '9,5 km'],
+    date: en ? '17 November 2012' : '17 de Novembro de 2012',
+    stats: en ? enduranceEn.stats : ['62 dorsais', '9,5 km'],
     body: text,
-    photos: [{ src: endurance.poster, alt: 'Cartaz da 3H Resistência ADR Loureiro' }, ...photos],
-    docs: endurance.results,
-    links: endurance.photos,
+    photos: [{ src: e.poster, alt: en ? 'Poster for the 3H Endurance ADR Loureiro' : 'Cartaz da 3H Resistência ADR Loureiro' }, ...photos],
+    docs: e.results,
+    links: e.photos,
   };
-})();
+}
+
+/** A section event in English: same photos, translated text and photo descriptions. */
+function sectionEventEn(m: Memory): Memory {
+  const tr = sectionEventsEn[m.slug];
+  if (!tr) return m;
+  const alt = sectionEventPhotoAltEn[m.slug];
+  return {
+    ...m,
+    title: tr.title ?? m.title,
+    summary: tr.summary ?? m.summary,
+    body: tr.body ?? m.body,
+    links: tr.links ?? m.links,
+    photos: alt ? m.photos.map((p) => ({ ...p, alt })) : m.photos,
+  };
+}
 
 /** Photo sets that were only on the section pages, as events of their own. */
 const sectionEvents: Memory[] = [
@@ -249,16 +280,31 @@ function withDate(m: Memory): Memory {
   return { ...m, date, year };
 }
 
-/** All memories, newest first; undated ones last. */
-export const memories: Memory[] = [
-  ...activities.map(fromActivity),
-  ...editions.map(fromEdition),
-  enduranceMemory,
+/** All memories in Portuguese, newest first; undated ones last. */
+const memoriesPt: Memory[] = [
+  ...activities.map((a) => fromActivity(a, 'pt')),
+  ...editions.map((e) => fromEdition(e, 'pt')),
+  enduranceMemory('pt'),
   ...sectionEvents,
 ]
   .map(withDate)
   .sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
 
+/** The same memories in English, in the same order. */
+const memoriesEn: Memory[] = (() => {
+  const all = [
+    ...activities.map((a) => fromActivity(a, 'en')),
+    ...editions.map((e) => fromEdition(e, 'en')),
+    enduranceMemory('en'),
+    ...sectionEvents.map(sectionEventEn),
+  ].map((m) => {
+    const date = m.date ?? (DATES[m.slug] ? dateToEn(DATES[m.slug]) : undefined);
+    return { ...m, date, year: m.year ?? DATES[m.slug]?.match(/\d{4}/)?.[0] };
+  });
+  const order = new Map(memoriesPt.map((m, i) => [m.slug, i]));
+  return all.sort((a, b) => (order.get(a.slug) ?? 0) - (order.get(b.slug) ?? 0));
+})();
 
-export const findMemory = (slug?: string) => memories.find((m) => m.slug === slug);
+export const getMemories = (lang: Lang) => (lang === 'en' ? memoriesEn : memoriesPt);
 
+export const findMemory = (lang: Lang, slug?: string) => getMemories(lang).find((m) => m.slug === slug);

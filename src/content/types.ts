@@ -24,3 +24,6 @@ export type Page = {
   date?: string;
   body: Block[];
 };
+
+/** English version of a page: any field left out falls back to Portuguese. */
+export type Translation = { title?: string; summary?: string; body?: Block[] };

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import type { Block, Doc } from '../content/types';
 import { asset, isExternal } from '../lib/asset';
 import Gallery from './Gallery';
+import { useT } from '../lib/i18n';
 
 export function DocIcon() {
   return (
@@ -29,6 +30,7 @@ export function SmartLink({ href, children, className }: { href: string; childre
 }
 
 export function DocList({ items, icon = true }: { items: Doc[]; icon?: boolean }) {
+  const t = useT();
   return (
     <ul className="doc-list">
       {items.map((d) => (
@@ -36,7 +38,7 @@ export function DocList({ items, icon = true }: { items: Doc[]; icon?: boolean }
           <SmartLink href={d.href}>
             {icon && /\.pdf$/i.test(d.href) && <DocIcon />}
             {d.label}
-            {/\.pdf$/i.test(d.href) && <span className="visually-hidden"> (PDF)</span>}
+            {/\.pdf$/i.test(d.href) && <span className="visually-hidden"> {t('(PDF)', '(PDF, in Portuguese)')}</span>}
           </SmartLink>
         </li>
       ))}

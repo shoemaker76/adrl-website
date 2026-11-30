@@ -6,14 +6,18 @@ import { EventItem, PostCard, PostText } from '../components/BlogParts';
 import NotFoundPage from './PaginaNaoEncontrada';
 import { asset, formatDate } from '../lib/asset';
 import { excerpt, FACEBOOK_URL, findPost, pastEvents, posts, upcomingEvents } from '../lib/blog';
+import { useLang, useT } from '../lib/i18n';
 
 const PAGE = 12;
 
-const facebookLink = (
-  <a href={FACEBOOK_URL} target="_blank" rel="noopener">
-    página da ADR Loureiro no Facebook
-  </a>
-);
+function FacebookLink() {
+  const t = useT();
+  return (
+    <a href={FACEBOOK_URL} target="_blank" rel="noopener">
+      {t('página da ADR Loureiro no Facebook', 'ADR Loureiro Facebook page')}
+    </a>
+  );
+}
 
 /** News posts and events from the Facebook page, on one page. */
 export default function NewsPage() {
@@ -21,17 +25,27 @@ export default function NewsPage() {
   const upcoming = upcomingEvents();
   const past = pastEvents().slice(0, 8);
   const [first, ...rest] = posts;
+  const t = useT();
+  const { lang } = useLang();
 
   return (
     <>
-      <PageHead title="Notícias e Eventos" lede="O que se passa na Associação: as publicações e os eventos da nossa página do Facebook." />
+      <PageHead
+        title={t('Notícias e Eventos', 'News and Events')}
+        lede={t(
+          'O que se passa na Associação: as publicações e os eventos da nossa página do Facebook.',
+          'What’s happening at the Association: posts and events from our Facebook page, which are written in Portuguese.',
+        )}
+      />
 
       {!first && !upcoming.length && !past.length ? (
         <section className="section">
           <div className="wrap">
             <div className="empty">
-              <p>Ainda não há notícias nem eventos publicados aqui.</p>
-              <p>Veja as últimas novidades na {facebookLink}.</p>
+              <p>{t('Ainda não há notícias nem eventos publicados aqui.', 'No news or events have been published here yet.')}</p>
+              <p>
+                {t('Veja as últimas novidades na', 'See the latest on the')} <FacebookLink />.
+              </p>
             </div>
           </div>
         </section>
@@ -39,7 +53,7 @@ export default function NewsPage() {
         <>
           <section className="section" id="eventos">
             <div className="wrap">
-              <h2>Próximos eventos</h2>
+              <h2>{t('Próximos eventos', 'Upcoming events')}</h2>
               {upcoming.length ? (
                 <ul className="event-list">
                   {upcoming.map((e) => (
@@ -48,7 +62,9 @@ export default function NewsPage() {
                 </ul>
               ) : (
                 <div className="empty">
-                  <p>Não há eventos marcados de momento. Os eventos são anunciados primeiro na {facebookLink}.</p>
+                  <p>
+                    {t('Não há eventos marcados de momento. Os eventos são anunciados primeiro na', 'There are no events planned right now. Events are announced first on the')} <FacebookLink />.
+                  </p>
                 </div>
               )}
             </div>
@@ -56,10 +72,12 @@ export default function NewsPage() {
 
           <section className="section section-alt" id="publicacoes">
             <div className="wrap">
-              <h2>Notícias</h2>
+              <h2>{t('Notícias', 'News')}</h2>
               {!first && (
                 <div className="empty">
-                  <p>Ainda não há notícias publicadas aqui. Veja as últimas na {facebookLink}.</p>
+                  <p>
+                    {t('Ainda não há notícias publicadas aqui. Veja as últimas na', 'No news has been published here yet. See the latest on the')} <FacebookLink />.
+                  </p>
                 </div>
               )}
               {first && (
@@ -68,13 +86,13 @@ export default function NewsPage() {
                     <img src={asset(first.images[0]?.src ?? '/img/anniversary-35-years.webp')} alt="" />
                   </Link>
                   <div>
-                    <time dateTime={first.date}>{formatDate(first.date)}</time>
+                    <time dateTime={first.date}>{formatDate(first.date, false, lang)}</time>
                     <h3>
                       <Link to={`/noticias/${first.slug}`}>{first.title}</Link>
                     </h3>
                     {first.body && <p>{excerpt(first, 320)}</p>}
                     <Link className="btn btn-line" to={`/noticias/${first.slug}`}>
-                      Ler a notícia
+                      {t('Ler a notícia', 'Read more')}
                     </Link>
                   </div>
                 </article>
@@ -88,7 +106,7 @@ export default function NewsPage() {
               )}
               {posts.length > count && (
                 <button type="button" className="gallery-more" style={{ marginTop: '2rem' }} onClick={() => setCount(count + PAGE)}>
-                  Mostrar mais notícias
+                  {t('Mostrar mais notícias', 'Show more news')}
                 </button>
               )}
             </div>
@@ -97,7 +115,7 @@ export default function NewsPage() {
           {past.length > 0 && (
             <section className="section">
               <div className="wrap">
-                <h2>Eventos anteriores</h2>
+                <h2>{t('Eventos anteriores', 'Past events')}</h2>
                 <ul className="event-list">
                   {past.map((e) => (
                     <EventItem key={e.id} e={e} />
@@ -114,6 +132,8 @@ export default function NewsPage() {
 
 export function NewsPostPage() {
   const { slug } = useParams();
+  const t = useT();
+  const { lang } = useLang();
   const i = findPost(slug);
   if (i < 0) return <NotFoundPage />;
   const p = posts[i];
@@ -123,9 +143,9 @@ export function NewsPostPage() {
 
   return (
     <>
-      <PageHead title={p.title} crumbs={[{ label: 'Notícias e Eventos', to: '/noticias' }]}>
+      <PageHead title={p.title} crumbs={[{ label: t('Notícias e Eventos', 'News and Events'), to: '/noticias' }]}>
         <p className="post-date">
-          <time dateTime={p.date}>{formatDate(p.date)}</time>
+          <time dateTime={p.date}>{formatDate(p.date, false, lang)}</time>
         </p>
       </PageHead>
       <section className="section">
@@ -147,15 +167,15 @@ export function NewsPostPage() {
             {p.video && (
               <p>
                 <a href={p.facebookUrl ?? FACEBOOK_URL} target="_blank" rel="noopener">
-                  Ver o vídeo no Facebook
+                  {t('Ver o vídeo no Facebook', 'Watch the video on Facebook')}
                 </a>
               </p>
             )}
           </div>
           {more.length > 0 && (
-            <section className="gallery" aria-label="Fotografias">
+            <section className="gallery" aria-label={t('Fotografias', 'Photos')}>
               <h2>
-                Fotografias <span>{p.images.length}</span>
+                {t('Fotografias', 'Photos')} <span>{p.images.length}</span>
               </h2>
               <PhotoGrid photos={p.images} name={p.title} limit={24} />
             </section>
@@ -163,14 +183,14 @@ export function NewsPostPage() {
           {p.facebookUrl && (
             <p style={{ marginTop: '2rem' }}>
               <a href={p.facebookUrl} target="_blank" rel="noopener">
-                Ver e comentar no Facebook
+                {t('Ver e comentar no Facebook', 'View and comment on Facebook')}
               </a>
             </p>
           )}
-          <nav className="post-nav" aria-label="Outras notícias">
+          <nav className="post-nav" aria-label={t('Outras notícias', 'More news')}>
             {older ? (
               <Link to={`/noticias/${older.slug}`} rel="prev">
-                <small>Notícia anterior</small>
+                <small>{t('Notícia anterior', 'Previous')}</small>
                 {older.title}
               </Link>
             ) : (
@@ -178,7 +198,7 @@ export function NewsPostPage() {
             )}
             {newer && (
               <Link to={`/noticias/${newer.slug}`} rel="next" className="next">
-                <small>Notícia seguinte</small>
+                <small>{t('Notícia seguinte', 'Next')}</small>
                 {newer.title}
               </Link>
             )}

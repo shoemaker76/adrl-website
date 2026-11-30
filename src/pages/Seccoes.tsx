@@ -3,7 +3,8 @@ import PageHead from '../components/PageHead';
 import Blocks from '../components/Blocks';
 import NotFoundPage from './PaginaNaoEncontrada';
 import { asset } from '../lib/asset';
-import { sections } from '../content/sections';
+import { useContent } from '../content';
+import { useT } from '../lib/i18n';
 import type { Page } from '../content/types';
 
 export function IndexList({ items, base }: { items: Page[]; base: string }) {
@@ -44,9 +45,14 @@ export function ContentPage({ page, crumb }: { page: Page; crumb: { label: strin
 }
 
 export default function SectionsPage() {
+  const t = useT();
+  const { sections } = useContent();
   return (
     <>
-      <PageHead title="Secções" lede="As áreas em que a Associação trabalha, ao serviço dos sócios e de toda a comunidade." />
+      <PageHead
+        title={t('Secções', 'Sections')}
+        lede={t('As áreas em que a Associação trabalha, ao serviço dos sócios e de toda a comunidade.', 'The areas the Association works in, for its members and the whole community.')}
+      />
       <section className="section">
         <div className="wrap">
           <IndexList items={sections} base="/seccoes" />
@@ -58,7 +64,9 @@ export default function SectionsPage() {
 
 export function SectionPage() {
   const { slug } = useParams();
+  const t = useT();
+  const { sections } = useContent();
   const s = sections.find((x) => x.slug === slug);
   if (!s) return <NotFoundPage />;
-  return <ContentPage page={s} crumb={{ label: 'Secções', to: '/seccoes' }} />;
+  return <ContentPage page={s} crumb={{ label: t('Secções', 'Sections'), to: '/seccoes' }} />;
 }

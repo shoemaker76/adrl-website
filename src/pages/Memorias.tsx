@@ -4,9 +4,11 @@ import Blocks, { DocList } from '../components/Blocks';
 import Slideshow from '../components/Slideshow';
 import NotFoundPage from './PaginaNaoEncontrada';
 import { asset } from '../lib/asset';
-import { findMemory, memories, type Memory } from '../content/memories';
+import { findMemory, type Memory } from '../content/memories';
+import { useContent } from '../content';
+import { useLang, useT } from '../lib/i18n';
 
-const UNDATED = 'Sem data';
+const UNDATED = 'undated';
 
 function groupByYear(list: Memory[]) {
   const groups = new Map<string, Memory[]>();
@@ -18,13 +20,14 @@ function groupByYear(list: Memory[]) {
 }
 
 function MemoryCard({ m }: { m: Memory }) {
+  const t = useT();
   const cover = m.photos[0];
   return (
     <li className="memory-card">
       <Link to={`/memorias/${m.slug}`}>
         <span className="memory-cover">
           {cover ? <img src={asset(cover.thumb ?? cover.src)} alt="" loading="lazy" /> : <img className="memory-logo" src={asset('/logo.webp')} alt="" loading="lazy" />}
-          {m.photos.length > 1 && <span className="memory-count">{m.photos.length} fotografias</span>}
+          {m.photos.length > 1 && <span className="memory-count">{t(`${m.photos.length} fotografias`, `${m.photos.length} photos`)}</span>}
         </span>
         <span className="memory-text">
           <h3>{m.title}</h3>
@@ -36,18 +39,23 @@ function MemoryCard({ m }: { m: Memory }) {
 }
 
 export default function MemoriesPage() {
+  const t = useT();
+  const { memories } = useContent();
   const groups = groupByYear(memories);
   const photos = memories.reduce((n, m) => n + m.photos.length, 0);
   return (
     <>
       <PageHead
-        title="Memórias"
-        lede={`Festas, provas, passeios e projectos da Associação ao longo dos anos: ${memories.length} momentos e ${photos} fotografias.`}
+        title={t('Memórias', 'Memories')}
+        lede={t(
+          `Festas, provas, passeios e projectos da Associação ao longo dos anos: ${memories.length} momentos e ${photos} fotografias.`,
+          `Celebrations, races, outings and projects of the Association over the years: ${memories.length} moments and ${photos} photos.`,
+        )}
       >
-        <nav className="year-jump" aria-label="Saltar para o ano">
+        <nav className="year-jump" aria-label={t('Saltar para o ano', 'Jump to year')}>
           {groups.map(([year]) => (
             <a key={year} href={`#ano-${year === UNDATED ? 'sem-data' : year}`}>
-              {year}
+              {year === UNDATED ? t('Sem data', 'Undated') : year}
             </a>
           ))}
         </nav>
@@ -56,7 +64,7 @@ export default function MemoriesPage() {
         <div className="wrap">
           {groups.map(([year, list]) => (
             <section key={year} className="memory-year" id={`ano-${year === UNDATED ? 'sem-data' : year}`} aria-labelledby={`h-${year}`}>
-              <h2 id={`h-${year}`}>{year}</h2>
+              <h2 id={`h-${year}`}>{year === UNDATED ? t('Sem data', 'Undated') : year}</h2>
               <ul className="memory-grid">
                 {list.map((m) => (
                   <MemoryCard key={m.slug} m={m} />
@@ -72,7 +80,10 @@ export default function MemoriesPage() {
 
 export function MemoryPage() {
   const { slug } = useParams();
-  const m = findMemory(slug);
+  const t = useT();
+  const { lang } = useLang();
+  const { memories } = useContent();
+  const m = findMemory(lang, slug);
   if (!m) return <NotFoundPage />;
   const i = memories.indexOf(m);
   const newer = memories[i - 1];
@@ -80,7 +91,7 @@ export function MemoryPage() {
 
   return (
     <>
-      <PageHead title={m.title} crumbs={[{ label: 'Memórias', to: '/memorias' }]}>
+      <PageHead title={m.title} crumbs={[{ label: t('Memórias', 'Memories'), to: '/memorias' }]}>
         {(m.date || m.year || m.stats) && (
           <ul className="stats">
             {(m.date || m.year) && <li>{m.date ?? m.year}</li>}
@@ -95,22 +106,22 @@ export function MemoryPage() {
           {m.photos.length > 0 ? (
             <Slideshow key={m.slug} photos={m.photos} title={m.title} />
           ) : (
-            <p className="empty">Não há fotografias deste momento.</p>
+            <p className="empty">{t('Não há fotografias deste momento.', 'There are no photos of this moment.')}</p>
           )}
           <div className="prose memory-body">
             <Blocks blocks={m.body} />
             {m.docs && m.docs.length > 0 && (
               <>
-                <h2>Classificações e documentos</h2>
+                <h2>{t('Classificações e documentos', 'Results and documents')}</h2>
                 <DocList items={m.docs} />
               </>
             )}
             {m.links && m.links.length > 0 && <DocList items={m.links} icon={false} />}
           </div>
-          <nav className="post-nav" aria-label="Outras memórias">
+          <nav className="post-nav" aria-label={t('Outras memórias', 'More memories')}>
             {newer ? (
               <Link to={`/memorias/${newer.slug}`} rel="prev">
-                <small>Memória mais recente</small>
+                <small>{t('Memória mais recente', 'Newer')}</small>
                 {newer.title}
               </Link>
             ) : (
@@ -118,7 +129,7 @@ export function MemoryPage() {
             )}
             {older && (
               <Link to={`/memorias/${older.slug}`} rel="next" className="next">
-                <small>Memória mais antiga</small>
+                <small>{t('Memória mais antiga', 'Older')}</small>
                 {older.title}
               </Link>
             )}

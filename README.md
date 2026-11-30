@@ -7,6 +7,14 @@ All text, photos and documents come from the original site, which stays in its o
 
 Everything a visitor sees is in Portuguese: the text, the page addresses (`/seccoes`, `/memorias`, …), the page file names in `src/pages/`, blog post addresses and the names of downloadable documents. Everything else is in English: code, data names, image and folder names, scripts, the workflow and commit messages.
 
+### Portuguese and English
+
+The site has a PT | EN switch in the header; Portuguese is the default and a visitor's choice is remembered. Page addresses are the same in both languages.
+
+- Page content is written in Portuguese in `src/content/*.ts`. The English versions live in `src/content/en/`, matched by slug (or by year for the Rota das Cortelhas editions). Anything without an English version falls back to Portuguese, so a new Portuguese page works straight away and can be translated later.
+- Interface text (menus, buttons, labels) is written in both languages where it is used: `t('Ver notícias', 'See news')`.
+- News and events imported from Facebook, and text inside photos and posters, stay in Portuguese.
+
 ## Running it
 
 ```bash
