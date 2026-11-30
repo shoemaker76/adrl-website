@@ -1027,6 +1027,72 @@ p {
     grid-template-columns: 1fr;
   }
 }
+/* ---------------------------------------------------------- contact form */
+.contact-form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 36rem;
+}
+.field {
+  display: grid;
+  gap: 0.3rem;
+}
+.field label {
+  font-weight: 700;
+}
+.field .optional {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.field small {
+  color: var(--ink-soft);
+  font-size: var(--t-sm);
+}
+.field input,
+.field textarea {
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--stone);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.75rem;
+  width: 100%;
+}
+.field textarea {
+  resize: vertical;
+  min-height: 9rem;
+}
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 0;
+  border-color: var(--pine);
+}
+.contact-form .btn {
+  justify-self: start;
+  border: 0;
+  cursor: pointer;
+}
+.contact-form .btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+.form-note {
+  font-size: var(--t-sm);
+  color: var(--ink-soft);
+  margin: 0;
+}
+.form-error {
+  color: var(--red);
+  font-weight: 500;
+  margin: 0;
+}
+.form-done {
+  border-left: 3px solid var(--leaf);
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  max-width: 36rem;
+}
+
 .map-frame {
   width: 100%;
   aspect-ratio: 4 / 3;

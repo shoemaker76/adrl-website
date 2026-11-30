@@ -68,12 +68,6 @@ export default function Layout() {
                 {site.address.map((l) => (
                   <div key={l}>{l}</div>
                 ))}
-                <div>
-                  <a href={`mailto:${site.email}`}>{site.email}</a>
-                </div>
-                <div>
-                  Tel. <a href={`tel:+351${site.phone.replaceAll(' ', '')}`}>{site.phone}</a>
-                </div>
               </address>
             </div>
           </div>
@@ -89,7 +83,7 @@ export default function Layout() {
                 <Link to="/noticias">Notícias e eventos</Link>
               </li>
               <li>
-                <Link to="/contactos">Como chegar</Link>
+                <Link to="/contactos">Enviar uma mensagem</Link>
               </li>
             </ul>
           </div>

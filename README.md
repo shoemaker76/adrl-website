@@ -79,6 +79,22 @@ npm run dev
 
 Imported blog posts are meant to be committed. Pull before you do, because the Action may have committed the same posts already.
 
+## Contact form
+
+The *Contactos* page has a contact form instead of an email address and phone number, so the association's address never appears in the site or its code. Messages are delivered by [Formspree](https://formspree.io), whose free plan allows 50 messages a month.
+
+One-time setup:
+
+1. Create a free account at [formspree.io](https://formspree.io) **with the email address that should receive the messages**, and confirm it.
+2. Create a new form, and copy its endpoint (`https://formspree.io/f/xxxxxxxx`).
+3. In the form's settings, set **Restrict to domain** to `shoemaker76.github.io` (or your own domain), so other sites can't use it.
+4. In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables** and add `CONTACT_FORM_ENDPOINT` with the endpoint.
+5. Run **Actions → Publish site → Run workflow**.
+
+Until the variable is set, the form is replaced by a link to the Facebook page. To test locally, put `VITE_CONTACT_FORM_ENDPOINT=https://formspree.io/f/xxxxxxxx` in a `.env.local` file.
+
+Messages arrive with the visitor's address as *reply-to*, so answering is just replying to the email. A hidden field filters out most spam bots.
+
 ## Hosting elsewhere
 
 `npm run build` produces a static site in `dist/` that works on any host. `dist/404.html` is a copy of the app, so deep links like `/rota-das-cortelhas/2014` work on hosts that serve `404.html` for unknown paths. If the site lives in a sub-folder, build it with `BASE_PATH=/sub-folder/ npm run build`.

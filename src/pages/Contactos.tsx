@@ -1,48 +1,44 @@
 import PageHead from '../components/PageHead';
+import ContactForm from '../components/ContactForm';
 import { asset } from '../lib/asset';
 import { location, site } from '../content/site';
 
 export default function ContactsPage() {
   return (
     <>
-      <PageHead title="Contactos" lede="Visite-nos no Loureiro, a cerca de 12 km de Coimbra." />
+      <PageHead title="Contactos" lede="Envie-nos uma mensagem ou visite-nos no Loureiro, a cerca de 12 km de Coimbra." />
       <section className="section">
         <div className="wrap split">
+          <div>
+            <h2 style={{ marginTop: 0, fontSize: 'var(--t-lg)' }}>Envie-nos uma mensagem</h2>
+            <ContactForm />
+          </div>
           <div className="prose">
-            <h2 style={{ marginTop: 0 }}>{site.name}</h2>
-            <address style={{ fontStyle: 'normal', marginBottom: '1.5rem' }}>
+            <h2 style={{ marginTop: 0 }}>Onde estamos</h2>
+            <address style={{ fontStyle: 'normal', marginBottom: '1rem' }}>
+              <strong>{site.name}</strong>
               {site.address.map((l) => (
                 <div key={l}>{l}</div>
               ))}
             </address>
-            <dl className="facts">
-              <dt>Email</dt>
-              <dd>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-              </dd>
-              <dt>Telefone</dt>
-              <dd>
-                <a href={`tel:+351${site.phone.replaceAll(' ', '')}`}>{site.phone}</a>
-              </dd>
-              <dt>Facebook</dt>
-              <dd>
-                <a href={site.facebook} target="_blank" rel="noopener">
-                  facebook.com/adrloureiro
-                </a>
-              </dd>
-            </dl>
-            <h2>Como chegar</h2>
             <p>{location}</p>
             <p>
               <a className="btn btn-line" href={site.map.url} target="_blank" rel="noopener">
                 Abrir no Google Maps
               </a>
             </p>
+            <figure className="figure">
+              <img src={asset('/img/location.webp')} alt="Vista aérea do Loureiro com a localização da sede e do parque desportivo" loading="lazy" />
+              <figcaption>O Loureiro visto de cima.</figcaption>
+            </figure>
+            <p>
+              Também estamos no{' '}
+              <a href={site.facebook} target="_blank" rel="noopener">
+                Facebook
+              </a>
+              .
+            </p>
           </div>
-          <figure className="figure" style={{ margin: 0 }}>
-            <img src={asset('/img/location.webp')} alt="Vista aérea do Loureiro com a localização da sede e do parque desportivo" loading="lazy" />
-            <figcaption>O Loureiro visto de cima.</figcaption>
-          </figure>
         </div>
       </section>
     </>
