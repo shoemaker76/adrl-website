@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { asset, dayMonth, formatDate } from '../lib/asset';
-import { excerpt, FACEBOOK_URL, type CalendarEvent, type Post } from '../lib/blog';
+import { excerpt, type CalendarEvent, type Post } from '../lib/blog';
 
 export function PostCard({ p }: { p: Post }) {
   const img = p.images[0];
@@ -47,36 +47,6 @@ export function EventItem({ e }: { e: CalendarEvent }) {
       </div>
       {e.image && <img src={asset(e.image)} alt="" loading="lazy" />}
     </li>
-  );
-}
-
-export function NoEvents() {
-  return (
-    <div className="empty">
-      <p>Não há eventos marcados de momento.</p>
-      <p>
-        Os eventos da Associação são anunciados primeiro na{' '}
-        <a href={FACEBOOK_URL} target="_blank" rel="noopener">
-          página da ADR Loureiro no Facebook
-        </a>
-        .
-      </p>
-    </div>
-  );
-}
-
-export function NoPosts() {
-  return (
-    <div className="empty">
-      <p>Ainda não há notícias publicadas aqui.</p>
-      <p>
-        Veja as últimas notícias na{' '}
-        <a href={FACEBOOK_URL} target="_blank" rel="noopener">
-          página da ADR Loureiro no Facebook
-        </a>
-        .
-      </p>
-    </div>
   );
 }
 

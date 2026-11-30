@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import StoneCourse from '../components/StoneCourse';
-import { EventItem, NoEvents, NoPosts, PostCard } from '../components/BlogParts';
+import { EventItem, PostCard } from '../components/BlogParts';
 import { asset } from '../lib/asset';
-import { posts, upcomingEvents } from '../lib/blog';
+import { FACEBOOK_URL, posts, upcomingEvents } from '../lib/blog';
 import { useTitle } from '../lib/useTitle';
 import { sections } from '../content/sections';
 import { about, timeline } from '../content/site';
@@ -43,31 +43,34 @@ export default function HomePage() {
       <section className="section">
         <div className="wrap">
           <div className="section-head">
-            <h2>Próximos eventos</h2>
-            <Link to="/noticias#eventos">Todos os eventos</Link>
+            <h2>Notícias e Eventos</h2>
+            <Link to="/noticias">Ver todas as notícias e eventos</Link>
           </div>
-          {events.length ? (
+          {events.length > 0 && (
             <ul className="event-list">
               {events.map((e) => (
                 <EventItem key={e.id} e={e} />
               ))}
             </ul>
-          ) : (
-            <NoEvents />
           )}
-
-          <div className="section-head" style={{ marginTop: '3.5rem' }}>
-            <h2>Últimas notícias</h2>
-            <Link to="/noticias#publicacoes">Todas as notícias</Link>
-          </div>
-          {latest.length ? (
-            <div className="posts">
+          {latest.length > 0 && (
+            <div className="posts" style={events.length ? { marginTop: '2.5rem' } : undefined}>
               {latest.map((p) => (
                 <PostCard key={p.slug} p={p} />
               ))}
             </div>
-          ) : (
-            <NoPosts />
+          )}
+          {!events.length && !latest.length && (
+            <div className="empty">
+              <p>Ainda não há notícias nem eventos publicados aqui.</p>
+              <p>
+                Veja as últimas novidades na{' '}
+                <a href={FACEBOOK_URL} target="_blank" rel="noopener">
+                  página da ADR Loureiro no Facebook
+                </a>
+                .
+              </p>
+            </div>
           )}
         </div>
       </section>
