@@ -1,17 +1,17 @@
 import { Link } from 'react-router-dom';
 import StoneCourse from '../components/StoneCourse';
-import { EventItem, NoEvents, NoPosts, PostItem } from '../components/Facebook';
+import { EventItem, NoEvents, NoPosts, PostCard } from '../components/BlogParts';
 import { asset } from '../lib/asset';
-import { facebook, upcomingEvents } from '../lib/facebook';
+import { posts, upcomingEvents } from '../lib/blog';
 import { useTitle } from '../lib/useTitle';
 import { seccoes } from '../content/seccoes';
 import { edicoes, intro } from '../content/btt';
-import { site, timeline } from '../content/site';
+import { timeline } from '../content/site';
 
 export default function Home() {
   useTitle();
   const events = upcomingEvents().slice(0, 3);
-  const posts = facebook.posts.slice(0, 3);
+  const latest = posts.slice(0, 3);
 
   return (
     <>
@@ -24,8 +24,8 @@ export default function Home() {
               Cerca de 300 sócios no extremo serrano da freguesia de Cernache, a 12 km de Coimbra. Desporto, cultura e convívio para toda a comunidade.
             </p>
             <div className="hero-actions">
-              <Link className="btn btn-primary" to="/noticias">
-                Ver notícias e eventos
+              <Link className="btn btn-primary" to="/eventos">
+                Ver próximos eventos
               </Link>
               <Link className="btn btn-ghost" to="/associacao">
                 Conhecer a Associação
@@ -45,7 +45,7 @@ export default function Home() {
         <div className="wrap">
           <div className="section-head">
             <h2>Próximos eventos</h2>
-            <Link to="/noticias">Todas as notícias e eventos</Link>
+            <Link to="/eventos">Todos os eventos</Link>
           </div>
           {events.length ? (
             <ul className="event-list">
@@ -58,15 +58,13 @@ export default function Home() {
           )}
 
           <div className="section-head" style={{ marginTop: '3.5rem' }}>
-            <h2>Últimas notícias</h2>
-            <a href={site.facebook} target="_blank" rel="noopener">
-              Seguir no Facebook
-            </a>
+            <h2>Do nosso blog</h2>
+            <Link to="/blog">Todas as publicações</Link>
           </div>
-          {posts.length ? (
+          {latest.length ? (
             <div className="posts">
-              {posts.map((p) => (
-                <PostItem key={p.id} p={p} />
+              {latest.map((p) => (
+                <PostCard key={p.slug} p={p} />
               ))}
             </div>
           ) : (

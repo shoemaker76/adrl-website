@@ -19,7 +19,8 @@ npm run build      # production build in dist/
 | Contacts, address, links, history timeline | `src/content/site.ts` |
 | Photos, galleries and PDFs | `public/img`, `public/galerias`, `public/docs` |
 | Gallery list | `src/data/galleries.json` (generated) |
-| News and events from Facebook | `src/data/facebook.json` (generated) |
+| Blog posts (imported from Facebook) | `src/content/blog/*.json`, photos in `public/blog/` |
+| Upcoming events (from Facebook) | `src/data/eventos.json` (generated on each build) |
 | Look and feel | `src/styles.css` (colours and type at the top) |
 
 ### Adding a past activity
@@ -30,11 +31,23 @@ Add an entry to `src/content/atividades.ts`. A page has a `slug` (its address), 
 
 `npm run assets` rebuilds `public/img`, `public/galerias`, `public/docs` and `src/data/galleries.json` from a clone of the original site. By default it looks in `../site`; set `OLD_SITE` to use another folder (`OLD_SITE=path/to/site-adrl npm run assets`). This includes joining the old sliced images back together and extracting the photos that were locked inside the Flash (`.swf`) slideshows. You only need it if you change `scripts/build-assets.mjs`.
 
-## News and events from Facebook
+## Blog and events from Facebook
 
-`npm run facebook` downloads the latest posts and events from the Facebook page into `src/data/facebook.json` and saves their pictures in `public/fb/`. Without a token it does nothing and the site shows a link to the Facebook page instead.
+`npm run facebook` imports the Facebook page into the site:
 
-The GitHub Action in `.github/workflows/deploy.yml` runs this every day at 06:00 UTC, and on every push to `master`, then publishes the site to GitHub Pages.
+- **Posts become blog posts.** Each new post is saved as a file in `src/content/blog/` and its photos (every photo of an album) in `public/blog/<post>/`. The first line of the post becomes the title. Posts are **kept**: once imported they stay in the repository, so the blog keeps its whole history.
+- **Events** go to `src/data/eventos.json`. This file is rebuilt every time and isn't kept.
+
+The GitHub Action in `.github/workflows/deploy.yml` runs every day at 06:00 UTC (and on every push to `master`). It imports new posts, **commits them to the repository**, then rebuilds and publishes the site. Nobody needs to deploy anything when a new post or event goes up on Facebook. To update straight away, open **Actions → Publicar site → Run workflow**.
+
+On the first run it brings in up to 500 older posts as well (`FB_MAX_POSTS` changes this). Posts without text, such as cover-photo changes, are skipped.
+
+Editing the blog by hand (see `src/content/blog/README.md`):
+- fix a post: edit its file and add `"locked": true`, so Facebook doesn't overwrite your change;
+- hide a post: add `"hidden": true` (deleting the file would make the next import bring it back);
+- write a post that isn't on Facebook: add a new file in the same format.
+
+Without a token the import does nothing, and the blog and events pages show a link to the Facebook page.
 
 ### One-time setup (needs a Facebook page admin)
 
@@ -48,7 +61,7 @@ The GitHub Action in `.github/workflows/deploy.yml` runs this every day at 06:00
    - add a **variable** `FB_PAGE_ID` with the page id or username (`adrloureiro`).
 6. In **Settings → Pages**, set **Source** to **GitHub Actions**.
 
-Events need the same permission. If Facebook refuses them, posts still update and the Action logs a warning.
+Events use the same permission. If Facebook refuses them, the blog still updates and the Action logs a warning.
 
 To try it locally:
 
@@ -57,7 +70,7 @@ FB_PAGE_TOKEN=... npm run facebook
 npm run dev
 ```
 
-Don't commit the fetched `src/data/facebook.json` or `public/fb/`. The Action fetches fresh data on every build.
+Imported blog posts are meant to be committed. Pull before you do, because the Action may have committed the same posts already.
 
 ## Hosting elsewhere
 

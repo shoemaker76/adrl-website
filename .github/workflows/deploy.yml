@@ -3,13 +3,13 @@ name: Publicar site
 on:
   push:
     branches: [master]
-  # Rebuild every day at 06:00 UTC so new Facebook posts and events appear on the site.
+  # Every day at 06:00 UTC: import new Facebook posts and events, then republish.
   schedule:
     - cron: '0 6 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # to save newly imported blog posts
   pages: write
   id-token: write
 
@@ -33,11 +33,26 @@ jobs:
 
       - run: npm ci
 
-      - name: Obter notícias e eventos do Facebook
+      - name: Importar publicações e eventos do Facebook
         run: npm run facebook
         env:
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+
+      # Blog posts are kept in the repository, so the blog keeps its full history.
+      # (Pushes made with the workflow token don't start this workflow again.)
+      - name: Guardar novas publicações do blog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add src/content/blog public/blog
+          if git diff --cached --quiet; then
+            echo "Sem publicações novas."
+          else
+            git commit -m "Blog: publicações importadas do Facebook"
+            git pull --rebase
+            git push
+          fi
 
       - name: Construir o site
         run: npm run build

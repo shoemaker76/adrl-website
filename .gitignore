@@ -3,6 +3,6 @@ dist
 .cache
 .env
 *.local
-public/fb
+public/eventos
 .playwright-mcp
 *.tsbuildinfo

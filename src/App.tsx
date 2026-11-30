@@ -1,7 +1,8 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import Noticias from './pages/Noticias';
+import Blog, { BlogPost } from './pages/Blog';
+import Eventos from './pages/Eventos';
 import Associacao from './pages/Associacao';
 import Seccoes, { SeccaoPage } from './pages/Seccoes';
 import Rota, { EdicaoPage, ResistenciaPage } from './pages/Rota';
@@ -17,7 +18,10 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="noticias" element={<Noticias />} />
+        <Route path="blog" element={<Blog />} />
+        <Route path="blog/:slug" element={<BlogPost />} />
+        <Route path="eventos" element={<Eventos />} />
+        <Route path="noticias" element={<Navigate to="/blog" replace />} />
         <Route path="associacao" element={<Associacao />} />
         <Route path="seccoes" element={<Seccoes />} />
         <Route path="seccoes/:slug" element={<SeccaoPage />} />

@@ -1,113 +1,257 @@
-// Pulls recent posts and events from the ADR Loureiro Facebook page into
-// src/data/facebook.json, and saves their images to public/fb/.
+// Imports the ADR Loureiro Facebook page into the site:
 //
-// Needs two environment variables (see README):
-//   FB_PAGE_ID     the page id or username, e.g. adrloureiro
-//   FB_PAGE_TOKEN  a long-lived Page access token with pages_read_engagement
+//   posts  -> blog posts, one file each in src/content/blog/*.json, photos in
+//             public/blog/<slug>/. Posts are KEPT: once imported they stay in the
+//             repo (the GitHub Action commits them), so the blog keeps its whole
+//             history even after Facebook stops returning older posts.
+//   events -> src/data/eventos.json, photos in public/eventos/. Rebuilt on every run.
 //
-// If the token is missing or Facebook returns an error, the existing data is
-// kept and the script exits successfully, so the site still builds.
+// Environment (see README):
+//   FB_PAGE_ID     page id or username (default: adrloureiro)
+//   FB_PAGE_TOKEN  long-lived Page access token with pages_read_engagement
+//   FB_MAX_POSTS   how far back to look on each run (default 500)
+//   FB_FIXTURE     test only: folder with posts.json / events.json in Graph API
+//                  format, used instead of calling Facebook
+//
+// If the token is missing or Facebook returns an error, existing content is kept
+// and the script exits successfully, so the site still builds.
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const OUT = path.join(ROOT, 'src', 'data', 'facebook.json');
-const IMG_DIR = path.join(ROOT, 'public', 'fb');
+const BLOG_DIR = path.join(ROOT, 'src', 'content', 'blog');
+const BLOG_IMG = path.join(ROOT, 'public', 'blog');
+const EVENTS_FILE = path.join(ROOT, 'src', 'data', 'eventos.json');
+const EVENTS_IMG = path.join(ROOT, 'public', 'eventos');
+
 const API = `https://graph.facebook.com/${process.env.FB_API_VERSION || 'v23.0'}`;
 const PAGE = process.env.FB_PAGE_ID || 'adrloureiro';
 const TOKEN = process.env.FB_PAGE_TOKEN;
+const FIXTURE = process.env.FB_FIXTURE;
+const MAX_POSTS = Number(process.env.FB_MAX_POSTS || 500);
 const PAGE_URL = 'https://www.facebook.com/adrloureiro';
 
 const warn = (msg) => console.log(process.env.GITHUB_ACTIONS ? `::warning::${msg}` : `Aviso: ${msg}`);
 
-if (!TOKEN) {
-  warn('FB_PAGE_TOKEN não definido — as notícias do Facebook não foram actualizadas.');
+if (!TOKEN && !FIXTURE) {
+  warn('FB_PAGE_TOKEN não definido — o blog e os eventos não foram actualizados.');
   process.exit(0);
 }
 
-async function graph(endpoint, params) {
-  const url = new URL(`${API}/${endpoint}`);
-  for (const [k, v] of Object.entries({ ...params, access_token: TOKEN })) url.searchParams.set(k, v);
+// ------------------------------------------------------------------ fetch --
+
+async function getJson(url) {
   const res = await fetch(url);
   const body = await res.json();
   if (!res.ok || body.error) throw new Error(body.error?.message ?? `HTTP ${res.status}`);
-  return body.data ?? [];
+  return body;
 }
 
-/** Download an image and store a resized webp copy. Facebook image URLs expire, so we keep our own. */
-async function saveImage(url, name) {
-  if (!url) return undefined;
+/** Follows Graph API paging until `max` items or the end. */
+async function list(endpoint, params, max) {
+  if (FIXTURE) {
+    const f = path.join(FIXTURE, `${endpoint.split('/').pop()}.json`);
+    return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')).data : [];
+  }
+  const url = new URL(`${API}/${endpoint}`);
+  for (const [k, v] of Object.entries({ ...params, access_token: TOKEN })) url.searchParams.set(k, v);
+  const out = [];
+  let next = url.toString();
+  while (next && out.length < max) {
+    const body = await getJson(next);
+    out.push(...(body.data ?? []));
+    next = body.paging?.next;
+  }
+  return out.slice(0, max);
+}
+
+async function download(src) {
+  if (FIXTURE && !/^https?:/.test(src)) return fs.readFileSync(path.resolve(FIXTURE, src));
+  const res = await fetch(src);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return Buffer.from(await res.arrayBuffer());
+}
+
+/** Saves a full-size and a thumbnail webp. Facebook image URLs expire, so we keep our own copies. */
+async function saveImage(src, dir, name) {
   try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const buf = Buffer.from(await res.arrayBuffer());
-    const file = path.join(IMG_DIR, `${name}.webp`);
-    await sharp(buf).rotate().resize(1200, 1200, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 78 }).toFile(file);
-    return `/fb/${name}.webp`;
+    const buf = await download(src);
+    fs.mkdirSync(dir, { recursive: true });
+    const full = await sharp(buf).rotate().resize(1600, 1600, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 80 }).toFile(path.join(dir, `${name}.webp`));
+    await sharp(buf).rotate().resize(640, 640, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 72 }).toFile(path.join(dir, `${name}-t.webp`));
+    const pub = '/' + path.relative(path.join(ROOT, 'public'), dir).replaceAll('\\', '/');
+    return { src: `${pub}/${name}.webp`, thumb: `${pub}/${name}-t.webp`, width: full.width, height: full.height };
   } catch (e) {
     warn(`imagem não guardada (${name}): ${e.message}`);
     return undefined;
   }
 }
 
-const safe = (id) => id.replace(/[^a-zA-Z0-9_-]/g, '_');
+// -------------------------------------------------------------- transform --
 
-let posts;
-try {
-  const raw = await graph(`${PAGE}/posts`, {
-    fields: 'id,message,created_time,permalink_url,full_picture',
-    limit: '30',
-  });
-  posts = raw.filter((p) => p.message?.trim());
-} catch (e) {
-  warn(`não foi possível obter as publicações: ${e.message}`);
-  process.exit(0);
+function slugify(s) {
+  let slug = s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  // keep addresses short, cutting at a word boundary
+  if (slug.length > 60) slug = slug.slice(0, 60).replace(/-[^-]*$/, '');
+  return slug || 'publicacao';
 }
 
-let events = [];
-try {
-  events = await graph(`${PAGE}/events`, {
-    fields: 'id,name,description,start_time,end_time,place{name},cover{source}',
-    limit: '25',
-  });
-} catch (e) {
-  // The events endpoint needs extra permissions on some pages; posts still work without it.
-  warn(`não foi possível obter os eventos: ${e.message}`);
+/** The first line becomes the title; the rest is the body. Long first lines are shortened. */
+function splitMessage(message) {
+  const text = message.replace(/\r\n/g, '\n').trim();
+  const lines = text.split('\n');
+  const first = lines[0].trim();
+  if (first.length <= 110) return { title: first.replace(/[.:!]+$/, ''), body: lines.slice(1).join('\n').trim() };
+  const cut = first.slice(0, 90);
+  return { title: cut.slice(0, cut.lastIndexOf(' ')).replace(/[,.;:]+$/, '') + '…', body: text };
 }
 
-fs.rmSync(IMG_DIR, { recursive: true, force: true });
-fs.mkdirSync(IMG_DIR, { recursive: true });
-
-const data = {
-  updated: new Date().toISOString(),
-  pageUrl: PAGE_URL,
-  posts: [],
-  events: [],
-};
-
-for (const p of posts) {
-  data.posts.push({
-    id: p.id,
-    message: p.message.trim(),
-    created: p.created_time,
-    image: await saveImage(p.full_picture, `post-${safe(p.id)}`),
-    url: p.permalink_url ?? `${PAGE_URL}/posts/${p.id}`,
-  });
+/** All photos of a post, including every photo of an album. */
+function mediaOf(post) {
+  const out = [];
+  let video = false;
+  for (const a of post.attachments?.data ?? []) {
+    const items = a.subattachments?.data?.length ? a.subattachments.data : [a];
+    for (const it of items) {
+      if (it.media_type === 'video' || /video/.test(it.type ?? '')) video = true;
+      const src = it.media?.image?.src;
+      if (src) out.push(src);
+    }
+  }
+  if (!out.length && post.full_picture) out.push(post.full_picture);
+  return { images: [...new Set(out)], video };
 }
 
-for (const e of events) {
-  data.events.push({
-    id: e.id,
-    name: e.name,
-    description: (e.description ?? '').trim(),
-    start: e.start_time,
-    end: e.end_time,
-    place: e.place?.name,
-    image: await saveImage(e.cover?.source, `event-${safe(e.id)}`),
-    url: `https://www.facebook.com/events/${e.id}`,
-  });
+function linkOf(post) {
+  const a = (post.attachments?.data ?? []).find((x) => x.type === 'share' && x.url);
+  if (!a) return undefined;
+  let url = a.url;
+  // Facebook wraps outgoing links in l.facebook.com/l.php?u=...
+  try {
+    const u = new URL(url);
+    if (u.hostname.endsWith('facebook.com') && u.searchParams.get('u')) url = u.searchParams.get('u');
+  } catch {}
+  return { url, title: a.title ?? '', description: a.description ?? '' };
 }
 
-fs.writeFileSync(OUT, JSON.stringify(data, null, 2) + '\n');
-console.log(`Facebook: ${data.posts.length} publicações, ${data.events.length} eventos.`);
+// ------------------------------------------------------------------- posts --
+
+function loadExisting() {
+  fs.mkdirSync(BLOG_DIR, { recursive: true });
+  const byId = new Map();
+  const slugs = new Set();
+  for (const f of fs.readdirSync(BLOG_DIR).filter((f) => f.endsWith('.json'))) {
+    const p = JSON.parse(fs.readFileSync(path.join(BLOG_DIR, f), 'utf8'));
+    byId.set(p.facebookId ?? p.slug, { ...p, file: f });
+    slugs.add(p.slug);
+  }
+  return { byId, slugs };
+}
+
+async function importPosts() {
+  let raw;
+  try {
+    raw = await list(
+      `${PAGE}/posts`,
+      {
+        fields:
+          'id,message,created_time,updated_time,permalink_url,full_picture,attachments{media_type,type,url,title,description,media,subattachments{media_type,type,media}}',
+        limit: '50',
+      },
+      MAX_POSTS,
+    );
+  } catch (e) {
+    warn(`não foi possível obter as publicações: ${e.message}`);
+    return null;
+  }
+
+  const { byId, slugs } = loadExisting();
+  let added = 0;
+  let updated = 0;
+
+  for (const p of raw) {
+    if (!p.message?.trim()) continue; // photo-only shares, cover changes, etc.
+    const { title, body } = splitMessage(p.message);
+    const existing = byId.get(p.id);
+
+    if (existing) {
+      // Text edited on Facebook (and not hand-edited here): refresh it, keep photos.
+      if (!existing.locked && existing.message !== p.message.trim()) {
+        const next = { ...existing, title, body, message: p.message.trim() };
+        delete next.file;
+        fs.writeFileSync(path.join(BLOG_DIR, existing.file), JSON.stringify(next, null, 2) + '\n');
+        updated++;
+      }
+      continue;
+    }
+
+    const date = p.created_time.slice(0, 10);
+    let slug = `${slugify(title)}`;
+    if (slugs.has(slug)) slug = `${slug}-${date}`;
+    if (slugs.has(slug)) slug = `${slug}-${p.id.split('_').pop()}`;
+    slugs.add(slug);
+
+    const { images, video } = mediaOf(p);
+    const saved = [];
+    for (const [i, src] of images.entries()) {
+      const img = await saveImage(src, path.join(BLOG_IMG, slug), String(i + 1).padStart(2, '0'));
+      if (img) saved.push(img);
+    }
+
+    const post = {
+      slug,
+      title,
+      body,
+      date: p.created_time,
+      images: saved,
+      ...(video ? { video: true } : {}),
+      ...(linkOf(p) ? { link: linkOf(p) } : {}),
+      facebookId: p.id,
+      facebookUrl: p.permalink_url ?? `${PAGE_URL}/posts/${p.id}`,
+      message: p.message.trim(),
+    };
+    fs.writeFileSync(path.join(BLOG_DIR, `${date}-${slug}.json`), JSON.stringify(post, null, 2) + '\n');
+    added++;
+  }
+  return { added, updated, total: byId.size + added };
+}
+
+// ------------------------------------------------------------------ events --
+
+async function importEvents() {
+  let raw;
+  try {
+    raw = await list(`${PAGE}/events`, { fields: 'id,name,description,start_time,end_time,place{name},cover{source}', limit: '25' }, 50);
+  } catch (e) {
+    // The events endpoint needs extra permissions on some pages; the blog still works without it.
+    warn(`não foi possível obter os eventos: ${e.message}`);
+    return null;
+  }
+  fs.rmSync(EVENTS_IMG, { recursive: true, force: true });
+  const events = [];
+  for (const e of raw) {
+    events.push({
+      id: e.id,
+      name: e.name,
+      description: (e.description ?? '').trim(),
+      start: e.start_time,
+      end: e.end_time,
+      place: e.place?.name,
+      image: e.cover?.source ? (await saveImage(e.cover.source, EVENTS_IMG, e.id.replace(/\W/g, '_')))?.thumb : undefined,
+      url: `https://www.facebook.com/events/${e.id}`,
+    });
+  }
+  fs.writeFileSync(EVENTS_FILE, JSON.stringify({ updated: new Date().toISOString(), events }, null, 2) + '\n');
+  return events.length;
+}
+
+const posts = await importPosts();
+const events = await importEvents();
+if (posts) console.log(`Blog: ${posts.added} novas, ${posts.updated} actualizadas, ${posts.total} no total.`);
+if (events !== null) console.log(`Eventos: ${events}.`);

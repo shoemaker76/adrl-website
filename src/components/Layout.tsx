@@ -4,7 +4,8 @@ import { asset } from '../lib/asset';
 import { links, site } from '../content/site';
 
 const nav = [
-  { to: '/noticias', label: 'Notícias e Eventos' },
+  { to: '/blog', label: 'Blog' },
+  { to: '/eventos', label: 'Eventos' },
   { to: '/associacao', label: 'A Associação' },
   { to: '/seccoes', label: 'Secções' },
   { to: '/rota-das-cortelhas', label: 'Rota das Cortelhas' },
@@ -85,7 +86,10 @@ export default function Layout() {
                 </a>
               </li>
               <li>
-                <Link to="/noticias">Notícias e eventos</Link>
+                <Link to="/blog">Blog</Link>
+              </li>
+              <li>
+                <Link to="/eventos">Eventos</Link>
               </li>
               <li>
                 <Link to="/contactos">Como chegar</Link>
