@@ -18,6 +18,7 @@
   --photo-bg: #fff; /* behind posters, charts and toy photos, in both themes */
   --on-pine: #fff; /* text on green buttons */
   --pine-hover: #143521;
+  --footer: #143521; /* deep pine green, in both themes */
   --stone-strong: #b9b4a8;
   --stage: #1a1e1b; /* photo slideshow, dark in both themes */
   color-scheme: light;
@@ -1284,12 +1285,9 @@ p {
 
 /* ---------------------------------------------------------------- footer */
 .site-footer {
-  background: var(--pine-dark);
+  background: var(--footer);
   color: rgb(255 255 255 / 0.8);
   font-size: var(--t-sm);
-}
-:root[data-theme='dark'] .site-footer {
-  border-top: var(--line);
 }
 .site-footer .wrap {
   display: grid;
