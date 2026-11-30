@@ -112,7 +112,7 @@ export const locationEn =
   'ADRL is in the village of Loureiro, in the hilly end of the parish of Cernache, about 12 km from the city of Coimbra, between the parish of Vila Seca (Casal dos Balaus and Alcouce), the parish of Almalaguês (Monte de Bera) and the parish of Assafarge (Abrunheira and Vale Cântaro).';
 
 export const linksEn: Record<string, string> = {
-  'http://www.freguesiadecernache.eu/': 'Cernache Parish Council',
+  'https://www.freguesiadecernache.pt/': 'Cernache Parish Council',
   'https://www.cm-coimbra.pt': 'Coimbra City Council',
   'https://ipdj.gov.pt': 'Portuguese Institute of Sport and Youth',
   'https://www.inatel.pt': 'INATEL Foundation',

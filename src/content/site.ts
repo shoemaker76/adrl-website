@@ -15,7 +15,7 @@ export const site = {
 };
 
 export const links = [
-  { label: 'Junta de Freguesia de Cernache', href: 'http://www.freguesiadecernache.eu/' },
+  { label: 'Junta de Freguesia de Cernache', href: 'https://www.freguesiadecernache.pt/' },
   { label: 'Câmara Municipal de Coimbra', href: 'https://www.cm-coimbra.pt' },
   { label: 'Instituto Português do Desporto e Juventude', href: 'https://ipdj.gov.pt' },
   { label: 'Fundação INATEL', href: 'https://www.inatel.pt' },
