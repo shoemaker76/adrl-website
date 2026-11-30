@@ -68,7 +68,7 @@ Without a token the import does nothing, and the blog and events pages show a li
 4. With the long-lived user token, call `GET /me/accounts` and copy the `access_token` of the ADR Loureiro page. A page token obtained this way does not expire.
 5. In the GitHub repository, open **Settings → Secrets and variables → Actions**:
    - add a **secret** `FB_PAGE_TOKEN` with the page token;
-   - add a **variable** `FB_PAGE_ID` with the page id or username (`adrloureiro`).
+   - add a **variable** `FB_PAGE_ID` with the page id or username (`loureiro.adr`).
 6. In **Settings → Pages**, set **Source** to **GitHub Actions**.
 
 Events use the same permission. If Facebook refuses them, the blog still updates and the Action logs a warning.

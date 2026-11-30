@@ -51,4 +51,4 @@ export const pastEvents = () => {
   return events.filter((e) => new Date(e.end ?? e.start).getTime() < now).sort((a, b) => +new Date(b.start) - +new Date(a.start));
 };
 
-export const FACEBOOK_URL = 'https://www.facebook.com/adrloureiro';
+export const FACEBOOK_URL = 'https://www.facebook.com/loureiro.adr';

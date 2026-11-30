@@ -5,7 +5,7 @@ export const site = {
   address: ['Rua Canto da Rua — Loureiro', '3040-787 Cernache'],
   // No email or phone here on purpose: visitors write through the contact form,
   // so the association's address never appears in the site or its code.
-  facebook: 'https://www.facebook.com/adrloureiro',
+  facebook: 'https://www.facebook.com/loureiro.adr',
   // Location of the association, from the pin shared on Google Maps
   map: {
     lat: 40.132321,

@@ -8,7 +8,7 @@
 //             and committed too, so the Action can tell when something changed.
 //
 // Environment (see README):
-//   FB_PAGE_ID     page id or username (default: adrloureiro)
+//   FB_PAGE_ID     page id or username (default: loureiro.adr)
 //   FB_PAGE_TOKEN  long-lived Page access token with pages_read_engagement
 //   FB_MAX_POSTS   how far back to look on each run (default 500)
 //   FB_FIXTURE     test only: folder with posts.json / events.json in Graph API
@@ -27,11 +27,11 @@ const EVENTS_FILE = path.join(ROOT, 'src', 'data', 'events.json');
 const EVENTS_IMG = path.join(ROOT, 'public', 'events');
 
 const API = `https://graph.facebook.com/${process.env.FB_API_VERSION || 'v23.0'}`;
-const PAGE = process.env.FB_PAGE_ID || 'adrloureiro';
+const PAGE = process.env.FB_PAGE_ID || 'loureiro.adr';
 const TOKEN = process.env.FB_PAGE_TOKEN;
 const FIXTURE = process.env.FB_FIXTURE;
 const MAX_POSTS = Number(process.env.FB_MAX_POSTS || 500);
-const PAGE_URL = 'https://www.facebook.com/adrloureiro';
+const PAGE_URL = 'https://www.facebook.com/loureiro.adr';
 
 const warn = (msg) => console.log(process.env.GITHUB_ACTIONS ? `::warning::${msg}` : `Warning: ${msg}`);
 
