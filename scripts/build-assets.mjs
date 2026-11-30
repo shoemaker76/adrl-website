@@ -223,7 +223,6 @@ async function images() {
   await stitched('campe_sueca', 'sueca_loureiro_2009_', 'sueca-tournament-2009.webp');
   await stitched('petanca', 'petanque_', 'petanque-2011.webp');
   await img('petanque2011_small.png', 'petanque-2011-poster.webp');
-  await img('escalafeira.png', 'market-teams.webp');
   await img('Digitalizar0001.jpg', 'cooking-oil-collection.webp');
   await img('feira de cernache.jpg', 'cernache-food-fair-1.webp');
   await img('feira cernache1.jpg', 'cernache-food-fair-2.webp');
@@ -318,10 +317,6 @@ async function coverEmails() {
 
 // ------------------------------------------------------------ documents --
 const DOCS = {
-  market: {
-    'escala_feira.pdf': 'escala-feira.pdf',
-    'escala_bar.pdf': 'escala-bar.pdf',
-  },
   btt: {
     'classificacao.pdf': 'classificacao-2010.pdf',
     'inscritos.pdf': 'inscritos-2010.pdf',

@@ -89,21 +89,6 @@ export default function Blocks({ blocks }: { blocks: Block[] }) {
                 ))}
               </dl>
             );
-          case 'team':
-            return (
-              <div key={i} className="team">
-                {b.lead && (
-                  <p>
-                    <strong>Responsável:</strong> {b.lead}
-                  </p>
-                )}
-                {b.members && (
-                  <p>
-                    <strong>Equipa:</strong> {b.members}
-                  </p>
-                )}
-              </div>
-            );
         }
       })}
     </>

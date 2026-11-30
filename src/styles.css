@@ -432,15 +432,6 @@ p {
   }
 }
 
-.team {
-  border-left: 3px solid var(--leaf);
-  padding: 0.25rem 0 0.25rem 1rem;
-  margin: 2rem 0;
-}
-.team p {
-  margin: 0.1rem 0;
-}
-
 .doc-list {
   list-style: none;
   padding: 0;

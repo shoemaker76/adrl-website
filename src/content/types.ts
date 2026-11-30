@@ -11,8 +11,7 @@ export type Block =
   | { type: 'gallery'; id: string; title?: string }
   | { type: 'docs'; title?: string; items: Doc[] }
   | { type: 'links'; title?: string; items: Doc[] }
-  | { type: 'facts'; items: [string, string][] }
-  | { type: 'team'; lead?: string; members?: string };
+  | { type: 'facts'; items: [string, string][] };
 
 export type Page = {
   slug: string;

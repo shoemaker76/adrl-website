@@ -46,7 +46,7 @@ export function ContentPage({ page, crumb }: { page: Page; crumb: { label: strin
 export default function SectionsPage() {
   return (
     <>
-      <PageHead title="Secções" lede="Cada secção tem um responsável e uma equipa de voluntários." />
+      <PageHead title="Secções" lede="As áreas em que a Associação trabalha, ao serviço dos sócios e de toda a comunidade." />
       <section className="section">
         <div className="wrap">
           <IndexList items={sections} base="/seccoes" />
