@@ -3,23 +3,27 @@ name: Publicar site
 on:
   push:
     branches: [master]
-  # Every day at 06:00 UTC: import new Facebook posts and events, then republish.
+  # Every 30 minutes: import new Facebook posts and events. The site is only
+  # rebuilt and republished when something actually changed.
+  # (GitHub may start scheduled runs a few minutes late at busy times.)
   schedule:
-    - cron: '0 6 * * *'
+    - cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
-  contents: write # to save newly imported blog posts
+  contents: write # to save imported blog posts and events
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.publish.outputs.publish }}
     steps:
       - uses: actions/checkout@v4
 
@@ -27,9 +31,6 @@ jobs:
         with:
           node-version: 24
           cache: npm
-
-      - id: pages
-        uses: actions/configure-pages@v5
 
       - run: npm ci
 
@@ -39,33 +40,49 @@ jobs:
           FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
           FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
 
-      # Blog posts are kept in the repository, so the blog keeps its full history.
+      # Imported content is kept in the repository, so the blog keeps its full history.
       # (Pushes made with the workflow token don't start this workflow again.)
-      - name: Guardar novas publicações do blog
+      - name: Guardar publicações e eventos novos
+        id: save
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add src/content/blog public/blog
+          git add src/content/blog public/blog src/data/eventos.json public/eventos
           if git diff --cached --quiet; then
-            echo "Sem publicações novas."
+            echo "Nada de novo no Facebook."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Blog: publicações importadas do Facebook"
+            git commit -m "Facebook: publicações e eventos importados"
             git pull --rebase
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # Scheduled runs only republish when Facebook brought something new;
+      # pushes and manual runs always republish.
+      - name: Decidir se é preciso publicar
+        id: publish
+        run: echo "publish=${{ github.event_name != 'schedule' || steps.save.outputs.changed == 'true' }}" >> "$GITHUB_OUTPUT"
+
+      - id: pages
+        if: steps.publish.outputs.publish == 'true'
+        uses: actions/configure-pages@v5
+
       - name: Construir o site
+        if: steps.publish.outputs.publish == 'true'
         run: npm run build
         env:
           # empty with a custom domain, "/<repo>" on github.io
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
 
-      - uses: actions/upload-pages-artifact@v3
+      - if: steps.publish.outputs.publish == 'true'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

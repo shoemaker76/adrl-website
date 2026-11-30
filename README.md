@@ -20,7 +20,7 @@ npm run build      # production build in dist/
 | Photos, galleries and PDFs | `public/img`, `public/galerias`, `public/docs` |
 | Gallery list | `src/data/galleries.json` (generated) |
 | Blog posts (imported from Facebook) | `src/content/blog/*.json`, photos in `public/blog/` |
-| Upcoming events (from Facebook) | `src/data/eventos.json` (generated on each build) |
+| Upcoming events (from Facebook) | `src/data/eventos.json`, photos in `public/eventos/` (rebuilt on each import) |
 | Look and feel | `src/styles.css` (colours and type at the top) |
 
 ### Adding a past activity
@@ -36,9 +36,11 @@ Add an entry to `src/content/atividades.ts`. A page has a `slug` (its address), 
 `npm run facebook` imports the Facebook page into the site:
 
 - **Posts become blog posts.** Each new post is saved as a file in `src/content/blog/` and its photos (every photo of an album) in `public/blog/<post>/`. The first line of the post becomes the title. Posts are **kept**: once imported they stay in the repository, so the blog keeps its whole history.
-- **Events** go to `src/data/eventos.json`. This file is rebuilt every time and isn't kept.
+- **Events** go to `src/data/eventos.json`. This file is rebuilt on every import, so events deleted on Facebook disappear from the site too.
 
-The GitHub Action in `.github/workflows/deploy.yml` runs every day at 06:00 UTC (and on every push to `master`). It imports new posts, **commits them to the repository**, then rebuilds and publishes the site. Nobody needs to deploy anything when a new post or event goes up on Facebook. To update straight away, open **Actions → Publicar site → Run workflow**.
+The GitHub Action in `.github/workflows/deploy.yml` checks Facebook **every 30 minutes** (GitHub sometimes starts these runs a few minutes late). When there's something new, it **commits it to the repository**, then rebuilds and publishes the site. When nothing changed, it stops there and doesn't republish. Pushes to `master` always republish. Nobody needs to deploy anything when a new post or event goes up on Facebook. To update straight away, open **Actions → Publicar site → Run workflow**.
+
+GitHub turns off scheduled workflows in repositories with no activity for 60 days, and emails the owner before it does. Imported posts count as activity. If the page goes quiet for that long, re-enable the workflow from the **Actions** tab.
 
 On the first run it brings in up to 500 older posts as well (`FB_MAX_POSTS` changes this). Posts without text, such as cover-photo changes, are skipped.
 

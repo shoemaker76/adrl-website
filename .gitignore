@@ -3,6 +3,5 @@ dist
 .cache
 .env
 *.local
-public/eventos
 .playwright-mcp
 *.tsbuildinfo

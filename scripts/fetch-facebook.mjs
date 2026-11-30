@@ -4,7 +4,8 @@
 //             public/blog/<slug>/. Posts are KEPT: once imported they stay in the
 //             repo (the GitHub Action commits them), so the blog keeps its whole
 //             history even after Facebook stops returning older posts.
-//   events -> src/data/eventos.json, photos in public/eventos/. Rebuilt on every run.
+//   events -> src/data/eventos.json, photos in public/eventos/. Rebuilt on every run
+//             and committed too, so the Action can tell when something changed.
 //
 // Environment (see README):
 //   FB_PAGE_ID     page id or username (default: adrloureiro)
@@ -233,7 +234,10 @@ async function importEvents() {
     warn(`não foi possível obter os eventos: ${e.message}`);
     return null;
   }
+  // Rebuilt from scratch on every run; .gitkeep keeps the folder in the repo.
   fs.rmSync(EVENTS_IMG, { recursive: true, force: true });
+  fs.mkdirSync(EVENTS_IMG, { recursive: true });
+  fs.writeFileSync(path.join(EVENTS_IMG, '.gitkeep'), '');
   const events = [];
   for (const e of raw) {
     events.push({
@@ -247,7 +251,10 @@ async function importEvents() {
       url: `https://www.facebook.com/events/${e.id}`,
     });
   }
-  fs.writeFileSync(EVENTS_FILE, JSON.stringify({ updated: new Date().toISOString(), events }, null, 2) + '\n');
+  // No timestamp in the file: an unchanged calendar must produce an unchanged file,
+  // so the scheduled job can tell that there is nothing new to publish.
+  events.sort((a, b) => a.start.localeCompare(b.start) || a.id.localeCompare(b.id));
+  fs.writeFileSync(EVENTS_FILE, JSON.stringify({ events }, null, 2) + '\n');
   return events.length;
 }
 

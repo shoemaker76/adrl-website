@@ -39,7 +39,7 @@ export type Evento = {
   url: string;
 };
 
-const eventos = (eventosData as { updated: string | null; events: Evento[] }).events;
+const eventos = (eventosData as { events: Evento[] }).events;
 
 export const upcomingEvents = () => {
   const now = Date.now();
