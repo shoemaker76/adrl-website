@@ -7,7 +7,7 @@ export function PostCard({ p }: { p: Post }) {
   const img = p.images[0];
   return (
     <article className="post">
-      <Link to={`/blog/${p.slug}`} tabIndex={-1} aria-hidden="true">
+      <Link to={`/noticias/${p.slug}`} tabIndex={-1} aria-hidden="true">
         {img ? (
           <img src={asset(img.thumb)} alt="" loading="lazy" />
         ) : (
@@ -18,7 +18,7 @@ export function PostCard({ p }: { p: Post }) {
       </Link>
       <time dateTime={p.date}>{formatDate(p.date)}</time>
       <h3>
-        <Link to={`/blog/${p.slug}`}>{p.title}</Link>
+        <Link to={`/noticias/${p.slug}`}>{p.title}</Link>
       </h3>
       {p.body && <p>{excerpt(p)}</p>}
     </article>
@@ -68,7 +68,7 @@ export function NoEvents() {
 export function NoPosts() {
   return (
     <div className="empty">
-      <p>Ainda não há publicações no blog.</p>
+      <p>Ainda não há notícias publicadas aqui.</p>
       <p>
         Veja as últimas notícias na{' '}
         <a href={FACEBOOK_URL} target="_blank" rel="noopener">

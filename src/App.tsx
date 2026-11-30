@@ -1,8 +1,7 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useParams } from 'react-router-dom';
 import Layout from './components/Layout';
 import HomePage from './pages/Inicio';
-import BlogPage, { BlogPostPage } from './pages/Blog';
-import EventsPage from './pages/Eventos';
+import NewsPage, { NewsPostPage } from './pages/Noticias';
 import AssociationPage from './pages/Associacao';
 import SectionsPage, { SectionPage } from './pages/Seccoes';
 import CortelhasPage, { EditionPage, EndurancePage } from './pages/RotaDasCortelhas';
@@ -18,10 +17,12 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
-        <Route path="blog" element={<BlogPage />} />
-        <Route path="blog/:slug" element={<BlogPostPage />} />
-        <Route path="eventos" element={<EventsPage />} />
-        <Route path="noticias" element={<Navigate to="/blog" replace />} />
+        <Route path="noticias" element={<NewsPage />} />
+        <Route path="noticias/:slug" element={<NewsPostPage />} />
+        {/* earlier addresses of the news and events pages */}
+        <Route path="blog" element={<Navigate to="/noticias" replace />} />
+        <Route path="blog/:slug" element={<OldPostAddress />} />
+        <Route path="eventos" element={<Navigate to={{ pathname: '/noticias', hash: '#eventos' }} replace />} />
         <Route path="associacao" element={<AssociationPage />} />
         <Route path="seccoes" element={<SectionsPage />} />
         <Route path="seccoes/:slug" element={<SectionPage />} />
@@ -38,4 +39,10 @@ export default function App() {
       </Route>
     </Routes>
   );
+}
+
+/** Sends /blog/<post> to its current address, /noticias/<post>. */
+function OldPostAddress() {
+  const { slug } = useParams();
+  return <Navigate to={`/noticias/${slug}`} replace />;
 }

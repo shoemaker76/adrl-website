@@ -24,8 +24,8 @@ export default function HomePage() {
               Cerca de 300 sócios no extremo serrano da freguesia de Cernache, a 12 km de Coimbra. Desporto, cultura e convívio para toda a comunidade.
             </p>
             <div className="hero-actions">
-              <Link className="btn btn-primary" to="/eventos">
-                Ver próximos eventos
+              <Link className="btn btn-primary" to="/noticias">
+                Ver notícias e eventos
               </Link>
               <Link className="btn btn-ghost" to="/associacao">
                 Conhecer a Associação
@@ -45,7 +45,7 @@ export default function HomePage() {
         <div className="wrap">
           <div className="section-head">
             <h2>Próximos eventos</h2>
-            <Link to="/eventos">Todos os eventos</Link>
+            <Link to="/noticias#eventos">Todos os eventos</Link>
           </div>
           {events.length ? (
             <ul className="event-list">
@@ -58,8 +58,8 @@ export default function HomePage() {
           )}
 
           <div className="section-head" style={{ marginTop: '3.5rem' }}>
-            <h2>Do nosso blog</h2>
-            <Link to="/blog">Todas as publicações</Link>
+            <h2>Últimas notícias</h2>
+            <Link to="/noticias#publicacoes">Todas as notícias</Link>
           </div>
           {latest.length ? (
             <div className="posts">

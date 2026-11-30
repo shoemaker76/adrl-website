@@ -4,8 +4,7 @@ import { asset } from '../lib/asset';
 import { links, site } from '../content/site';
 
 const nav = [
-  { to: '/blog', label: 'Blog' },
-  { to: '/eventos', label: 'Eventos' },
+  { to: '/noticias', label: 'Notícias e Eventos' },
   { to: '/associacao', label: 'A Associação' },
   { to: '/seccoes', label: 'Secções' },
   { to: '/rota-das-cortelhas', label: 'Rota das Cortelhas' },
@@ -22,7 +21,8 @@ export default function Layout() {
 
   useEffect(() => {
     setOpen(false);
-    if (!hash) window.scrollTo(0, 0);
+    if (hash) document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView();
+    else window.scrollTo(0, 0);
   }, [pathname, hash]);
 
   return (
@@ -86,10 +86,7 @@ export default function Layout() {
                 </a>
               </li>
               <li>
-                <Link to="/blog">Blog</Link>
-              </li>
-              <li>
-                <Link to="/eventos">Eventos</Link>
+                <Link to="/noticias">Notícias e eventos</Link>
               </li>
               <li>
                 <Link to="/contactos">Como chegar</Link>

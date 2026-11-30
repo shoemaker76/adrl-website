@@ -36,12 +36,12 @@ Add an entry to `src/content/activities.ts`. A page has a `slug` (its address), 
 
 `npm run assets` rebuilds `public/img`, `public/galleries`, `public/docs` and `src/data/galleries.json` from a clone of the original site. By default it looks in `../site`; set `OLD_SITE` to use another folder (`OLD_SITE=path/to/site-adrl npm run assets`). This includes joining the old sliced images back together and extracting the photos that were locked inside the Flash (`.swf`) slideshows. You only need it if you change `scripts/build-assets.mjs`.
 
-## Blog and events from Facebook
+## News and events from Facebook
 
 `npm run facebook` imports the Facebook page into the site:
 
-- **Posts become blog posts.** Each new post is saved as a file in `src/content/blog/` and its photos (every photo of an album) in `public/blog/<post>/`. The first line of the post becomes the title. Posts are **kept**: once imported they stay in the repository, so the blog keeps its whole history.
-- **Events** go to `src/data/events.json`. This file is rebuilt on every import, so events deleted on Facebook disappear from the site too.
+- **Posts become news posts** on the *Notícias e Eventos* page (`/noticias`, each post at `/noticias/<title>`). Each new post is saved as a file in `src/content/blog/` and its photos (every photo of an album) in `public/blog/<post>/`. The first line of the post becomes the title. Posts are **kept**: once imported they stay in the repository, so the blog keeps its whole history.
+- **Events** appear on the same page and go to `src/data/events.json`. This file is rebuilt on every import, so events deleted on Facebook disappear from the site too.
 
 The GitHub Action in `.github/workflows/deploy.yml` checks Facebook **every 30 minutes** (GitHub sometimes starts these runs a few minutes late). When there's something new, it **commits it to the repository**, then rebuilds and publishes the site. When nothing changed, it stops there and doesn't republish. Pushes to `master` always republish. Nobody needs to deploy anything when a new post or event goes up on Facebook. To update straight away, open **Actions → Publish site → Run workflow**.
 
