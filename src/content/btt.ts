@@ -17,9 +17,6 @@ export type Edition = {
 
 const lobos = (id: number) => `https://www.lobosdaserra.pt/site/?module=publicCompetitions&target=tabs&id=${id}`;
 
-export const intro =
-  'A Rota das Cortelhas é a prova de BTT da Associação Desportiva e Recreativa do Loureiro, realizada desde 2010 pelos trilhos em redor da aldeia, aproveitando os muitos caminhos rurais para que todos possam desfrutar de uma excelente manhã de BTT e, claro, da jeropiga e da simpatia do povo do Loureiro.';
-
 export const editions: Edition[] = [
   {
     year: '2018',

@@ -103,7 +103,7 @@ export const sections: Page[] = [
     slug: 'aventura',
     title: 'Aventura',
     summary: 'Descida do Mondego em canoa, paintball e passeios pedestres pela natureza.',
-    cover: '/galleries/river-descent/009.webp',
+    cover: '/galleries/river-descent/003.webp',
     body: [
       { type: 'h', text: 'Objectivos da secção' },
       {
@@ -121,34 +121,6 @@ export const sections: Page[] = [
           { label: 'Paintball', href: '/memorias/paintball' },
           { label: 'Passeio Pedestre', href: '/memorias/passeio-pedestre' },
         ],
-      },
-    ],
-  },
-  {
-    slug: 'feira',
-    title: 'Feira',
-    summary: 'A Feira Mensal do Loureiro, no último domingo de cada mês, das 7h às 14h.',
-    body: [
-      { type: 'h', text: 'Objectivos' },
-      {
-        type: 'p',
-        text: 'Apoiar os feirantes e visitantes, aproveitando para divulgar as nossas actividades, uma vez que para além de ser muito visitada, a Feira tem também um rico aspecto cultural e turístico.',
-      },
-    ],
-  },
-  {
-    slug: 'obras-e-melhoramentos',
-    title: 'Obras e Melhoramentos',
-    summary: 'Cuidar da sede e do parque desportivo, e acompanhar as obras necessárias no lugar.',
-    body: [
-      { type: 'h', text: 'Objectivos da secção' },
-      {
-        type: 'p',
-        text: 'É da responsabilidade desta secção todo o tipo de obras e melhoramentos na sede e polidesportivo, assim como fazer o levantamento de todas as obras necessárias no lugar, alertando e pressionando a Junta de Freguesia de Cernache para uma rápida intervenção.',
-      },
-      {
-        type: 'p',
-        text: 'Os objectivos desta secção são proporcionar condições para o bem-estar de todos os associados, criando, conservando e reparando as infra-estruturas necessárias.',
       },
     ],
   },

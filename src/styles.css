@@ -794,80 +794,7 @@ p {
   break-inside: avoid;
 }
 
-/* ------------------------------------------------------ rota das cortelhas */
-.rota-band {
-  background: var(--ink);
-  color: #fff;
-  position: relative;
-}
-.rota-band .wrap {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: center;
-  padding-block: clamp(2.5rem, 6vw, 4.5rem);
-}
-.rota-band h2 {
-  font-size: clamp(2.4rem, 5vw, 3.8rem);
-  font-weight: 800;
-}
-.rota-band p {
-  color: rgb(255 255 255 / 0.85);
-  max-width: 44ch;
-}
-.rota-band img {
-  border-radius: var(--radius);
-}
-@media (max-width: 52rem) {
-  .rota-band .wrap {
-    grid-template-columns: 1fr;
-  }
-}
-.years {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  list-style: none;
-  padding: 0;
-  margin: 1.5rem 0 0;
-}
-.years a {
-  display: block;
-  padding: 0.35rem 0.7rem;
-  border: 1px solid rgb(255 255 255 / 0.35);
-  border-radius: var(--radius);
-  color: #fff;
-  text-decoration: none;
-  font: 700 1.05rem var(--serif);
-}
-.years a:hover,
-.years a[aria-current='page'] {
-  background: var(--gold);
-  border-color: var(--gold);
-  color: var(--ink);
-}
-.years.on-light a {
-  color: var(--pine);
-  border-color: var(--stone);
-  background: #fff;
-}
-.years.on-light a:hover,
-.years.on-light a[aria-current='page'] {
-  background: var(--pine);
-  border-color: var(--pine);
-  color: #fff;
-}
-
-.edition {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 20rem;
-  gap: clamp(2rem, 5vw, 4rem);
-  align-items: start;
-}
-.edition aside img {
-  border-radius: var(--radius);
-  margin-bottom: 1rem;
-}
+/* --------------------------------------------------------- event facts */
 .stats {
   display: flex;
   flex-wrap: wrap;
@@ -879,14 +806,6 @@ p {
 }
 .stats li {
   color: var(--gold);
-}
-@media (max-width: 52rem) {
-  .edition {
-    grid-template-columns: 1fr;
-  }
-  .edition aside {
-    max-width: 24rem;
-  }
 }
 
 /* -------------------------------------------------------------- timeline */

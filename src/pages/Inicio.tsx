@@ -5,7 +5,6 @@ import { asset } from '../lib/asset';
 import { posts, upcomingEvents } from '../lib/blog';
 import { useTitle } from '../lib/useTitle';
 import { sections } from '../content/sections';
-import { editions, intro } from '../content/btt';
 import { about, timeline } from '../content/site';
 
 export default function HomePage() {
@@ -34,7 +33,7 @@ export default function HomePage() {
           </div>
           <div className="hero-collage">
             <img src={asset('/galleries/walk-2010/002.webp')} alt="Participantes da 1ª Caminhada da Invêbora reunidos numa rua do Loureiro" />
-            <img src={asset('/img/btt/2015.webp')} alt="Partida da Rota das Cortelhas 2015" />
+            <img src={asset('/galleries/river-descent/003.webp')} alt="Participantes da descida do rio Mondego, de remo na mão, junto às canoas" />
             <img src={asset('/img/cernache-food-fair-1.webp')} alt="Equipa da ADR Loureiro na Feira de Gastronomia de Cernache" />
           </div>
         </div>
@@ -70,23 +69,6 @@ export default function HomePage() {
           ) : (
             <NoPosts />
           )}
-        </div>
-      </section>
-
-      <section className="rota-band" aria-labelledby="rota-title">
-        <div className="wrap">
-          <div>
-            <h2 id="rota-title">Rota das Cortelhas</h2>
-            <p>{intro}</p>
-            <ul className="years" aria-label="Edições">
-              {[...editions].reverse().map((e) => (
-                <li key={e.year}>
-                  <Link to={`/memorias/rota-das-cortelhas-${e.year}`}>{e.year}</Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <img src={asset('/img/btt/2014.webp')} alt="Betetistas à partida da Rota das Cortelhas 2014" loading="lazy" />
         </div>
       </section>
 
