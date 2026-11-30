@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/spa-fallback.mjs",
     "preview": "vite preview",
-    "assets": "node scripts/build-assets.mjs",
+    "assets": "node scripts/build-assets.mjs && python scripts/redact_pdfs.py",
     "facebook": "node scripts/fetch-facebook.mjs"
   },
   "dependencies": {

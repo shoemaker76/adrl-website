@@ -284,6 +284,38 @@ async function images() {
   for (const [from, to] of Object.entries(btt)) await img(from, `btt/${to}`);
 }
 
+// ------------------------------------------------------- email redaction --
+// A few posters print the association's email address. The site uses a contact
+// form instead, so cover it. Boxes are [left, top, width, height] in pixels of
+// the generated image, as listed with its size; they scale if that size changes.
+const COVER = {
+  'christmas-2011.webp': { size: [598, 824], boxes: [[296, 776, 162, 26]] },
+  'christmas-2009.webp': { size: [598, 824], boxes: [[325, 786, 149, 20]] },
+  'loureiro-activo-poster.webp': { size: [599, 721], boxes: [[447, 687, 122, 21]] },
+  'btt/3h-endurance-poster.webp': { size: [638, 933], boxes: [[120, 821, 124, 21]] },
+};
+
+async function coverEmails() {
+  for (const [file, { size, boxes }] of Object.entries(COVER)) {
+    const f = path.join(OUT_IMG, file);
+    const input = fs.readFileSync(f); // read first: Windows keeps files sharp opened locked
+    const img = sharp(input);
+    const { width, height } = await img.metadata();
+    const sx = width / size[0];
+    const sy = height / size[1];
+    const patches = [];
+    for (const [x, y, w, h] of boxes) {
+      const box = { left: Math.round(x * sx), top: Math.round(y * sy), width: Math.round(w * sx), height: Math.round(h * sy) };
+      // fill with the most common colour around the text, so the patch blends in
+      const { dominant } = await sharp(input).extract(box).stats();
+      patches.push({ input: { create: { width: box.width, height: box.height, channels: 3, background: dominant } }, left: box.left, top: box.top });
+    }
+    const buf = await img.composite(patches).webp({ quality: 80 }).toBuffer();
+    fs.writeFileSync(f, buf);
+  }
+  console.log('email addresses covered on', Object.keys(COVER).length, 'images');
+}
+
 // ------------------------------------------------------------ documents --
 const DOCS = {
   archive: {
@@ -348,6 +380,7 @@ function docs() {
 
 // ----------------------------------------------------------------- main --
 await images();
+await coverEmails();
 console.log('images done');
 docs();
 

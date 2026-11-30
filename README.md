@@ -36,6 +36,8 @@ Add an entry to `src/content/activities.ts`. A page has a `slug` (its address), 
 
 `npm run assets` rebuilds `public/img`, `public/galleries`, `public/docs` and `src/data/galleries.json` from a clone of the original site. By default it looks in `../site`; set `OLD_SITE` to use another folder (`OLD_SITE=path/to/site-adrl npm run assets`). This includes joining the old sliced images back together and extracting the photos that were locked inside the Flash (`.swf`) slideshows. You only need it if you change `scripts/build-assets.mjs`.
 
+The same command also removes the association's email address from the material, since the site uses a contact form instead. It covers the address on four posters (`COVER` in `scripts/build-assets.mjs`) and redacts it from the PDFs (`scripts/redact_pdfs.py`, which needs Python and `python -m pip install pymupdf`).
+
 ## News and events from Facebook
 
 `npm run facebook` imports the Facebook page into the site:
