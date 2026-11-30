@@ -2,7 +2,8 @@ import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
 import HomePage from './pages/Inicio';
 import NewsPage, { NewsPostPage } from './pages/Noticias';
-import AssociationPage from './pages/Associacao';
+import BoardPage from './pages/OrgaosSociais';
+import HeritagePage from './pages/Patrimonio';
 import SectionsPage, { SectionPage } from './pages/Seccoes';
 import MemoriesPage, { MemoryPage } from './pages/Memorias';
 import ToysPage from './pages/Brinquedos';
@@ -16,7 +17,8 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="noticias" element={<NewsPage />} />
         <Route path="noticias/:slug" element={<NewsPostPage />} />
-        <Route path="associacao" element={<AssociationPage />} />
+        <Route path="orgaos-sociais" element={<BoardPage />} />
+        <Route path="patrimonio" element={<HeritagePage />} />
         <Route path="seccoes" element={<SectionsPage />} />
         <Route path="seccoes/:slug" element={<SectionPage />} />
         <Route path="memorias" element={<MemoriesPage />} />

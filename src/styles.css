@@ -1003,6 +1003,9 @@ p {
   grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
   gap: 2rem;
 }
+.board h2 {
+  font-size: var(--t-md);
+}
 .board dl {
   margin: 0;
 }

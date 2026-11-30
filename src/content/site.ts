@@ -34,7 +34,7 @@ export const location =
 
 /** Milestones drawn from the original site's pages. */
 export const timeline: { year: string; text: string; to?: string }[] = [
-  { year: '1980', text: 'Fundação da Associação, a 13 de Outubro, a partir da Comissão de Moradores do Loureiro.', to: '/associacao' },
+  { year: '1980', text: 'Fundação da Associação, a 13 de Outubro, a partir da Comissão de Moradores do Loureiro.', to: '/patrimonio#sede' },
   { year: '2007', text: 'Início do processo RVCC na escola do Loureiro, em protocolo com a Escola Profissional e Tecnológica do Sicó.', to: '/memorias/rvcc' },
   { year: '2009', text: 'Assinatura do Contrato-Programa “Saúde e Segurança nas Instalações Desportivas”.', to: '/memorias/contrato-programa' },
   { year: '2010', text: 'Iª Rota das Cortelhas em BTT e 1ª Caminhada da Invêbora. 30º aniversário da ADRL.', to: '/memorias/rota-das-cortelhas-2010' },

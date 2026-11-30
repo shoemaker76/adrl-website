@@ -6,7 +6,7 @@ import { posts, upcomingEvents } from '../lib/blog';
 import { useTitle } from '../lib/useTitle';
 import { sections } from '../content/sections';
 import { editions, intro } from '../content/btt';
-import { timeline } from '../content/site';
+import { about, timeline } from '../content/site';
 
 export default function HomePage() {
   useTitle();
@@ -27,9 +27,9 @@ export default function HomePage() {
               <Link className="btn btn-primary" to="/noticias">
                 Ver notícias e eventos
               </Link>
-              <Link className="btn btn-ghost" to="/associacao">
+              <a className="btn btn-ghost" href="#a-associacao">
                 Conhecer a Associação
-              </Link>
+              </a>
             </div>
           </div>
           <div className="hero-collage">
@@ -87,6 +87,28 @@ export default function HomePage() {
             </ul>
           </div>
           <img src={asset('/img/btt/2014.webp')} alt="Betetistas à partida da Rota das Cortelhas 2014" loading="lazy" />
+        </div>
+      </section>
+
+      <section className="section" id="a-associacao">
+        <div className="wrap split">
+          <div className="prose">
+            <h2 style={{ marginTop: 0 }}>A Associação</h2>
+            {about.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+            <p>
+              Conheça os <Link to="/orgaos-sociais">Órgãos Sociais</Link> e o <Link to="/patrimonio">Património</Link> da Associação.
+            </p>
+          </div>
+          <figure className="figure" style={{ margin: 0 }}>
+            <img
+              src={asset('/img/official-gazette-1980.webp')}
+              alt="Publicação da constituição da Associação no Diário da República, III Série, nº 263, de 13-11-1980"
+              loading="lazy"
+            />
+            <figcaption>Publicação em Diário da República, III Série, nº 263, de 13 de Novembro de 1980.</figcaption>
+          </figure>
         </div>
       </section>
 

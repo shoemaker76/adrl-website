@@ -5,7 +5,8 @@ import { links, site } from '../content/site';
 
 const nav = [
   { to: '/noticias', label: 'Notícias e Eventos' },
-  { to: '/associacao', label: 'A Associação' },
+  { to: '/orgaos-sociais', label: 'Órgãos Sociais' },
+  { to: '/patrimonio', label: 'Património' },
   { to: '/seccoes', label: 'Secções' },
   { to: '/memorias', label: 'Memórias' },
   { to: '/brinquedos', label: 'Brinquedos Populares' },
